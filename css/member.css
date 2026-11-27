@@ -1,0 +1,884 @@
+main {
+    width: min(calc(100% - 4rem), 75rem);
+    margin-inline: auto;
+    padding-block: var(--space-12) var(--space-32);
+
+    display: grid;
+    gap: var(--space-12) var(--space-8);
+
+    &>*+* {
+        margin-block-start: var(--space-12);
+    }
+}
+
+
+.main-info {
+    /* Hero banner — photo + name/position/buttons.
+       Cap: 56rem. Wider than the prose measure (this isn't reading
+       material) but narrower than the parent's 75rem so the composition
+       stays tight. Math: photo 18rem + gap 2rem + meta column ~36rem.
+       width: 100% required because `margin-inline: auto` on a grid item
+       suppresses default stretch. */
+    width: 100%;
+    max-width: var(--w-info);
+    margin-inline: auto;
+
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: var(--space-8);
+    margin-top: var(--space-12);
+
+    .info-text {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+        margin-left: var(--space-8);
+        margin-top: var(--space-8);
+
+        @media (max-width: 37.5rem) {
+            margin-left: 0;
+        }
+    }
+
+    .main-name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    /* gap: var(--space-16); */
+
+    & svg {
+        height: 4rem;
+    }
+
+    & h1 {
+        font-size: var(--fs-h1);
+    }
+}
+
+    .sub-name {
+        font-size: var(--fs-h3);
+        opacity: 0.7;
+
+        & span {
+            color: var(--secondary-color);
+        }
+    }
+
+    .position-text{
+        font-size: var(--fs-lede);
+        /* transform: skewX(var(--block-skew)); */
+        /* display: flex; */
+        align-items: center;
+        /* gap: var(--space-6); */
+        margin-top: var(--space-4);
+
+
+        & span {
+            color: var(--secondary-color);
+        }
+
+    }
+
+    .photo {
+        height: 24rem;
+        aspect-ratio: 3/4;
+
+        /* The inline 800w placeholder background needs explicit sizing —
+           the generic placeholder rule only matches [class*="-img"], so
+           without this the background painted at natural size, top-left
+           corner ([audit 2026-08]). */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: var(--space-4);
+
+        & img {
+            width: calc((1 + tan(var(--content-skew))) * 100%);
+            height: 100%;
+            object-fit: cover;
+            margin-inline: calc(-1 * tan(var(--content-skew)) / 2 * 100%);
+        }
+    }
+
+    .tags {
+        max-width: var(--w-form);
+
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        margin-top: var(--space-6);
+
+        .tag {
+            --_adjusted-padding: 0.1875rem 0.4375rem;
+
+            font-size: var(--fs-secondary);
+
+            display: flex;
+            align-items: center;
+            gap: var(--space-1);
+
+            & svg {
+                height: 0.875rem;
+
+                &:has(use[href*="#svg-hash"]),
+                &:has(use[href*="#svg-send-s"]) {
+                    height: 0.75rem;
+                }
+
+                &:has(use[href*="#svg-arrow-top-right"]) {
+                    height: 0.5625rem;
+                }
+            }
+        }
+    }
+
+}
+
+h2 {
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-display);
+    line-height: var(--lh-h2);
+    letter-spacing: -0.025em;
+
+    display: flex;
+    align-items: baseline;
+
+    &::after {
+        content: '';
+        width: 0.75rem;
+        height: 0.25rem;
+        margin-left: var(--space-1);
+        translate: 0 50%;
+        background-color: var(--secondary-color);
+    }
+
+    &+* {
+        margin-block-start: var(--space-4);
+    }
+}
+
+/* Block-level cap + center: the entire #about section (heading + content)
+   has a readability cap and centers itself inside <main>. width: 100% is
+   required because `margin-inline: auto` on a grid item suppresses stretch
+   — without it the section would collapse to content width when prose is
+   short. */
+#about, #interest {
+    width: 100%;
+    max-width: var(--prose-measure);
+    margin-inline: auto;
+
+    /* Typography (size / weight / line-height) inherited from the unified
+       prose recipe in general.css. Per-surface treatment kept here. */
+    .content p {
+        text-indent: 1.5rem;
+        text-align: justify;
+        hyphens: auto;
+
+        &+* {
+            margin-block-start: var(--space-4);
+        }
+    }
+
+    .content strong, .content b {
+        font-weight: var(--fw-bold) !important;
+    }
+
+    .content em, .content i {
+        font-style: italic !important;
+    }
+
+    .content ul {
+        list-style-type: disc;
+        padding-inline-start: 2rem;
+        margin-block: var(--space-4);
+    }
+
+    .content ol {
+        list-style-type: decimal;
+        padding-inline-start: 2rem;
+        margin-block: var(--space-4);
+    }
+
+    .content li {
+        /* font-size inherited from --fs-prose. */
+        margin-block-end: var(--space-2);
+        text-align: justify;
+    }
+}
+
+/* research */
+#research {
+    /* Same block-level cap + center as #about / .publication. */
+    width: 100%;
+    max-width: var(--prose-measure);
+    margin-inline: auto;
+
+    .content {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-8);
+        justify-content: space-between;
+    }
+
+    .res-block {
+        display: inline-flex;
+        flex-direction: column;
+        gap: var(--space-4) var(--space-2-5);
+        align-items: start;
+    }
+
+    .res-img-wrapper {
+        width: 80%;
+        max-width: 17.5rem;
+
+        display: flex;
+        align-items: start;
+        gap: var(--space-2-5);
+
+        &>* {
+            background-color: var(--main-bg-color);
+            border: 0.125rem solid var(--main-color);
+            border-radius: 0.125rem;
+            box-shadow: var(--block-shadow-shift) var(--block-shadow-shift) var(--main-shadow-color);
+            transform: skewX(var(--block-skew));
+            text-decoration: none;
+            overflow: hidden;
+            user-select: none;
+            transition: var(--hover-transition-time);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            &>* {
+                max-width: initial;
+                height: 100%;
+                flex-shrink: 0;
+                transform: skewX(calc(var(--block-skew) * -1));
+            }
+        }
+
+        .res-fields-block {
+            flex-grow: 1;
+            width: 2rem;
+            aspect-ratio: 2/5;
+        }
+
+        .res-img-block {
+            flex-grow: 6;
+            width: 12rem;
+            aspect-ratio: 4/3;
+        }
+    }
+
+    .res-info {
+        display: inline-flex;
+        flex-direction: column;
+
+        .res-tag {
+            font-size: var(--fs-h3);
+            line-height: var(--lh-h1);
+            white-space: nowrap;
+            text-overflow: ellipsis;
+
+            .res-tag-icon {
+                color: var(--secondary-color);
+            }
+        }
+
+        .res-info-minor {
+            max-width: 25ch;
+            margin-block-start: var(--space-1);
+            padding-inline: var(--space-1);
+            font-size: var(--fs-body-base);
+        }
+    }
+}
+
+/* publication
+   Mirrors the /publications/ subpage row pattern (.news-row + .news-row-date
+   + .news-row-body) so the per-member publication list shares the same
+   typography, date column, and hover affordance as the global page. */
+.publication {
+    /* Same block-level cap + center pattern as #about / #research —
+       85ch keeps publication, research and about all sharing the same
+       column width inside <main>. */
+    width: 100%;
+    max-width: var(--prose-measure);
+    margin-inline: auto;
+
+    /* The .news-row, .news-rows, .news-row-date, .news-row-title and
+       .publi-row-authors base styles come from subpage.css (already loaded
+       on this page). The rules below scope the supporting pieces that live
+       in style.css and aren't otherwise reachable here, plus a few member-
+       page-specific tweaks for the narrower 85ch column. */
+
+    .news-row {
+        /* Tighter date column than /publications/ (5.5rem) — the 85ch text
+           column doesn't need as much room for the year. */
+        grid-template-columns: 4.5rem 1fr auto;
+        gap: var(--space-5);
+        padding-block: var(--space-4);
+
+        /* Win the cascade tie against the UA [hidden] rule when the
+           collapse toggle sets the attribute on extra rows. */
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    .news-row--no-date {
+        grid-template-columns: 1fr auto;
+    }
+
+    /* Bolded author treatment. The base .publi-row-authors rule in
+       subpage.css mutes the line via opacity, but opacity on the parent
+       creates a stacking context that <strong> cannot escape. We therefore
+       neutralise the parent's opacity here and use color-with-alpha for
+       the muted look instead — then the bolded child can render at full
+       saturation. */
+    .publi-row-authors {
+        opacity: 1;
+        color: color-mix(in srgb, var(--main-color) 55%, transparent);
+
+        & strong {
+            font-weight: var(--fw-display);
+            color: var(--main-color);
+            /* Tiny letter-spacing tweak keeps the bold from feeling
+               crowded against the surrounding muted text. */
+            letter-spacing: 0.005em;
+        }
+    }
+
+    /* Journal/venue line — same proportions as /publications/ subpage
+       (style.css has the matching rule, but member.html doesn't load
+       style.css, so re-declare here). */
+    .publi-row-journal {
+        font-size: var(--fs-secondary);
+        line-height: var(--lh-lede);
+        opacity: 0.55;
+        color: var(--main-color);
+        font-style: italic;
+    }
+
+    /* Keyword chips — same visual as the /publications/ subpage. */
+    .pub-keywords {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+        margin-top: var(--space-1-5);
+    }
+
+    .pub-keyword-chip {
+        font-size: var(--fs-eyebrow);
+        font-weight: var(--fw-display);
+        letter-spacing: 0.02em;
+        padding: 0.15rem 0.55rem;
+        background: color-mix(in srgb, var(--main-color) 8%, transparent);
+        border-radius: 999px;
+        color: var(--main-color);
+        opacity: 0.85;
+    }
+
+    .pub-list {
+        position: relative;
+    }
+
+    .pub-show-all-wrap {
+        display: flex;
+        justify-content: center;
+        margin-block-start: var(--space-5);
+        position: relative;
+        transition: margin var(--hover-transition-time) ease,
+                    padding var(--hover-transition-time) ease;
+    }
+
+    .pub-show-all-btn {
+        --_adjusted-font-size: var(--fs-secondary);
+        --_adjusted-padding: 0.625em 1.5em;
+
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        font: inherit;
+        color: inherit;
+        line-height: var(--lh-h3);
+        transition: background-color 200ms ease-out, color 200ms ease-out,
+                    translate var(--hover-transition-time),
+                    border-radius var(--hover-transition-time),
+                    box-shadow var(--hover-transition-time);
+
+        .pub-show-all-chevron {
+            display: inline-flex;
+            align-items: center;
+            height: 1em;
+        }
+
+        /* svg is NOT a direct child of .skewed-block, so it doesn't inherit
+           the inverse-skew — we can rotate it independently on toggle.
+           Bounce hint uses the standalone `translate` property (not
+           `transform`) so the rotate-on-expand doesn't fight it. */
+        .pub-show-all-chevron svg {
+            display: block;
+            transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        &[aria-expanded="true"] .pub-show-all-chevron svg {
+            transform: rotate(180deg);
+        }
+    }
+
+    /* ---------- Collapsed-state visual treatment ----------
+       Signals "there's more below" without requiring the user to read the
+       button label first. Three coordinated cues:
+         1. The 6th publication (.pub-row--peek) is clipped to ~one line
+            and masked with a vertical gradient → its text literally fades
+            into the page background.
+         2. The Show-all button sits ON the fade via negative margin, with
+            a soft gradient backdrop that integrates the button into the
+            fade rather than floating below it.
+         3. The chevron does a gentle 2px bounce loop so the affordance
+            catches the eye in peripheral vision.
+       All three reverse when .pub-list--expanded is set by the JS toggle. */
+    .pub-row--peek {
+        position: relative;
+        z-index: 0;
+        transition: max-height 320ms cubic-bezier(0.16, 1, 0.3, 1),
+                    opacity 200ms ease-out;
+    }
+
+    .pub-list--collapsible:not(.pub-list--expanded) {
+        .pub-row--peek {
+            /* Roughly title-height + a sliver of the authors line; the mask
+               below softens the lower 65% of that into transparency. */
+            max-height: 5rem;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
+                    mask-image: linear-gradient(to bottom, black 35%, transparent 100%);
+            /* Drop the row's bottom border for the peek — borders show
+               through the mask and break the "fading into the void" effect. */
+            border-bottom-color: transparent;
+        }
+
+        .pub-show-all-wrap {
+            margin-block-start: -2.25rem;
+            padding-block-start: 1.5rem;
+            padding-block-end: 0.25rem;
+            z-index: 1;
+
+            /* Soft white-to-transparent backdrop behind the button so it
+               reads as the natural end of the list, not a floating chip. */
+            &::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(to bottom,
+                                            transparent 0%,
+                                            var(--page-bg-color) 55%);
+                pointer-events: none;
+                z-index: -1;
+            }
+        }
+    }
+
+    /* ---------- Reveal motion ----------
+       When the user expands, the previously-hidden .pub-row--extra items
+       fade-and-slide in with a small per-item stagger (--pub-i set inline
+       by the template). The peek item smoothly grows out of its clipped
+       height via the max-height transition declared above. */
+    @media (prefers-reduced-motion: no-preference) {
+        .pub-list--collapsible:not(.pub-list--expanded) .pub-show-all-chevron svg {
+            animation: pubChevronHint 2.4s ease-in-out infinite;
+        }
+
+        .pub-list--expanded .pub-row--extra {
+            animation: pubReveal 360ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+            /* Cap the stagger at 10 items (~220ms) so a 25-item list still
+               feels responsive — items beyond the cap all reveal together. */
+            animation-delay: calc(min(var(--pub-i, 0), 10) * 22ms);
+        }
+    }
+}
+
+@keyframes pubChevronHint {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: 0 2px; }
+}
+
+@keyframes pubReveal {
+    from { opacity: 0; transform: translateY(-0.4rem); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* cv-section
+   Awards & External Engagements rows. Reuses .news-row infrastructure
+   from subpage.css (border, hover, link affordance, arrow), but widens
+   the date column for free-form date strings like "Jul 2023 – Present"
+   that don't fit the publications' compact MM/YY two-line column. */
+.cv-section {
+    width: 100%;
+    max-width: var(--prose-measure);
+    margin-inline: auto;
+
+    .cv-row {
+        grid-template-columns: 9rem 1fr auto;
+        gap: var(--space-5);
+        padding-block: var(--space-3-5);
+        align-items: start;
+    }
+
+    .cv-row-date {
+        font-size: var(--fs-secondary);
+        font-weight: var(--fw-heading);
+        line-height: var(--lh-lede);
+        color: var(--main-color);
+        opacity: 0.55;
+        padding-top: 0.2rem;
+    }
+
+    .cv-row-title {
+        font-size: var(--fs-body);
+        line-height: var(--lh-lede);
+        font-weight: var(--fw-display);
+    }
+
+    .cv-row-zh {
+        font-weight: var(--fw-display);
+        color: color-mix(in srgb, var(--main-color) 70%, transparent);
+        font-size: 0.95em;
+    }
+
+    .cv-row-org-inline {
+        font-weight: var(--fw-display);
+        color: color-mix(in srgb, var(--main-color) 80%, transparent);
+    }
+
+    .cv-row-loc {
+        font-weight: var(--fw-display);
+        color: color-mix(in srgb, var(--main-color) 60%, transparent);
+        font-size: 0.95em;
+    }
+
+    .cv-row-org,
+    .cv-row-note {
+        font-size: var(--fs-secondary);
+        line-height: var(--lh-secondary);
+        color: color-mix(in srgb, var(--main-color) 65%, transparent);
+    }
+
+    .cv-row-note {
+        font-style: italic;
+        opacity: 0.85;
+    }
+}
+
+/* Secondary, low-emphasis link to the global E3 publications page.
+   Sits below all of a member's publication sections. */
+.publication-global-cta {
+    width: 100%;
+    max-width: var(--prose-measure);
+    margin-inline: auto;
+    margin-block-start: var(--space-2);
+    display: flex;
+    justify-content: center;
+
+    & a {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding-block: var(--space-1);
+        color: var(--main-color);
+        text-decoration: none;
+        font-size: var(--fs-secondary);
+        opacity: 0.7;
+        transition: opacity 200ms ease-out;
+
+        /* Underline that sweeps in from the left — mirrors the
+           .section-title-link interaction in general.css. */
+        &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0.05em;
+            height: 1px;
+            background: currentColor;
+            transform-origin: left;
+            transform: scaleX(0);
+            transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        & svg {
+            height: 0.75em;
+            width: auto;
+            transition: translate 200ms ease-out;
+        }
+
+        &:hover,
+        &:focus-visible {
+            opacity: 1;
+
+            &::after {
+                transform: scaleX(1);
+            }
+
+            & svg {
+                translate: 0.25rem 0;
+            }
+        }
+    }
+}
+
+.list {
+    .list-block {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+
+        & svg {
+            height: 1rem;
+        }
+
+        .list-title {
+            font-size: var(--fs-lede);
+        }
+    }
+}
+
+/* ============================================================
+   Phone overrides for member subpages (≤480px)
+   Hierarchy follows the same h1 ≥ h2 ≥ sub-sub rule as homepage.
+   At 14px root (set globally on phone in general.css), all sizes
+   shrink ~12.5% naturally — these tweaks are absolute targets.
+   ============================================================ */
+@media (max-width: 37.5rem) {
+    main {
+        /* Use the same gutter token as the homepage so the member page
+           lines up with section content edges. */
+        width: min(100%, 75rem);
+        padding-inline: var(--gutter-x);
+        padding-block: var(--space-6) var(--space-16);
+        gap: var(--space-8) var(--space-4);
+    }
+
+    .main-info {
+        gap: var(--space-5);
+        margin-top: var(--space-6);
+        grid-template-columns: 1fr;
+        justify-items: center;
+        /* Block (and child blocks via justify-items: center) stay centered;
+           text inside reads left-to-right per the global rule "block
+           centered, text left-aligned". */
+        text-align: left;
+
+        /* Smaller portrait — this IS the personal page, but the photo
+           was 320px (~20rem) which is awkward on a 360px viewport. */
+        .photo {
+            height: 12rem;
+            margin-right: 0;
+            margin-inline: auto;
+        }
+
+        .info-text {
+            margin-left: 0;
+            margin-top: var(--space-2);
+            gap: var(--space-1-5);
+            align-items: center;
+        }
+
+        .main-name {
+            justify-content: center;
+
+            & h1 {
+                font-size: var(--fs-h3);       /* 30px → ~26px @14px root */
+                line-height: var(--lh-h2);
+            }
+
+            & svg {
+                height: 2rem;
+            }
+        }
+
+        .sub-name {
+            font-size: var(--fs-body);            /* below h1 */
+        }
+
+        .position-text {
+            font-size: var(--fs-body-base);                /* below sub-name */
+            margin-top: var(--space-2);
+        }
+
+        .tags {
+            gap: var(--space-2);
+            margin-top: var(--space-4);
+            justify-content: center;
+        }
+    }
+
+    /* Section h2 — smaller, closer to following content. */
+    h2 {
+        font-size: var(--fs-h3);                /* 26px → ~22.75px @14px root */
+
+        &::after {
+            width: 0.5rem;
+            height: 0.1875rem;
+        }
+
+        &+* {
+            margin-block-start: var(--space-2-5);
+        }
+    }
+
+    /* About body text — strip text-indent on mobile. Indents read as
+       visual mass at narrow widths; without them, paragraphs feel
+       cleaner and lines start aligned with the prose column edge. */
+    #about, #interest {
+        .content p,
+        .content li {
+            text-indent: 0;
+        }
+
+        /* Tighter paragraph gap on mobile — pair with the --lh-body
+           tightening so prose feels more compact end-to-end. */
+        .content p + * {
+            margin-block-start: var(--space-3);
+        }
+
+        .content ul,
+        .content ol {
+            padding-inline-start: 1.25rem;
+        }
+    }
+
+    /* Research */
+    #research {
+        .content {
+            gap: var(--space-5);
+        }
+
+        .res-img-wrapper {
+            width: 100%;
+            max-width: 16rem;
+        }
+
+        .res-info .res-tag {
+            font-size: var(--fs-body);            /* sub-sub under h2 */
+        }
+
+        .res-info .res-info-minor {
+            font-size: var(--fs-secondary);
+            max-width: none;
+        }
+    }
+
+    /* CV section (awards + engagements) — compact density on mobile to
+       match publication-detail cards. Drop the row title from --fs-body
+       (16.6px, prose-tier) to --fs-body-base (14px, item-tier) so the
+       award/engagement title sits clearly below prose-body and above
+       secondary meta. Plus halve padding-block + gap so rows breathe
+       less. v3 audit field observation: about/awards/engagement felt
+       much larger than publication detail before this. */
+    .cv-section {
+        .cv-row {
+            grid-template-columns: 6.5rem 1fr;
+            gap: var(--space-2-5);
+            padding-block: var(--space-2);
+        }
+
+        .cv-row-title {
+            font-size: var(--fs-body-base);
+            line-height: var(--lh-h3);
+        }
+
+        .cv-row-date,
+        .cv-row-org,
+        .cv-row-note {
+            font-size: var(--fs-secondary);
+            line-height: var(--lh-secondary);
+        }
+    }
+
+    /* Publication blocks — match subpage.css's phone breakpoint behavior
+       (narrower date column, dropped arrow). My higher-specificity
+       .publication .news-row rule would otherwise win over subpage.css. */
+    .publication {
+        .news-row {
+            grid-template-columns: 3rem 1fr;
+            gap: var(--space-2-5);
+            padding-block: var(--space-3);
+            padding-inline: var(--space-1);
+        }
+
+        /* Restore the 3rd column on mobile when a Publisher button is
+           present — see subpage.css for the rationale. Scoped to .publication
+           here because member.css's `.publication .news-row` rule otherwise
+           wins specificity over subpage.css. */
+        .news-row:has(.pub-row-publisher) {
+            grid-template-columns: 3rem 1fr auto;
+        }
+
+        .news-row--no-date {
+            grid-template-columns: 1fr;
+        }
+
+        .news-row-arrow {
+            display: none;
+        }
+
+        /* Restore the type hierarchy on phone. subpage.css scales the title
+           down to 0.875rem at this breakpoint but leaves .publi-row-authors
+           at its desktop 0.9375rem, which makes the authors LARGER than the
+           title. Shrink the meta lines below the title size to fix that. */
+        /* T·7: floors — was 0.75/0.6875rem (below WCAG legibility on the
+           14-px mobile root). Bumped to keep the author rows readable. */
+        .publi-row-authors {
+            font-size: var(--fs-secondary);
+            line-height: var(--lh-lede);
+        }
+
+        .publi-row-journal {
+            font-size: var(--fs-eyebrow);
+            line-height: var(--lh-lede);
+        }
+
+        .pub-keyword-chip {
+            font-size: var(--fs-badge);
+            padding: 0.1rem 0.45rem;
+        }
+
+        /* Peek clip — shorter on phone (one line of title is enough). */
+        &.pub-list--collapsible:not(.pub-list--expanded) .pub-row--peek,
+        .pub-list--collapsible:not(.pub-list--expanded) .pub-row--peek {
+            max-height: 4rem;
+        }
+
+        .pub-show-all-wrap {
+            margin-block-start: var(--space-4);
+        }
+
+        .pub-show-all-btn {
+            --_adjusted-font-size: var(--fs-secondary);
+            --_adjusted-padding: 0.5em 1.25em;
+        }
+    }
+
+    .publication-global-cta {
+        margin-block-start: var(--space-1);
+
+        & a {
+            font-size: var(--fs-secondary);
+        }
+    }
+
+    .list {
+        .list-block .list-title {
+            font-size: var(--fs-body-base);
+        }
+    }
+}

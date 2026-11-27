@@ -1,0 +1,2951 @@
+/* ── Subpage header ──────────────────────────────────────────────────────
+   Quiet trail + clear current. Parent (back-link) is a small uppercase
+   eyebrow link sharing the .text-eyebrow recipe used across the site
+   (.mem-group-title, .publi-group-title, .ftr-col-title). The current
+   location reads as the dominant 1.5rem text — small enough to behave as
+   breadcrumb on detail pages that render their own visible <h1> below.
+
+   Padding-inline uses --gutter-x and constrains inner content to 80rem
+   so the logo aligns flush with every section below it. */
+
+/* S·3 — header chrome trimmed ~30%. Padding-block 1.25rem → 0.875rem,
+   logo height 2.25rem → 2rem (desktop), trail-current --fs-heading-s
+   → 1.25rem. Result: ~4.5rem header height instead of ~6rem at desktop,
+   ~3.5rem instead of ~4.5rem on tablet. Content sits earlier in the
+   viewport; news article pages drop ~1.5rem of chrome above the hero. */
+.subpage-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    padding-block: var(--space-3-5);
+    padding-inline: var(--gutter-x);
+    background-color: var(--main-bg-color);
+    border-bottom: 0.125rem solid var(--main-color);
+}
+
+.subpage-header-inner {
+    width: min(100%, 80rem);
+    margin-inline: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-7);
+}
+
+/* Homepage: fixed (out of flow, so the hero keeps its full height) and
+   parked above the viewport until the hero scrolls past — the hero stays an
+   uninterrupted brand moment, then the nav slides in as a table of contents
+   with scroll-spy. */
+.subpage-header--home {
+    position: fixed;
+    inset-inline: 0;
+    translate: 0 -100%;
+    /* WCAG 2.4.7 / 2.4.11 — parked off-screen, this header must also be
+       inert: without `visibility`, its logo + nav links stay in the tab
+       order while invisible, and tabbing from page load sends focus
+       through eight off-viewport controls that never scroll into view.
+       `visibility: hidden` (not `display: none`) removes descendants from
+       the tab order while still letting `translate` animate. `visibility`
+       is listed in the transition so the flip is timed correctly: per the
+       CSS Transitions spec, a property transitioning to/from `visible`
+       uses `visible` for the whole run except the very end, so becoming
+       hidden only happens once the slide-out has fully finished (and
+       becoming visible happens immediately) — no jarring snap either way. */
+    visibility: hidden;
+    transition:
+        translate 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.subpage-header--home.is-visible {
+    translate: 0 0;
+    visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .subpage-header--home {
+        transition: none;
+    }
+}
+
+.subpage-header-logo {
+    flex-shrink: 0;
+    transition: var(--hover-transition-time);
+}
+
+.subpage-header-logo img {
+    /* Wordmark is 4.94:1 (e3-center-logo-inline.svg) — height-based
+       sizing keeps the typographic weight aligned with the breadcrumb
+       trail-current at every breakpoint. S·3 trim: 2.25rem → 2rem. */
+    height: 2rem;
+    width: auto;
+    display: block;
+    transition: var(--hover-transition-time);
+}
+
+.subpage-header-logo:hover {
+    opacity: 0.75;
+    translate: var(--block-hover-translate) var(--block-hover-translate);
+}
+
+/* ── Trail ───────────────────────────────────────────────────────────────
+   On detail pages with a back-link, the trail stacks: small eyebrow row
+   (parent ›) above the current title. On listing pages the eyebrow row
+   is absent — the title sits alone at 1.5rem so the bar still reads full. */
+/* Breadcrumb lives in the content flow (see subpage-header.html), so the
+   header bar stays one row at every width. Same 80rem band + --gutter-x as
+   the header above it, so the trail aligns with the wordmark. */
+.page-trail {
+    width: min(100%, 80rem);
+    margin-inline: auto;
+    padding-inline: var(--gutter-x);
+    padding-block-start: var(--space-6);
+
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 var(--space-2);
+}
+
+.trail-parent {
+    font-size: var(--fs-eyebrow);
+    font-weight: var(--fw-heading);
+    letter-spacing: 0.14em;
+    line-height: var(--lh-eyebrow);
+    text-transform: uppercase;
+    color: var(--main-color);
+    opacity: 0.55;
+    white-space: nowrap;
+    transition: opacity var(--hover-transition-time);
+
+    /* Separator chained to the parent so the trail keeps exactly two
+       flex children — without this, the column layout below pushes
+       the › onto its own row between the eyebrow and the current title. */
+    &::after {
+        content: '›';
+        margin-inline-start: 0.35rem;
+        opacity: 0.6;
+        letter-spacing: 0;
+    }
+
+    &:hover {
+        opacity: 1;
+    }
+}
+
+.trail-current {
+    /* Quiet now that it sits in content above the page's own h1 rather than
+       standing in for it in the bar. Wraps instead of truncating — there is
+       no single-row constraint here. */
+    font-size: var(--fs-secondary);
+    font-weight: var(--fw-heading);
+    line-height: var(--lh-secondary);
+    color: var(--main-color);
+    opacity: 0.55;
+    min-width: 0;
+}
+
+/* ── Header primary nav ──────────────────────────────────────────────────
+   Desktop-only primary navigation (>64rem); below that the skewed drawer
+   takes over and this hides — one navigation system per breakpoint.
+
+   Brand language borrowed, not invented: the current-section marker is the
+   sage bar from the h3 underline motif, and hover carries the same −1px
+   up-left nudge every .skewed-block uses. No new colour, type tier, or
+   surface — text links are not surfaces, so the skew motif does not apply. */
+.hdr-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-5);
+    flex-shrink: 0;
+}
+
+.hdr-nav-a {
+    font-size: var(--fs-secondary);
+    font-weight: var(--fw-heading);
+    letter-spacing: 0.01em;
+    color: var(--main-color);
+    opacity: 0.55;
+    text-decoration: none;
+    white-space: nowrap;
+    padding-block: 0.125rem;
+    border-block-end: 0.125rem solid transparent;
+    transition:
+        opacity var(--hover-transition-time),
+        border-color var(--hover-transition-time),
+        translate var(--hover-transition-time);
+
+    &:hover {
+        opacity: 1;
+        translate: var(--block-hover-translate) var(--block-hover-translate);
+    }
+
+    &:focus-visible {
+        outline: 0.125rem solid var(--main-color);
+        outline-offset: 0.25rem;
+    }
+
+    /* Current section — set by the template on subpages, by scroll-spy on
+       the homepage (general.js). */
+    &.is-current {
+        opacity: 1;
+        border-color: var(--secondary-color);
+    }
+}
+
+/* ── Grouped-nav dropdown ([IA-1]) ────────────────────────────────────────
+   The pub-filter disclosure pattern in the drawer's material: a miniature
+   skewed block hanging under the trigger. Hover and :focus-within open it
+   in pure CSS so keyboard works without JS; general.js layers click
+   toggle, Esc, outside-close, and aria-expanded sync. Only exists with
+   the inline nav (>64rem) — the drawer carries the groups below that. */
+.hdr-nav-group {
+    position: relative;
+}
+
+.hdr-nav-trigger {
+    /* <button> reset down to the .hdr-nav-a recipe it shares — keep the
+       class's transparent border-block-end as the is-current underline.
+       No `font` shorthand here: it would out-cascade .hdr-nav-a's
+       font-size/weight (this rule comes later) and demote the triggers
+       to body type; the universal font-family rule plus .hdr-nav-a
+       already style <button> text fully. */
+    background: none;
+    border-block-start: 0;
+    border-inline: 0;
+    padding-inline: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.hdr-nav-chev {
+    width: 0.625rem;
+    aspect-ratio: 1;
+    transition: rotate var(--hover-transition-time);
+}
+
+.hdr-nav-group:hover .hdr-nav-chev,
+.hdr-nav-group:focus-within .hdr-nav-chev,
+.hdr-nav-group.is-open .hdr-nav-chev {
+    rotate: 180deg;
+}
+
+.hdr-nav-panel {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    min-width: 11rem;
+    padding: var(--space-2);
+    background: var(--main-bg-color);
+    border: 0.125rem solid var(--main-color);
+    border-radius: 0.375rem;
+    box-shadow: var(--block-shadow-shift) var(--block-shadow-shift) var(--main-shadow-color);
+    transform: translate(-50%, -0.25rem) skewX(var(--block-skew));
+    visibility: hidden;
+    opacity: 0;
+    transition:
+        opacity var(--hover-transition-time),
+        transform var(--hover-transition-time),
+        visibility 0s linear var(--hover-transition-time);
+}
+
+.hdr-nav-group:hover .hdr-nav-panel,
+.hdr-nav-group:focus-within .hdr-nav-panel,
+.hdr-nav-group.is-open .hdr-nav-panel {
+    visibility: visible;
+    opacity: 1;
+    transform: translate(-50%, 0) skewX(var(--block-skew));
+    transition: opacity var(--hover-transition-time), transform var(--hover-transition-time);
+}
+
+.hdr-panel-a {
+    display: block;
+    transform: skewX(var(--content-skew));
+    font-size: var(--fs-secondary);
+    font-weight: var(--fw-heading);
+    color: var(--main-color);
+    opacity: 0.7;
+    text-decoration: none;
+    white-space: nowrap;
+    padding: var(--space-3) var(--space-4);
+    border-radius: 0.25rem;
+    transition: opacity var(--hover-transition-time), background var(--hover-transition-time);
+
+    &:hover,
+    &:focus-visible {
+        opacity: 1;
+        background: color-mix(in srgb, var(--main-color) 6%, transparent);
+    }
+
+    &.is-current {
+        opacity: 1;
+        color: var(--accent-ink);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hdr-nav-panel,
+    .hdr-nav-chev,
+    .hdr-panel-a {
+        transition: none;
+    }
+}
+
+@media (max-width: 64rem) {
+    .subpage-header {
+        padding-block: var(--space-3);
+    }
+
+    .subpage-header-inner {
+        gap: var(--space-5);
+        /* Reserve space for the fixed Menu button, which only exists here. */
+        padding-inline-end: 5.5rem;
+    }
+
+    .subpage-header-logo img {
+        height: 1.75rem;
+    }
+
+    .hdr-nav {
+        display: none;
+    }
+
+    .page-trail {
+        padding-block-start: var(--space-5);
+    }
+}
+
+@media (max-width: 37.5rem) {
+    /* Compact phone header — single horizontal row. The wordmark image
+       swaps to the icon-only mark via <picture>, freeing horizontal space
+       so logo + trail + menu button all fit on one row. The eyebrow
+       parent + separator + current chain inline so the trail stays one
+       line tall. */
+    .subpage-header {
+        padding-block: var(--space-3);
+    }
+
+    .subpage-header-inner {
+        gap: var(--space-3);
+        padding-inline-end: 3rem;
+    }
+
+    .subpage-header-logo img {
+        height: 1.5rem;
+    }
+
+    .page-trail {
+        gap: 0 var(--space-1-5);
+    }
+
+    /* P2·14 — was 0.625rem (10 px), below the WCAG advisory ~12 px
+       minimum for body-adjacent text on mobile. Lifted to 0.75rem
+       (12 px) — still functions as a quiet eyebrow before the trail
+       separator, just no longer microtype. */
+    .trail-parent {
+        font-size: var(--fs-eyebrow);
+        flex-shrink: 0;
+    }
+
+    .trail-current {
+        font-weight: var(--fw-display);
+    }
+}
+
+/* Subpage section layout (replaces section:has(.section-title) for subpages).
+   Scoped to subpage classes — using #ID selectors here was bleeding into
+   the homepage's <section id="members"> etc. and overriding the gutter.
+   Padding-inline reuses the homepage --gutter-x token for consistency. */
+.members-subpage,
+.news-subpage,
+.publications-subpage,
+.projects-subpage,
+.group-life-subpage,
+.contact-subpage {
+    width: min(100%, 80rem);
+    margin-inline: auto;
+    padding-block: var(--space-16) var(--space-32);
+    padding-inline: var(--gutter-x);
+}
+
+/* ── Members subpage redesign ─────────────────────────────────────── */
+
+.members-subpage {
+    /* Override the generic #members h3 border treatment */
+    & .mem-group-title {
+        border-bottom: none !important;
+        margin-block: var(--space-12) 0 !important;
+        padding-block-end: 0 !important;
+
+        font-size: var(--fs-eyebrow);
+        font-weight: var(--fw-heading);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--main-color);
+        opacity: 0.4 !important;
+    }
+
+    & .mem-group:first-child .mem-group-title {
+        margin-block-start: 0 !important;
+    }
+
+    /* ── Member row ─────────────────────────────────────────────────── */
+
+    & .mem-rows {
+        margin-block-start: var(--space-4);
+        border-top: 0.0625rem solid color-mix(in srgb, var(--main-color) 14%, transparent);
+    }
+
+    & .mem-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-6);
+        padding-block: var(--space-7);
+        padding-inline-start: 1.25rem;
+        padding-inline-end: 0.25rem;
+        border-bottom: 0.0625rem solid color-mix(in srgb, var(--main-color) 14%, transparent);
+        text-decoration: none;
+        transition: background var(--hover-transition-time);
+
+        &.mem-row--link {
+            cursor: pointer;
+
+            &:hover {
+                background: color-mix(in srgb, var(--main-color) 3%, transparent);
+
+                & .mem-row-photo {
+                    translate: calc(-1 * var(--block-hover-translate)) calc(-1 * var(--block-hover-translate));
+                    box-shadow: var(--block-hover-shadow-shift) var(--block-hover-shadow-shift) var(--main-shadow-color);
+                    border-radius: calc(1.5 * 0.3125rem);
+                }
+
+                & .mem-row-arrow {
+                    opacity: 0.7;
+                    & svg { translate: 0.3rem 0; }
+                }
+            }
+
+            &:active {
+                & .mem-row-photo {
+                    translate: 0 0;
+                    box-shadow: var(--block-shadow-shift) var(--block-shadow-shift) var(--main-shadow-color);
+                }
+            }
+        }
+    }
+
+    /* Photo + info grouped as one block component */
+    & .mem-card {
+        display: flex;
+        align-items: center;
+        gap: var(--space-14);
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* Portrait 3:4 photo — consistent regardless of source image shape */
+    & .mem-row-photo {
+        --_img-width: 9rem;
+        --_img-border-w: 0.125rem;
+        --_img-border-r: 0.3125rem;
+
+        --_block-width: calc(var(--_img-width) + 2 * var(--_img-border-w));
+        /* 3:4 portrait: height = width × 4/3 */
+        --_block-height: calc(var(--_img-width) * 4 / 3 + 2 * var(--_img-border-w));
+        --_adjusted-border-width: var(--_img-border-w);
+        --_adjusted-border-radius: var(--_img-border-r);
+        --_adjusted-shadow-shift: var(--block-shadow-shift);
+        --_content-width: calc((1 + tan(var(--content-skew))) * var(--_img-width));
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-size: auto 100%;
+        transition: var(--hover-transition-time);
+        flex-shrink: 0;
+
+        & img {
+            /* Fill the portrait container regardless of source image dimensions */
+            height: var(--_block-height);
+            object-fit: cover;
+            object-position: center 15%;
+        }
+    }
+
+    & .mem-row-info {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-1-5);
+        min-width: 0;
+    }
+
+    & .mem-row-names {
+        display: flex;
+        align-items: baseline;
+        gap: var(--space-2-5);
+        flex-wrap: wrap;
+    }
+
+    & .mem-row-en {
+        font-size: var(--fs-h2);
+        font-weight: var(--fw-heading);
+        line-height: var(--lh-flush);
+        letter-spacing: -0.025em;
+        color: var(--main-color);
+    }
+
+    & .mem-row-zh {
+        font-size: var(--fs-lede);
+        font-weight: var(--fw-body);
+        line-height: var(--lh-flush);
+        opacity: 0.6;
+        color: var(--main-color);
+    }
+
+    & .mem-row-position {
+        margin-block-start: var(--space-1);
+
+        & p {
+            margin: 0;
+            line-height: var(--lh-lede);
+
+            &:first-child {
+                font-size: var(--fs-body);
+                font-weight: var(--fw-heading);
+                color: var(--accent-ink);
+                margin-block-end: 0.2rem;
+            }
+
+            &:not(:first-child) {
+                font-size: var(--fs-body-base);
+                opacity: 0.6;
+                color: var(--main-color);
+            }
+        }
+    }
+
+    & .mem-row-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        margin-block-start: var(--space-2-5);
+
+        & .mem-row-tag {
+            --_adjusted-padding: 0.2rem 0.5rem;
+            --_adjusted-font-size: var(--fs-secondary);
+            --_adjusted-border-radius: 0.1875rem;
+
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+
+            /* Icon sized to match tag font (0.8125rem) */
+            & svg {
+                width: 0.8125rem;
+                height: 0.8125rem;
+            }
+        }
+    }
+
+    & .mem-row-arrow {
+        flex-shrink: 0;
+        opacity: 0.2;
+        transition: opacity var(--hover-transition-time);
+
+        /* Arrow sized to match position text context (~1rem) */
+        & svg {
+            width: 1rem;
+            height: 1rem;
+            display: block;
+            transition: translate var(--hover-transition-time);
+        }
+    }
+
+    /* ── Alumni grid ─────────────────────────────────────────────────── */
+
+    & .mem-group--alumni .filter {
+        margin-block: var(--space-4) 0;
+    }
+
+    & .mem-alum-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+        gap: var(--space-8) var(--space-5);
+        margin-block-start: var(--space-6);
+    }
+
+    & .mem-alum-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-2-5);
+        text-decoration: none;
+
+        &[href] {
+            cursor: pointer;
+
+            &:hover {
+                & .mem-alum-photo {
+                    translate: calc(-1 * var(--block-hover-translate)) calc(-1 * var(--block-hover-translate));
+                    box-shadow: var(--block-hover-shadow-shift) var(--block-hover-shadow-shift) var(--main-shadow-color);
+                    border-radius: calc(1.5 * 0.25rem);
+                }
+                & .mem-alum-name {
+                    translate: calc(-1 * var(--block-hover-translate)) calc(-1 * var(--block-hover-translate));
+                }
+            }
+            &:active {
+                & .mem-alum-photo {
+                    translate: 0 0;
+                    box-shadow: var(--block-shadow-shift) var(--block-shadow-shift) var(--main-shadow-color);
+                }
+                & .mem-alum-name { translate: 0 0; }
+            }
+        }
+    }
+
+    /* Alumni photo — portrait 3:4, consistent with current member photos */
+    & .mem-alum-photo {
+        --_img-width: 5.5rem;
+        --_img-border-w: 0.125rem;
+        --_img-border-r: 0.25rem;
+
+        --_block-width: calc(var(--_img-width) + 2 * var(--_img-border-w));
+        /* 3:4 portrait */
+        --_block-height: calc(var(--_img-width) * 4 / 3 + 2 * var(--_img-border-w));
+        --_adjusted-border-width: var(--_img-border-w);
+        --_adjusted-border-radius: var(--_img-border-r);
+        --_adjusted-shadow-shift: var(--block-shadow-shift);
+        --_content-width: calc((1 + tan(var(--content-skew))) * var(--_img-width));
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-size: auto 100%;
+        transition: var(--hover-transition-time);
+        flex-shrink: 0;
+
+        & img {
+            /* Fill the portrait container consistently */
+            height: var(--_block-height);
+            object-fit: cover;
+            object-position: center 15%;
+        }
+    }
+
+    & .mem-alum-name {
+        text-align: center;
+        transition: translate var(--hover-transition-time);
+
+        & .mem-alum-en {
+            display: block;
+            font-size: var(--fs-body-base);
+            font-weight: var(--fw-heading);
+            line-height: var(--lh-h3);
+            color: var(--main-color);
+        }
+
+        & .mem-alum-zh {
+            display: block;
+            font-size: var(--fs-secondary);
+            opacity: 0.5;
+            color: var(--main-color);
+            margin-block-start: 0.1rem;
+        }
+    }
+
+    /* ── Responsive ──────────────────────────────────────────────────── */
+
+    @media (max-width: 64rem) {
+        & .mem-row {
+            gap: var(--space-3);
+            padding-block: var(--space-5);
+        }
+
+        & .mem-card { gap: var(--space-8); }
+
+        & .mem-row-arrow { display: none; }
+
+        & .mem-row-photo {
+            --_img-width: 7rem;
+        }
+
+        & .mem-row-en { font-size: var(--fs-h3); }
+        & .mem-row-zh { font-size: var(--fs-body-base); }
+
+        & .mem-alum-grid {
+            grid-template-columns: repeat(auto-fill, minmax(5rem, 1fr));
+            gap: var(--space-6) var(--space-3);
+        }
+
+        & .mem-alum-photo {
+            --_img-width: 4.5rem;
+        }
+    }
+}
+
+/* Anchor targets for the People nav dropdown ([IA-1]) — group titles land
+   clear of the sticky header when jumped to. */
+.mem-group {
+    scroll-margin-top: calc(var(--header-h) + var(--space-4));
+}
+
+/* ── About subpage ([IA-2]) ───────────────────────────────────────────────
+   Editorial layout that rhymes with the contact page: display-scale lead
+   (same recipe as .contact-lead, sage accent included), prose column left,
+   a rail of skewed fact cards right. Card numbers derive from the
+   members/publications data at build time. */
+.about-subpage {
+    width: min(100%, 80rem);
+    margin-inline: auto;
+    padding-inline: var(--gutter-x);
+    padding-block: var(--space-16) var(--space-24);
+}
+
+/* Page head — title block left, brand logos right; wraps on narrow. */
+.about-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-8) var(--space-10);
+    margin-block-end: var(--space-14);
+}
+
+.about-logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-8);
+}
+
+.about-lead {
+    font-size: var(--fs-h1);
+    font-weight: var(--fw-display);
+    line-height: var(--lh-h1);
+    letter-spacing: -0.025em;
+    color: var(--main-color);
+    margin-block-end: var(--space-3);
+
+    display: inline-flex;
+    align-items: baseline;
+
+    /* Sage end-mark — the same gesture .contact-lead carries. */
+    &::after {
+        content: '';
+        inline-size: 0.5em;
+        block-size: 0.14em;
+        margin-inline-start: 0.25em;
+        background: var(--secondary-color);
+    }
+}
+
+.about-tagline {
+    font-size: var(--fs-lede);
+    font-weight: var(--fw-display);
+    color: var(--accent-ink);
+    letter-spacing: 0.01em;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    gap: var(--space-16);
+    align-items: start;
+}
+
+.about-prose {
+    max-width: var(--para-max-width);
+
+    & p + p {
+        margin-block-start: var(--space-4);
+    }
+}
+
+/* Margins only — typography comes from the .text-eyebrow utility. */
+.about-eyebrow {
+    margin-block: var(--space-12) var(--space-4);
+}
+
+.about-cta {
+    margin-block-start: var(--space-12);
+    justify-content: flex-start;
+}
+
+/* ── Research Topics subpage ([IA-3]) ─────────────────────────────────────
+   Editorial pillar layout: display lead (contact/about recipe), pillar
+   heads with bilingual pairing, and flat outlined cluster cards in a
+   two-column grid — 13 repeating tiles are dense chrome, so flat per the
+   motif rule. Content lives in contents/research/research.json. */
+.research-subpage {
+    width: min(100%, 80rem);
+    margin-inline: auto;
+    padding-inline: var(--gutter-x);
+    padding-block: var(--space-16) var(--space-24);
+}
+
+.research-lead {
+    font-size: var(--fs-h1);
+    font-weight: var(--fw-display);
+    line-height: var(--lh-h1);
+    letter-spacing: -0.025em;
+    color: var(--main-color);
+    margin-block-end: var(--space-3);
+
+    display: inline-flex;
+    align-items: baseline;
+
+    &::after {
+        content: '';
+        inline-size: 0.5em;
+        block-size: 0.14em;
+        margin-inline-start: 0.25em;
+        background: var(--secondary-color);
+    }
+}
+
+.research-tagline {
+    font-size: var(--fs-lede);
+    font-weight: var(--fw-display);
+    color: var(--accent-ink);
+    letter-spacing: 0.01em;
+    margin-block-end: var(--space-6);
+}
+
+.res-pillar {
+    margin-block-start: var(--space-14);
+    scroll-margin-top: calc(var(--header-h) + var(--space-4));
+}
+
+.res-pillar-title {
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-display);
+    line-height: var(--lh-h3);
+    letter-spacing: -0.02em;
+    color: var(--main-color);
+}
+
+.res-pillar-zh {
+    font-family: var(--font-zh);
+    font-size: var(--fs-body);
+    font-weight: var(--fw-light);
+    opacity: 0.55;
+    margin-inline-start: var(--space-2);
+}
+
+.res-pillar-lede {
+    font-size: var(--fs-body-base);
+    color: color-mix(in srgb, var(--main-color) 75%, transparent);
+    margin-block: var(--space-2) var(--space-6);
+    max-width: var(--para-max-width);
+}
+
+.res-clusters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+}
+
+.res-cluster {
+    border: 0.0625rem solid var(--line-soft);
+    border-radius: 0.375rem;
+    padding: var(--space-5) var(--space-6);
+}
+
+.res-cluster-title {
+    font-size: var(--fs-body);
+    font-weight: var(--fw-heading);
+    letter-spacing: -0.01em;
+    color: var(--main-color);
+    /* Zero the global h3 top margin — the card's padding is the spacing. */
+    margin-block: 0 var(--space-2);
+}
+
+.res-cluster-desc {
+    font-size: var(--fs-secondary);
+    line-height: var(--lh-secondary);
+    color: var(--main-color);
+    opacity: 0.7;
+}
+
+.research-subpage .section-cta {
+    margin-block-start: var(--space-14);
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+}
+
+@media (max-width: 64rem) {
+    .res-clusters {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 37.5rem) {
+    .research-lead {
+        font-size: var(--fs-h2);
+    }
+
+    .research-tagline {
+        font-size: var(--fs-body-base);
+    }
+
+    .res-cluster {
+        padding: var(--space-4) var(--space-5);
+    }
+}
+
+/* ── Fact list — flat hairline rows (dense repeating chrome per the
+   motif rule; the skew stays reserved for singular gestures). ────────── */
+.about-cards {
+    display: flex;
+    flex-direction: column;
+    border-top: 0.0625rem solid var(--line-soft);
+}
+
+.about-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-block: var(--space-5);
+    border-bottom: 0.0625rem solid var(--line-soft);
+    text-decoration: none;
+    color: var(--main-color);
+}
+
+a.about-card {
+    transition: background var(--hover-transition-time);
+
+    &:hover,
+    &:focus-visible {
+        background: color-mix(in srgb, var(--main-color) 3%, transparent);
+    }
+}
+
+.about-card-num {
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-h1);
+    letter-spacing: -0.025em;
+    line-height: var(--lh-h3);
+}
+
+.about-card-sub {
+    font-size: var(--fs-secondary);
+    line-height: var(--lh-secondary);
+    opacity: 0.7;
+}
+
+@media (max-width: 64rem) {
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-10);
+    }
+
+    .about-logos {
+        gap: var(--space-8);
+    }
+}
+
+@media (max-width: 37.5rem) {
+    .about-lead {
+        font-size: var(--fs-h2);
+    }
+
+    .about-tagline {
+        font-size: var(--fs-body-base);
+        margin-block-end: var(--space-8);
+    }
+
+    .about-logos img {
+        height: 3.5rem;
+        width: auto;
+    }
+}
+
+/* ── Principal Investigator featured row ──────────────────────────────── */
+
+.mem-group--pi {
+    & .mem-row-photo {
+        --_img-width: 11rem;
+    }
+
+    & .mem-row-names {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-1-5);
+    }
+
+    & .mem-row-en {
+        font-size: var(--fs-h1);
+        letter-spacing: -0.03em;
+    }
+
+    & .mem-row-zh {
+        font-size: var(--fs-lede);
+        opacity: 0.5;
+    }
+
+    & .mem-row-position {
+        margin-block-start: var(--space-2);
+
+        & p:first-child {
+            font-size: var(--fs-body);
+        }
+
+        & p:not(:first-child) {
+            font-size: var(--fs-secondary);
+        }
+    }
+
+    & .mem-row-links {
+        margin-block-start: var(--space-4);
+    }
+
+    @media (max-width: 64rem) {
+        & .mem-row-photo {
+            --_img-width: 8rem;
+        }
+
+        & .mem-row-en { font-size: var(--fs-h2); }
+        & .mem-row-zh { font-size: var(--fs-body); }
+    }
+}
+
+/* ── News Archive Page ──────────────────────────────────────────────────── */
+
+/* Filter bar */
+.news-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-block-end: var(--space-14);
+}
+
+.news-filter-tab {
+    padding: 0.375rem 1.125rem;
+    border: 0.125rem solid color-mix(in srgb, var(--main-color) 22%, transparent);
+    border-radius: 2rem;
+    font-size: var(--fs-secondary);
+    font-weight: var(--fw-heading);
+    letter-spacing: 0.01em;
+    color: var(--main-color);
+    background: transparent;
+    cursor: pointer;
+    opacity: 0.5;
+    transition:
+        opacity var(--hover-transition-time),
+        background var(--hover-transition-time),
+        border-color var(--hover-transition-time),
+        color var(--hover-transition-time);
+
+    &:hover {
+        opacity: 0.85;
+        border-color: color-mix(in srgb, var(--main-color) 45%, transparent);
+    }
+
+    &.is-active {
+        opacity: 1;
+        background: var(--main-color);
+        color: var(--main-bg-color);
+        border-color: var(--main-color);
+    }
+
+    &:focus-visible {
+        outline: 0.125rem solid var(--main-color);
+        outline-offset: 0.25rem;
+    }
+}
+
+/* Reveal animation — fires when hidden is removed by JS */
+@keyframes newsReveal {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.news-all-section,
+.news-cat-section {
+    animation: newsReveal 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Category section */
+.news-cat-section {
+    margin-block-end: var(--space-16);
+}
+
+/* Category header for the per-category tab panels. The active tab in the
+   filter bar already names the visible category, so the section heading
+   would just duplicate it visually — keep the <h2> for semantic outline
+   and screen readers but hide it visually. */
+.news-cat-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Rows container */
+.news-rows {
+    border-top: 0.0625rem solid var(--line-soft);
+}
+
+/* Individual row */
+.news-row {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr auto;
+    align-items: center;
+    gap: var(--space-6);
+    padding-block: var(--space-4);
+    /* No padding-inline — first column aligns with the section gutter. */
+    border-bottom: 0.0625rem solid var(--line-soft);
+    text-decoration: none;
+}
+
+/* The hidden attribute toggled by the publications filter JS (row.hidden =
+   !match) needs to win over the .news-row's explicit `display: grid`. The
+   same goes for the trailing show-more button and the trigger count chip,
+   both of which carry explicit display values that would otherwise keep
+   them visible when JS sets [hidden]. */
+.news-row[hidden],
+.publi-show-more[hidden],
+.pub-filter-trigger-count[hidden] {
+    display: none !important;
+}
+
+.news-row--no-date {
+    grid-template-columns: 1fr auto;
+}
+
+.news-row--link {
+    cursor: pointer;
+    transition: background var(--hover-transition-time);
+
+    /* C·5 — row hover language: ONLY background tint + arrow nudge.
+       The previous title-opacity drop was a third cue layered on top
+       and read as "the title is dimming, not the row is brightening" —
+       confusing in lists where the user is scanning titles. Strip the
+       opacity shift; the tint + arrow do the work cleanly. */
+    &:hover {
+        background: color-mix(in srgb, var(--main-color) 4%, transparent);
+
+        & .news-row-arrow {
+            opacity: 0.7;
+
+            & svg {
+                translate: 0.2rem 0;
+            }
+        }
+    }
+
+    /* external links: arrow goes up-right on hover */
+    &[target="_blank"]:hover .news-row-arrow svg {
+        translate: 0.15rem -0.15rem;
+    }
+}
+
+/* Date column */
+.news-row-date {
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.news-row-mm {
+    font-size: var(--fs-secondary);
+    font-weight: var(--fw-heading);
+    color: var(--main-color);
+    opacity: 0.45;
+    line-height: var(--lh-lede);
+}
+
+.news-row-yy {
+    font-size: var(--fs-lede);
+    font-weight: var(--fw-display);
+    letter-spacing: -0.025em;
+    line-height: var(--lh-h1);
+    color: var(--main-color);
+}
+
+/* Body wrapper (used in all-view to stack badge + title) */
+.news-row-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+}
+
+/* Category badge — color-coded pill (only in all-view) */
+.news-row-badge {
+    display: inline-block;
+    width: fit-content;
+    font-size: var(--fs-badge);
+    font-weight: var(--fw-heading);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.55rem;
+    border-radius: 2rem;
+    line-height: var(--lh-eyebrow);
+
+    /* Text uses the deepened --cat-*-text tier (WCAG-safe on the pale
+       tint); the tint keeps the raw category hue so pills stay colorful. */
+    &[data-cat="Faculty Honors"] {
+        color: var(--cat-faculty-text);
+        background: color-mix(in srgb, var(--secondary-color) 22%, transparent);
+    }
+
+    &[data-cat="Student Awards"] {
+        color: var(--cat-student-text);
+        background: color-mix(in srgb, var(--cat-student) 13%, transparent);
+    }
+
+    &[data-cat="In the Media"] {
+        color: var(--cat-media-text);
+        background: color-mix(in srgb, var(--cat-media) 13%, transparent);
+    }
+
+    &[data-cat="Events and Exchanges"] {
+        color: var(--cat-events-text);
+        background: color-mix(in srgb, var(--cat-events) 13%, transparent);
+    }
+
+    &[data-cat="Education and Outreach"] {
+        color: var(--cat-outreach-text);
+        background: color-mix(in srgb, var(--cat-outreach) 14%, transparent);
+    }
+}
+
+/* Title */
+.news-row-title {
+    font-size: var(--fs-body);
+    line-height: var(--lh-body-base);
+    color: var(--main-color);
+    transition: opacity var(--hover-transition-time);
+    margin: 0;
+}
+
+/* Arrow */
+.news-row-arrow {
+    opacity: 0.18;
+    flex-shrink: 0;
+    transition: opacity var(--hover-transition-time);
+
+    & svg {
+        width: 0.875rem;
+        height: 0.875rem;
+        display: block;
+        fill: var(--main-color);
+        transition: translate var(--hover-transition-time);
+    }
+}
+
+/* ── Year-grouped news listing ──────────────────────────────────────────
+   The listing page groups rows under a sticky year label in a left rail.
+   Scoped to .news-subpage so the shared .news-row base (also used by the
+   publications page and the home news section) is untouched. */
+
+.news-subpage .news-filter-bar {
+    margin-block-end: var(--space-5);
+}
+
+.news-jump {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-4);
+    margin-block-end: var(--space-12);
+}
+
+.news-jump-label {
+    font-size: var(--fs-eyebrow);
+    font-weight: var(--fw-heading);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--main-color);
+    opacity: 0.4;
+}
+
+.news-jump-link {
+    font-size: var(--fs-secondary);
+    font-weight: var(--fw-heading);
+    color: var(--main-color);
+    opacity: 0.6;
+    text-decoration: none;
+    border-block-end: 0.0625rem solid transparent;
+    transition:
+        opacity var(--hover-transition-time),
+        border-color var(--hover-transition-time);
+
+    &:hover {
+        opacity: 1;
+        border-color: color-mix(in srgb, var(--main-color) 45%, transparent);
+    }
+
+    &:focus-visible {
+        outline: 0.125rem solid var(--main-color);
+        outline-offset: 0.25rem;
+    }
+}
+
+.news-year-group {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    column-gap: var(--space-6);
+    align-items: start;
+    /* Anchor jumps land below the fixed header. */
+    scroll-margin-block-start: calc(var(--header-h) + var(--space-4));
+
+    & + .news-year-group {
+        margin-block-start: var(--space-10);
+    }
+
+    &[hidden] {
+        display: none !important;
+    }
+}
+
+.news-year-label {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-4));
+    margin: 0;
+    padding-block-start: var(--space-3);
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-display);
+    letter-spacing: -0.025em;
+    line-height: var(--lh-h1);
+    color: var(--main-color);
+}
+
+/* Rows inside a year group: the year lives in the rail, so the date column
+   narrows to month-only; an optional thumbnail column appears on rows whose
+   detail page has a hero image. */
+.news-subpage .news-year-group .news-row {
+    grid-template-columns: 3.25rem 1fr auto;
+    gap: var(--space-5);
+}
+
+.news-subpage .news-year-group .news-row--thumb {
+    grid-template-columns: 3.25rem 4.5rem 1fr auto;
+}
+
+.news-row-thumb {
+    width: 4.5rem;
+    height: 3rem;
+    object-fit: cover;
+    border-radius: 0.375rem;
+    display: block;
+}
+
+/* Older years collapsed behind a show-more control (mirrors the
+   publications page's .publi-show-more language). */
+.news-show-older {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    margin: var(--space-10) auto 0;
+    padding: 0.375rem 1.25rem;
+    border: 0.125rem solid color-mix(in srgb, var(--main-color) 22%, transparent);
+    border-radius: 2rem;
+    font-size: var(--fs-secondary);
+    font-weight: var(--fw-heading);
+    letter-spacing: 0.01em;
+    color: var(--main-color);
+    background: transparent;
+    cursor: pointer;
+    opacity: 0.55;
+    transition:
+        opacity var(--hover-transition-time),
+        border-color var(--hover-transition-time);
+
+    &:hover {
+        opacity: 0.85;
+        border-color: color-mix(in srgb, var(--main-color) 45%, transparent);
+    }
+
+    &:focus-visible {
+        outline: 0.125rem solid var(--main-color);
+        outline-offset: 0.25rem;
+    }
+
+    &[hidden] {
+        display: none !important;
+    }
+
+    & svg {
+        flex-shrink: 0;
+        stroke: currentColor;
+    }
+}
+
+#news-older > .news-year-group:first-child {
+    margin-block-start: var(--space-10);
+}
+
+@media (max-width: 64rem) {
+    .news-subpage .news-filter-bar {
+        margin-block-end: var(--space-4);
+    }
+
+    .news-jump {
+        margin-block-end: var(--space-10);
+    }
+
+    .news-year-group {
+        grid-template-columns: 4rem 1fr;
+        column-gap: var(--space-4);
+    }
+
+    .news-year-label {
+        font-size: var(--fs-lede);
+    }
+
+    .news-subpage .news-year-group .news-row {
+        grid-template-columns: 3rem 1fr auto;
+        gap: var(--space-3-5);
+    }
+
+    .news-subpage .news-year-group .news-row--thumb {
+        grid-template-columns: 3rem 4rem 1fr auto;
+    }
+
+    .news-row-thumb {
+        width: 4rem;
+        height: 2.75rem;
+    }
+}
+
+@media (max-width: 37.5rem) {
+    /* The year rail costs too much width on phones — the label becomes a
+       sticky full-width bar the rows scroll under. */
+    .news-year-group {
+        display: block;
+
+        & + .news-year-group {
+            margin-block-start: var(--space-8);
+        }
+    }
+
+    .news-year-label {
+        top: var(--header-h);
+        z-index: 2;
+        padding-block: var(--space-2);
+        background: var(--page-bg-color);
+        font-size: var(--fs-body);
+    }
+
+    .news-subpage .news-year-group .news-row {
+        grid-template-columns: 3rem 1fr;
+        gap: var(--space-2-5);
+    }
+
+    .news-subpage .news-year-group .news-row--thumb {
+        grid-template-columns: 3rem 3.5rem 1fr;
+    }
+
+    .news-row-thumb {
+        width: 3.5rem;
+        height: 2.5rem;
+    }
+
+    /* Keep jump links comfortably tappable. */
+    .news-jump-link {
+        padding-block: 0.25rem;
+    }
+
+    .news-show-older {
+        font-size: var(--fs-eyebrow);
+        padding: 0.3rem 1rem;
+    }
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+
+@media (max-width: 64rem) {
+    .news-filter-tab {
+        font-size: var(--fs-secondary);
+        padding: 0.3rem 0.875rem;
+    }
+
+    .news-row {
+        grid-template-columns: 4rem 1fr auto;
+        gap: var(--space-3-5);
+        padding-inline: var(--space-1);
+        padding-block: var(--space-4);
+    }
+
+    /* Re-declare the no-date variant inside the same breakpoint so it wins
+       over the .news-row rule above (equal specificity, later in source). */
+    .news-row--no-date {
+        grid-template-columns: 1fr auto;
+    }
+
+    .news-row-mm {
+        font-size: var(--fs-eyebrow);
+    }
+
+    .news-row-yy {
+        font-size: var(--fs-body);
+    }
+
+    .news-row-title {
+        font-size: var(--fs-body-base);
+    }
+}
+
+/* ============================================================
+   Phone overrides for subpage layouts (≤480px)
+   Compact padding + smaller typography on news / publications /
+   members listing pages, matching the individual member subpage.
+   ============================================================ */
+@media (max-width: 37.5rem) {
+    /* Page-level padding — match member individual subpage's main(). */
+    .members-subpage,
+    .news-subpage,
+    .publications-subpage,
+    .projects-subpage,
+    .group-life-subpage {
+        padding-block: var(--space-6) var(--space-16);
+    }
+
+    /* ── Members listing ─────────────────────────────────────────── */
+    .members-subpage {
+        & .mem-rows {
+            margin-block-start: var(--space-2);
+        }
+
+        & .mem-row {
+            gap: var(--space-3);
+            padding-block: var(--space-4);
+            padding-inline-start: 0.5rem;
+            padding-inline-end: 0.25rem;
+        }
+
+        & .mem-card {
+            gap: var(--space-6);
+        }
+
+        & .mem-row-photo {
+            --_img-width: 4.5rem;
+            --_img-border-w: 0.125rem;
+            --_img-border-r: 0.25rem;
+        }
+
+        & .mem-row-en {
+            font-size: var(--fs-lede);       /* sub-sub under group title */
+        }
+
+        & .mem-row-zh {
+            font-size: var(--fs-secondary);
+        }
+
+        & .mem-row-position {
+            margin-block-start: var(--space-1);
+
+            & p:first-child {
+                font-size: var(--fs-secondary);
+            }
+
+            & p:not(:first-child) {
+                font-size: var(--fs-secondary);
+            }
+        }
+
+        & .mem-row-links {
+            margin-block-start: var(--space-1-5);
+            gap: var(--space-1-5);
+
+            & .mem-row-tag {
+                --_adjusted-font-size: var(--fs-eyebrow);
+            }
+        }
+
+        & .mem-alum-grid {
+            grid-template-columns: repeat(auto-fill, minmax(4rem, 1fr));
+            gap: var(--space-5) var(--space-2-5);
+        }
+
+        & .mem-alum-photo {
+            --_img-width: 4rem;
+        }
+
+        & .mem-alum-name .mem-alum-en {
+            font-size: var(--fs-secondary);
+        }
+
+        & .mem-alum-name .mem-alum-zh {
+            font-size: var(--fs-eyebrow);
+        }
+    }
+
+    /* PI featured row on phone — keep emphasis but tighter. */
+    .mem-group--pi {
+        & .mem-row-photo {
+            --_img-width: 6rem;
+        }
+
+        & .mem-row-en {
+            font-size: var(--fs-h3);
+        }
+
+        & .mem-row-zh {
+            font-size: var(--fs-body-base);
+        }
+    }
+
+    /* ── News listing ────────────────────────────────────────────── */
+    .news-filter-tab {
+        font-size: var(--fs-eyebrow);
+        padding: 0.25rem 0.75rem;
+    }
+
+    .news-cat-section {
+        margin-block-end: var(--space-10);
+    }
+
+    .publications-subpage .publi-group-title {
+        font-size: var(--fs-badge);
+        margin-block-end: var(--space-2-5);
+    }
+
+    .news-row {
+        grid-template-columns: 3rem 1fr;       /* drop the trailing arrow column */
+        gap: var(--space-2-5);
+        padding-block: var(--space-3);
+        padding-inline: var(--space-1);
+    }
+
+    /* Restore the trailing column on mobile when a Publisher button is
+       present — without it the button auto-flows into the grid's next free
+       cell (row 2, under the date) and disappears below the visible row.
+       The button's text already collapses to an icon at this breakpoint
+       (see .pub-row-publisher mobile rule below), so it fits comfortably. */
+    .news-row:has(.pub-row-publisher) {
+        grid-template-columns: 3rem 1fr auto;
+    }
+
+    /* Working papers (Submitted / Under Review) have no date column —
+       collapse to a single track and force the body span across in case
+       any earlier rule wins specificity. */
+    .news-row--no-date {
+        grid-template-columns: 1fr;
+    }
+
+    .news-row--no-date > .news-row-body {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Hide the right-side arrow on phone — saves a column, the whole
+       row is already a tappable link. Mirrors the .mem-row-arrow rule
+       at the 48rem breakpoint. */
+    .news-row-arrow {
+        display: none;
+    }
+
+    .news-row-mm {
+        font-size: var(--fs-eyebrow);
+    }
+
+    .news-row-yy {
+        font-size: var(--fs-secondary);
+    }
+
+    .news-row-title {
+        font-size: var(--fs-secondary);
+        line-height: var(--lh-lede);
+    }
+
+    /* On phones the badge demotes from pill to bare eyebrow label: the
+       capsule background reads as loud as the (shrunken) title, and the
+       category color alone carries the coding. Font stays at the bumped
+       --fs-badge token, which is the WCAG floor for this root size.
+       [data-cat] matches the per-category color rules' specificity so the
+       transparent background wins the tie. */
+    .news-row-badge[data-cat] {
+        font-size: var(--fs-badge);
+        letter-spacing: 0.08em;
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+    }
+
+    /* ── Publications listing ────────────────────────────────────── */
+    .publications-subpage {
+        & .publi-group {
+            margin-block-end: var(--space-10);
+        }
+    }
+
+    .publi-show-more {
+        font-size: var(--fs-eyebrow);
+        padding: 0.3rem 1rem;
+    }
+
+    /* Inline Google Scholar pill in the All Publications header. Stays at
+       the 0.75 rem font floor and 0.3rem 0.875rem padding floor required
+       by DESIGN_RULES.md (Min mobile font & 44px tap target). */
+    .publi-group-cta {
+        --_adjusted-font-size: var(--fs-eyebrow);
+        --_adjusted-padding: 0.35rem 0.875rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .news-all-section,
+    .news-cat-section {
+        animation: none;
+    }
+
+    .news-filter-tab,
+    .news-row--link,
+    .news-row-title,
+    .news-row-arrow,
+    .news-row-arrow svg {
+        transition: none;
+    }
+}
+
+/* ── Publications subpage ───────────────────────────────────────────────── */
+
+.publications-subpage {
+    & .publi-group {
+        margin-block-end: var(--space-14);
+    }
+
+    & .publi-group-title {
+        font-size: var(--fs-eyebrow);
+        font-weight: var(--fw-heading);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--main-color);
+        opacity: 0.4;
+        margin-block: 0 var(--space-4) !important;
+
+        /* override general h3 decorator */
+        &::after { display: none; }
+    }
+}
+
+/* ── Publication list rows: whole-row detail link + publisher opt-out ─────────
+   A row with a detail page is fully clickable: the title is a stretched link
+   whose ::after covers the row, so a click anywhere opens the detail page.
+   The Publisher button raises itself above that overlay (z-index) so it is the
+   single exception that goes to the journal. */
+
+.news-row--stretch {
+    position: relative;
+    /* keep .news-row's center alignment so the date sits mid-row */
+}
+
+/* Stretched-link title — used by the publications listing, the per-member CV
+   publication sections (.publication wrapper on member pages), AND the home
+   page's Recent Publications block (#publications section). The class itself
+   only appears in this stretched-link context, so the rule is global. */
+.news-row-title-link {
+    display: inline-block;
+    text-decoration: none;
+    color: inherit;
+
+    /* Stretch the click target across the whole row. */
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+    }
+
+    /* Keyboard focus shows a ring on the title text, not the whole row. */
+    &:focus-visible {
+        outline: 0.125rem solid var(--main-color);
+        outline-offset: 0.2rem;
+        border-radius: 0.125rem;
+    }
+}
+
+/* Two click targets share this row: the stretched overlay opens the detail
+   page, the Publisher button opens the external site. When the pointer is on
+   the button, mute the row-level affordance (background tint + title dim) so
+   the motion stays local to the button — the two actions read as distinct.
+   :has() outscopes the .news-row--link:hover rules above. */
+.news-row--stretch.news-row--link:has(.pub-row-publisher:hover) {
+    background: transparent;
+}
+
+.news-row--stretch.news-row--link:has(.pub-row-publisher:hover) .news-row-title {
+    opacity: 1;
+}
+
+/* Publisher opt-out button — raised above the stretched overlay. */
+.pub-row-publisher {
+    position: relative;
+    z-index: 1;
+    align-self: center;
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    white-space: nowrap;
+    font-size: var(--fs-secondary);
+    font-weight: var(--fw-heading);
+    letter-spacing: 0.01em;
+    padding: 0.4rem 0.85rem;
+    border-radius: 2rem;
+    border: 0.0938rem solid color-mix(in srgb, var(--main-color) 25%, transparent);
+    color: var(--main-color);
+    background: var(--main-bg-color);
+    text-decoration: none;
+    transition:
+        background var(--hover-transition-time),
+        border-color var(--hover-transition-time);
+
+    & svg {
+        width: 0.8em;
+        height: 0.8em;
+        fill: currentColor;
+        flex-shrink: 0;
+        transition: translate var(--hover-transition-time);
+    }
+
+    &:hover, &:focus-visible {
+        border-color: color-mix(in srgb, var(--main-color) 50%, transparent);
+        background: color-mix(in srgb, var(--main-color) 7%, var(--main-bg-color));
+    }
+
+    &:hover svg, &:focus-visible svg {
+        translate: 0.1rem -0.1rem;
+    }
+
+    &:focus-visible {
+        outline: 0.125rem solid var(--main-color);
+        outline-offset: 0.15rem;
+    }
+}
+
+/* Topic + method tags — sit above the title, leading the row.
+   Both are solid chips, distinguished by hue: topics are sky-blue
+   (--main-color-2), methods are accent-green (--r-green). Hue carries
+   the meaning so chips stay visually equal-weight on the row. */
+.pub-row-tags {
+    list-style: none;
+    margin: 0 0 0.4rem;
+    padding: 0;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1-5);
+}
+
+.pub-row-tag {
+    font-size: var(--fs-eyebrow);
+    font-weight: var(--fw-heading);
+    letter-spacing: 0.01em;
+    line-height: var(--lh-lede);
+    padding: 0.1rem 0.6rem;
+    border-radius: 2rem;
+    color: var(--accent-ink);
+    background: color-mix(in srgb, var(--main-color-2) 12%, transparent);
+}
+
+.pub-row-tag--method {
+    color: var(--status-ok-text);
+    background: color-mix(in srgb, var(--status-ok) 14%, transparent);
+}
+
+/* Phone: collapse the publisher button to an icon. WCAG 2.5.5 — keep
+   the tap target ≥ 44 × 44 px even when only the icon shows. */
+@media (max-width: 37.5rem) {
+    .pub-row-publisher {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        padding: 0.5rem;
+        justify-content: center;
+
+        & span { display: none; }
+    }
+}
+
+/* Extra items wrapper — transparent to layout, hidden by default */
+.publi-extra-item {
+    display: contents;
+}
+.publi-extra-item[hidden] {
+    display: none !important;
+}
+
+/* See more / Show less button — shared by the publications and projects lists */
+.publi-show-more,
+.proj-show-more {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    margin: 1.25rem auto 0;
+    padding: 0.375rem 1.25rem;
+    border: 0.125rem solid color-mix(in srgb, var(--main-color) 22%, transparent);
+    border-radius: 2rem;
+    font-size: var(--fs-secondary);
+    font-weight: var(--fw-heading);
+    letter-spacing: 0.01em;
+    color: var(--main-color);
+    background: transparent;
+    cursor: pointer;
+    opacity: 0.55;
+    transition:
+        opacity var(--hover-transition-time),
+        border-color var(--hover-transition-time);
+
+    &:hover {
+        opacity: 0.85;
+        border-color: color-mix(in srgb, var(--main-color) 45%, transparent);
+    }
+
+    &:focus-visible {
+        outline: 0.125rem solid var(--main-color);
+        outline-offset: 0.25rem;
+    }
+
+    & svg {
+        flex-shrink: 0;
+        stroke: currentColor;
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+}
+
+/* Authors line */
+.publi-row-authors {
+    font-size: var(--fs-body-base);
+    line-height: var(--lh-lede);
+    opacity: 0.6;
+    color: var(--main-color);
+}
+
+/* Phone overrides for the publication-row meta lines.
+   These MUST live after the desktop .publi-row-authors rule above — both
+   selectors have specificity (0,1,0) so the later one wins on a tie, and
+   without this ordering the desktop 0.9375rem authors size leaks into
+   mobile and ends up LARGER than the 0.875rem title (set by the .news-row
+   block above). Also restores the size of the journal line (whose only
+   other declaration lives in style.css and is overridden by this file)
+   and shrinks the keyword chip to match. */
+@media (max-width: 37.5rem) {
+    /* T·7: mobile floors — was 0.75/0.6875 (~10.5/9.6 px on the 14-px root),
+       below WCAG legibility. Bumped to keep author rows readable. */
+    .publi-row-authors {
+        font-size: var(--fs-eyebrow);
+        line-height: var(--lh-lede);
+    }
+
+    .publi-row-journal {
+        font-size: var(--fs-eyebrow);
+        line-height: var(--lh-lede);
+    }
+
+    .pub-keyword-chip {
+        font-size: var(--fs-badge);
+        padding: 0.1rem 0.45rem;
+    }
+}
+
+/* Publication-group header: lays out the small eyebrow title on the left
+   and an optional supplementary CTA (e.g. Google Scholar) on the right.
+   Wraps cleanly on narrow viewports so the pill drops under the title. */
+.publi-group-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-1-5) var(--space-4);
+    margin-block-end: var(--space-4);
+
+    /* Section margin lives on the wrapper now — kill the title's own
+       margin so the gap-token above is the single source of truth. */
+    & .publi-group-title {
+        margin-block: 0 !important;
+    }
+}
+
+/* Inline pill button used inside .publi-group-header. Re-uses the skewed-block
+   + b-hoverable theme so the hover lift / shadow shift / cursor are inherited
+   automatically; we just tune the size tokens down so this sits as a small
+   supplement next to the 0.6875rem eyebrow title (DESIGN_RULES.md §Eyebrow)
+   instead of dominating it as the standalone 1.25rem scholar banner did.
+   Padding/font respect the mobile floors in DESIGN_RULES.md (§Color & Contrast
+   line 428–429): font ≥ 0.75 rem, padding ≥ 0.3rem 0.875rem on mobile. */
+.publi-group-cta {
+    --_adjusted-font-size: var(--fs-eyebrow);
+    --_adjusted-padding: 0.4rem 0.9rem;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    text-decoration: none;
+    color: var(--main-color);
+    line-height: var(--lh-h3);
+    /* Slightly muted at rest so it pairs visually with the title's
+       opacity-0.4 eyebrow without competing; saturates on hover. */
+    opacity: 0.8;
+    transition: opacity 200ms ease-out;
+
+    & svg {
+        height: 0.85em;
+        width: auto;
+        flex-shrink: 0;
+        fill: currentColor;
+        transition: translate 200ms ease-out;
+    }
+
+    &:hover,
+    &:focus-visible {
+        opacity: 1;
+
+        & svg {
+            translate: 0.15rem -0.15rem;
+        }
+    }
+}
+
+/* ── Contact subpage ────────────────────────────────────────────────── */
+
+.contact-subpage {
+    /* Title left-aligned to the page (same edge as the form/info grid).
+       inline-flex keeps the secondary-color square accent attached to the
+       text instead of stretching across the full row. */
+    .contact-lead {
+        font-size: var(--fs-h1);
+        font-weight: var(--fw-display);
+        line-height: var(--lh-h1);
+        letter-spacing: -0.025em;
+        color: var(--main-color);
+        margin-block-end: var(--space-4);
+
+        display: inline-flex;
+        align-items: baseline;
+
+        &::after {
+            content: '';
+            width: 0.875rem;
+            height: 0.3125rem;
+            margin-left: var(--space-1-5);
+            translate: 0 -0.125rem;
+            background-color: var(--secondary-color);
+        }
+    }
+
+    /* Paragraph: block-centered + text-align center. Size + weight +
+       line-height + hyperlink inherited from the unified prose recipe in
+       general.css. */
+    .contact-tagline {
+        max-width: var(--w-info);
+        margin-inline: auto;
+        margin-block-end: var(--space-14);
+        text-align: center;
+        color: color-mix(in srgb, var(--main-color) 75%, transparent);
+    }
+
+    .contact-grid {
+        display: grid;
+        /* Form on the left, info on the right (desktop). HTML order keeps
+           the info first so the mobile stack reads info → form. */
+        grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+        gap: var(--space-12);
+        align-items: start;
+    }
+
+    /* ── Info cards ───────────────────────────────────────────────── */
+    .contact-info {
+        grid-column: 2;
+        grid-row: 1;
+        /* Push cards down so the first card aligns with the form's first
+           input (not its label) on desktop. */
+        padding-block-start: 1.875rem;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+    }
+
+    .contact-form {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    /* skewed-block + b-role="btn" handles the skew/border/shadow + padding.
+       The element-level styles below shape the card's *layout*: a flex row
+       with icon on the left and a wrapping text column on the right.
+       --_adjusted-padding gives generous breathing room around the labels;
+       child elements inherit inverse-skew from skewed-block's `&>*` rule
+       so the text reads upright inside the slanted card. */
+    .contact-info-card {
+        --_adjusted-padding: 1.25rem 1.5rem;
+        --_adjusted-font-size: var(--fs-body-base);
+        --_adjusted-shadow-shift: var(--block-shadow-shift);
+
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-4);
+        text-decoration: none;
+        color: var(--main-color);
+        cursor: pointer;
+        transition: var(--hover-transition-time);
+
+        &:hover .contact-info-icon { color: var(--secondary-color); }
+    }
+
+    /* b-role="btn" applies the skew transform to the <a>, so flex layout
+       on the inverted children works as expected — but the children still
+       need explicit min-width:0 to allow long strings to wrap. */
+    .contact-info-icon {
+        height: 1.5rem;
+        width: 1.5rem;
+        flex-shrink: 0;
+        color: var(--main-color);
+        margin-block-start: 0.0625rem;
+        transition: color var(--hover-transition-time);
+
+        & use { fill: currentColor; }
+    }
+
+    .contact-info-text {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 0;
+        gap: var(--space-1-5);
+    }
+
+    .contact-info-label {
+        font-size: var(--fs-eyebrow);
+        font-weight: var(--fw-heading);
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        opacity: 0.5;
+        margin-block-end: var(--space-1);
+    }
+
+    .contact-info-value {
+        font-size: var(--fs-body);
+        font-weight: var(--fw-heading);
+        line-height: var(--lh-lede);
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    .contact-info-sub {
+        font-size: var(--fs-secondary);
+        font-weight: var(--fw-light);
+        line-height: var(--lh-body-base);
+        opacity: 0.6;
+        margin-block-start: var(--space-1);
+        overflow-wrap: anywhere;
+    }
+
+    /* ── Form ─────────────────────────────────────────────────────── */
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-5);
+    }
+
+    .contact-form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-5);
+
+        @media (max-width: 37.5rem) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .contact-field {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+
+        & label {
+            font-size: var(--fs-eyebrow);
+            font-weight: var(--fw-heading);
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            opacity: 0.55;
+            color: var(--main-color);
+            padding-inline-start: 0.125rem;
+        }
+
+        & input,
+        & textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            /* max() pins this at the input floor (~16.6 px at 14-px root) so
+               iOS Safari never triggers its <16px auto-zoom on focus, even
+               after --fs-body shrinks to 1.125rem on mobile. */
+            font-size: max(var(--fs-body), var(--fs-input-floor));
+            font-family: inherit;
+            color: var(--main-color);
+            resize: none;
+
+            &::placeholder {
+                color: color-mix(in srgb, var(--main-color) 35%, transparent);
+            }
+
+            &:focus-visible {
+                outline: 0.1875rem solid var(--main-color);
+                outline-offset: 0.125rem;
+            }
+        }
+
+        & textarea {
+            line-height: var(--lh-body-base);
+            min-height: 9rem;
+        }
+    }
+
+    .contact-send {
+        --_adjusted-font-size: var(--fs-body);
+        --_adjusted-padding: 0.75em 1.5em;
+
+        align-self: flex-start;
+        cursor: pointer;
+        font-family: inherit;
+        font-weight: var(--fw-display);
+        color: var(--main-color);
+        transition: var(--hover-transition-time);
+
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2-5);
+
+        & svg {
+            height: 0.75em;
+            width: 0.75em;
+            transition: translate var(--hover-transition-time);
+        }
+
+        &:hover svg {
+            translate: 0.1875rem -0.1875rem;
+        }
+
+        /* P1·5 — submit lockout: greyed-out + no pointer while in-flight.
+           Pairs with [aria-busy="true"] set in the contact-form JS. */
+        &[disabled],
+        &[aria-busy="true"] {
+            cursor: progress;
+            opacity: 0.55;
+        }
+    }
+
+    /* P1·5 — status banner under the form. Lives in flex-flow with the
+       button (form is column-direction). Polite live region — the JS
+       updates aria-live="polite" so a screen reader announces success
+       or failure without interrupting current activity. */
+    .contact-form-status {
+        margin: 0;
+        padding: 0.625rem 0.875rem;
+        border-radius: 0.25rem;
+        font-size: var(--fs-secondary);
+        line-height: var(--lh-body-base);
+        border-left: 0.1875rem solid currentColor;
+
+        &.is-success {
+            color: var(--status-ok-text);
+            background: color-mix(in srgb, var(--status-ok) 12%, transparent);
+        }
+        &.is-error {
+            color: var(--status-alert-text);
+            background: color-mix(in srgb, var(--status-alert) 12%, transparent);
+        }
+    }
+}
+
+/* Tablet — stack columns; info goes back above the form. Cards stay in a
+   vertical flex column with content-sized height (no flex-basis tricks
+   that bleed into the height axis). */
+@media (max-width: 64rem) {
+    .contact-subpage .contact-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-10);
+    }
+
+    .contact-subpage .contact-info,
+    .contact-subpage .contact-form {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .contact-subpage .contact-info {
+        padding-block-start: 0;
+        flex-direction: column;
+        gap: var(--space-3-5);
+
+        & .contact-info-card {
+            flex: 0 0 auto;
+        }
+    }
+}
+
+/* Phone — minimal single-row cards. Drop label and sub entirely; the
+   icon carries the category. Value is the only text shown, on one line. */
+@media (max-width: 37.5rem) {
+    .contact-subpage {
+        .contact-lead {
+            font-size: var(--fs-h3);
+        }
+
+        .contact-tagline {
+            font-size: var(--fs-body-base);
+            margin-block-end: var(--space-8);
+        }
+
+        .contact-grid {
+            gap: var(--space-7);
+        }
+
+        .contact-info {
+            padding-block-start: 0;
+            flex-direction: column;
+            gap: var(--space-2);
+        }
+
+        /* Compact single-row card: icon + value, that's it.
+           Reset the tablet rule's `flex: 1 1 16rem` — once the parent
+           switches to flex-direction: column, 16rem becomes the *height*
+           basis and each card stretches to 256px tall. */
+        .contact-info-card {
+            --_adjusted-padding: 0.625rem 0.875rem;
+            --_adjusted-font-size: var(--fs-secondary);
+            flex: 0 0 auto;
+            align-items: center;
+            gap: var(--space-2-5);
+        }
+
+        .contact-info-icon {
+            height: 1rem;
+            width: 1rem;
+            margin-block-start: 0;
+        }
+
+        /* Hide label + sub on mobile — only show the value */
+        .contact-info-text {
+            display: block;
+            flex: 1;
+            min-width: 0;
+            gap: 0;
+        }
+
+        .contact-info-label,
+        .contact-info-sub {
+            display: none;
+        }
+
+        .contact-info-value {
+            display: block;
+            font-size: var(--fs-secondary);
+            font-weight: var(--fw-display);
+            line-height: var(--lh-lede);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .contact-form {
+            gap: var(--space-4);
+        }
+
+        .contact-send {
+            align-self: stretch;
+            justify-content: center;
+        }
+    }
+}
+
+/* ── Projects subpage ───────────────────────────────────────────────────────
+   Reuses the shared news-row list pattern (DESIGN_RULES §5.4). Rows carry no
+   link/arrow, so the grid is re-scoped to two columns at every breakpoint.
+   Each status group (Ongoing / Completed) is one combined, date-sorted list,
+   collapsible past the 6th row via the shared togglePubGroup() control. */
+
+.projects-subpage .proj-status-group:not(:last-child) {
+    margin-block-end: var(--space-14);
+}
+
+/* While a filter is active, fold the two status groups into one visual
+   list: hide both H2 headings and both show-more buttons, and collapse
+   the gap between groups. JS sets .is-filtered on #projects whenever
+   isFiltering() is true; the Status chip in the filter bar is then the
+   way to separate Ongoing from Concluded. */
+.projects-subpage.is-filtered .proj-status-title,
+.projects-subpage.is-filtered .proj-show-more {
+    display: none;
+}
+
+.projects-subpage.is-filtered .proj-status-group:not(:last-child) {
+    margin-block-end: 0;
+}
+
+/* Status heading (h2) — "Ongoing" / "Completed", with a dimmed count. */
+.proj-status-title {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    font-size: var(--fs-h3);
+    font-weight: var(--fw-display);
+    letter-spacing: -0.025em;
+    color: var(--main-color);
+    margin-block: 0 var(--space-6);
+}
+
+.proj-status-count {
+    font-size: var(--fs-secondary);
+    font-weight: var(--fw-heading);
+    opacity: 0.4;
+}
+
+/* Three-column row (date + body + optional arrow). The arrow column is
+   `auto`, which collapses to 0 width on non-link rows that don't render
+   the arrow span — so flat <div> rows still read as two columns. Scoped
+   to #projects so it covers both the /projects subpage and the homepage
+   Projects section (both carry id="projects"). */
+#projects .news-row {
+    grid-template-columns: 5.5rem 1fr auto;
+    align-items: start;
+}
+
+/* Lift the at-rest arrow opacity above the news-subpage default (0.18 →
+   0.4) so the "this row leads somewhere" cue is discoverable at rest
+   without hover. Scoped to #projects so both the /projects subpage and
+   the homepage "Selected projects" section get the same affordance —
+   both wrappers carry id="projects". */
+#projects .news-row-arrow {
+    opacity: 0.4;
+    align-self: center;
+}
+
+#projects .news-row-date {
+    padding-block-start: 0.1rem;
+}
+
+/* Meta line — funding agency (+ grant number for NSTC), optionally led by a
+   Co-PI badge. PI is the norm and is left unlabelled. */
+.proj-row-meta {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-1-5);
+    font-size: var(--fs-secondary);
+    line-height: var(--lh-body-base);
+    margin: 0.3rem 0 0;
+}
+
+.proj-agency {
+    color: var(--main-color);
+    opacity: 0.6;
+}
+
+/* Co-PI marker — only rendered when the lab is NOT the principal investigator,
+   so it reads as a flagged exception. Badge recipe per DESIGN_RULES §5.2. */
+.proj-role-badge {
+    flex-shrink: 0;
+    font-size: var(--fs-badge);
+    font-weight: var(--fw-heading);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2rem;
+    line-height: var(--lh-eyebrow);
+    color: var(--accent-ink);
+    background: color-mix(in srgb, var(--main-color-2) 14%, transparent);
+}
+
+/* Honor marker — NSTC talent-program grants (e.g. 優秀年輕學者研究計畫)
+   worn as a distinction. Gold (--secondary-color) tint separates the honor
+   from the teal Co-PI exception badge; no uppercase/letter-spacing since the
+   bilingual label is long and must stay compact and wrappable. */
+.proj-honor-badge {
+    font-size: var(--fs-badge);
+    font-weight: var(--fw-heading);
+    padding: 0.15rem 0.6rem;
+    border-radius: 2rem;
+    line-height: var(--lh-body-base);
+    color: var(--main-color);
+    background: color-mix(in srgb, var(--secondary-color) 34%, transparent);
+}
+
+/* Collapsed rows past the visible cap — display:contents keeps the wrapper
+   transparent to the .news-rows layout (mirrors .publi-extra-item). */
+.proj-extra-item {
+    display: contents;
+}
+
+.proj-extra-item[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 64rem) {
+    #projects .news-row {
+        grid-template-columns: 4rem 1fr auto;
+    }
+}
+
+@media (max-width: 37.5rem) {
+    #projects .news-row {
+        grid-template-columns: 3rem 1fr auto;
+    }
+
+    .proj-status-title {
+        font-size: var(--fs-lede);
+    }
+
+    /* keep the badge above the ~0.75rem mobile floor (DESIGN_RULES §9, [A-1]) */
+    .proj-role-badge,
+    .proj-honor-badge {
+        font-size: var(--fs-eyebrow);
+    }
+}
+
+/* ── Publications page filter bar ───────────────────────────────────────────
+   Year (custom multi-select dropdown) + Journal (native <select>) + Search.
+   Controls share the same pill-shaped, teal-border geometry so the bar
+   reads as one row of equal-weight controls. */
+.pub-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-block-end: var(--space-12);
+}
+
+/* Visually-hidden utility for off-screen labels */
+.vh,
+.pub-filter-count {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Shared trigger button geometry for every dropdown (year / journal / status) */
+.pub-filter-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: 0.375rem 1rem;
+    border: 0.125rem solid color-mix(in srgb, var(--main-color) 22%, transparent);
+    border-radius: 2rem;
+    background: var(--main-bg-color);
+    color: var(--main-color);
+    font: inherit;
+    font-size: var(--fs-secondary);
+    font-weight: var(--fw-heading);
+    line-height: var(--lh-flush);
+    cursor: pointer;
+    transition: border-color var(--hover-transition-time), background var(--hover-transition-time);
+}
+
+.pub-filter-trigger:hover {
+    border-color: color-mix(in srgb, var(--main-color) 45%, transparent);
+}
+
+.pub-filter-trigger:focus-visible {
+    outline: 0.125rem solid var(--main-color);
+    outline-offset: 0.25rem;
+    border-color: var(--main-color);
+}
+
+/* P2·7 — the active trigger differentiates its focus ring by WIDTH, not colour.
+   `outline-offset: 0.25rem` (base rule) draws the ring outside the button's
+   border edge, so it sits on the page background rather than the active
+   state's navy fill — navy reads 7.66:1 there. An earlier colour override
+   existed for a pre-offset layout and is no longer needed. */
+.pub-filter-trigger.is-active:focus-visible {
+    outline-width: 0.1875rem;
+}
+
+/* Year dropdown ─────────────────────────────────────────────────────── */
+.pub-filter-dropdown {
+    position: relative;
+}
+
+.pub-filter-trigger.is-active {
+    background: var(--main-color);
+    color: var(--main-bg-color);
+    border-color: var(--main-color);
+}
+
+/* The universal `* { color: var(--main-color) }` rule (general.css:6) sets
+   color directly on every descendant, so the .is-active button's white
+   color doesn't actually cascade to its label/chev children. Re-assert
+   white on the label + chev so the active chip stays readable. The count
+   badge keeps its own white-bg/teal-text recipe — leave it alone. */
+.pub-filter-trigger.is-active .pub-filter-trigger-label,
+.pub-filter-trigger.is-active .pub-filter-chev {
+    color: var(--main-bg-color);
+}
+
+.pub-filter-trigger-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 0.375rem;
+    border-radius: 999px;
+    background: var(--main-bg-color);
+    color: var(--main-color);
+    font-size: var(--fs-eyebrow);
+    font-weight: var(--fw-heading);
+    line-height: var(--lh-flush);
+}
+
+.pub-filter-chev {
+    width: 0.75rem;
+    height: 0.75rem;
+    color: currentColor;
+    flex-shrink: 0;
+    transition: transform var(--hover-transition-time);
+}
+
+.pub-filter-dropdown.is-open .pub-filter-chev {
+    transform: rotate(180deg);
+}
+
+.pub-filter-panel {
+    position: absolute;
+    top: calc(100% + 0.375rem);
+    left: 0;
+    z-index: 50;
+    /* All five filters (Year / Journal / Topic / Method / Type) share the
+       same panel footprint so the bar feels like one set of controls. The
+       min-width is wide enough that a Year row ("2024 · 12") sits comfortably,
+       and Journal/Topic/Method rows don't crowd. max-width caps the panel on
+       desktop; max-height + overflow-y handles long lists (mostly Journal). */
+    min-width: 16rem;
+    max-width: min(28rem, calc(100vw - 2rem));
+    max-height: 22rem;
+    overflow-y: auto;
+    /* Reserve scrollbar space whether or not it's actually needed, so panels
+       that scroll (Year / Journal / Topic / Method) have the same content
+       width as panels that don't (Type). Without this, the scrollbar steals
+       ~10px on scroll-triggering panels and rows look misaligned vs Type. */
+    scrollbar-gutter: stable;
+    padding: 0.375rem;
+    border: 0.125rem solid var(--main-color);
+    border-radius: 0.75rem;
+    background: var(--main-bg-color);
+    box-shadow: 0.25rem 0.25rem 0 var(--main-shadow-color);
+    display: flex;
+    flex-direction: column;
+    /* 2px was too tight — rows visually merged. 4px gives clear separation
+       between filter options without bloating the panel. */
+    gap: var(--space-1);
+}
+
+.pub-filter-panel[hidden] { display: none; }
+
+.pub-filter-check {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2-5);
+    /* Fixed row height across every filter (Year / Journal / Topic / Method /
+       Type) so the dropdowns read as a uniform grid regardless of which
+       items they contain or whether the label has a leading color dot.
+       2.75rem = 44px to meet WCAG 2.5.5 / Apple HIG touch-target minimum. */
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: var(--fs-secondary);
+    font-weight: var(--fw-display);
+    color: var(--main-color);
+    cursor: pointer;
+    white-space: nowrap;
+    /* Cross-filter facets: when an option's count drops to 0 (and it isn't
+       selected) it collapses with a brief fade. Cap max-height generously
+       so multi-line journal names still fit when expanded. */
+    overflow: hidden;
+    max-height: 5rem;
+    transition:
+        background var(--hover-transition-time),
+        opacity 150ms ease,
+        max-height 200ms ease,
+        min-height 200ms ease,
+        padding-block 150ms ease;
+}
+
+.pub-filter-check.is-suppressed {
+    opacity: 0;
+    /* Must zero out BOTH max-height and min-height — without overriding the
+       min-height baseline, the row would refuse to collapse. */
+    max-height: 0;
+    min-height: 0;
+    padding-block: 0;
+    /* P3·1 — opacity fade out of the suppressed state works for everyone,
+       including reduced-motion users (opacity is on WCAG 2.3.3's vestibular-
+       safe list). The no-preference media below adds background-color
+       transitions on top for hover; the suppress fade is independent. */
+    transition: opacity 150ms ease-out;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pub-filter-check { transition: background var(--hover-transition-time); }
+    .pub-filter-check.is-suppressed { transition: none; }
+}
+
+.pub-filter-check:hover {
+    background: color-mix(in srgb, var(--main-color) 6%, transparent);
+}
+
+.pub-filter-check input[type="checkbox"] {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    accent-color: var(--main-color);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.pub-filter-check:has(input:checked) {
+    color: var(--main-color);
+    font-weight: var(--fw-heading);
+}
+
+/* Label takes remaining width so the count chip sits flush right. Single-
+   line + ellipsis ensures every filter row has the same height regardless
+   of label length (long journal names truncate; full text is preserved in
+   the parent <label>'s title attribute for hover/tap-and-hold). */
+.pub-filter-check-label {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Per-option count — right-aligned, muted, tabular numerals so the
+   column reads as a tidy ledger when the panel is open. */
+.pub-filter-check-count {
+    flex-shrink: 0;
+    margin-inline-start: var(--space-2);
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--main-color) 8%, transparent);
+    color: color-mix(in srgb, var(--main-color) 70%, transparent);
+    font-size: var(--fs-eyebrow);
+    font-weight: var(--fw-heading);
+    font-variant-numeric: tabular-nums;
+    line-height: var(--lh-lede);
+}
+
+/* When a row is checked, lift the count chip's contrast to mirror the
+   bolder label. */
+.pub-filter-check:has(input:checked) .pub-filter-check-count {
+    background: color-mix(in srgb, var(--main-color) 14%, transparent);
+    color: var(--main-color);
+}
+
+/* Topic / method options carry a small color swatch so the dropdown
+   ties visually back to the chip color used on each row. */
+.pub-filter-check--topic .pub-filter-check-label::before,
+.pub-filter-check--method .pub-filter-check-label::before {
+    content: "";
+    display: inline-block;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline-end: var(--space-2);
+    border-radius: 50%;
+    vertical-align: 0.05em;
+    background: var(--main-color-2);
+}
+
+.pub-filter-check--method .pub-filter-check-label::before {
+    background: var(--status-ok);
+}
+
+/* In-panel "Clear …" link — sits at the bottom of each dropdown panel,
+   visible only when that dimension has at least one selection. */
+.pub-filter-panel-clear {
+    margin-block-start: var(--space-1);
+    padding: 0.5rem 0.75rem;
+    border: none;
+    border-top: 0.0625rem solid color-mix(in srgb, var(--main-color) 14%, transparent);
+    background: transparent;
+    color: var(--main-color);
+    font: inherit;
+    font-size: var(--fs-eyebrow);
+    font-weight: var(--fw-heading);
+    text-align: left;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity var(--hover-transition-time);
+}
+
+.pub-filter-panel-clear[hidden] { display: none; }
+
+.pub-filter-panel-clear:hover,
+.pub-filter-panel-clear:focus-visible {
+    opacity: 1;
+}
+
+.pub-filter-panel-clear:focus-visible {
+    outline: 0.125rem solid var(--main-color);
+    outline-offset: 0.125rem;
+    border-radius: 0.25rem;
+}
+
+/* Search input ─────────────────────────────────────────────────────── */
+.pub-filter-search {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: 1 1 16rem;
+    max-width: var(--w-control);
+    min-width: 0;
+
+    & > svg {
+        position: absolute;
+        left: 0.875rem;
+        width: 1rem;
+        height: 1rem;
+        color: var(--main-color);
+        opacity: 0.55;
+        pointer-events: none;
+    }
+}
+
+.pub-filter-input {
+    width: 100%;
+    height: 2.75rem;
+    padding: 0 1rem 0 2.5rem;
+    border: 0.125rem solid color-mix(in srgb, var(--main-color) 22%, transparent);
+    border-radius: 2rem;
+    background: var(--main-bg-color);
+    color: var(--main-color);
+    font: inherit;
+    /* P2·13 — iOS Safari zooms the viewport when a focused input has
+       computed font-size below 16 px. Desktop keeps the tighter 14 px
+       so the filter row reads as a compact toolbar; mobile lifts to
+       16 px purely to suppress the auto-zoom. The keyboard-trigger
+       still fires at the right size, just no zoom snap. */
+    font-size: var(--fs-body-base);
+    transition: border-color var(--hover-transition-time);
+
+    @media (min-width: 48rem) {
+        font-size: var(--fs-secondary);
+    }
+
+    &::placeholder {
+        color: var(--main-color);
+        opacity: 0.5;
+    }
+
+    &:hover {
+        border-color: color-mix(in srgb, var(--main-color) 45%, transparent);
+    }
+
+    &:focus-visible {
+        outline: 0.125rem solid var(--main-color);
+        outline-offset: 0.25rem;
+        border-color: var(--main-color);
+    }
+
+    /* hide the default search-cancel cross so the rounded shape stays clean */
+    &::-webkit-search-cancel-button { -webkit-appearance: none; }
+}
+
+/* Clear-filters + empty-state ──────────────────────────────────────── */
+.pub-filter-clear {
+    border: none;
+    background: transparent;
+    color: var(--main-color);
+    font: inherit;
+    font-size: var(--fs-secondary);
+    font-weight: var(--fw-heading);
+    padding: 0.25rem;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    opacity: 0.75;
+    transition: opacity var(--hover-transition-time);
+
+    &:hover { opacity: 1; }
+
+    &:focus-visible {
+        outline: 0.125rem solid var(--main-color);
+        outline-offset: 0.25rem;
+    }
+}
+
+.pub-filter-empty {
+    padding-block: var(--space-12);
+    text-align: center;
+    color: var(--main-color);
+    opacity: 0.7;
+    font-size: var(--fs-body-base);
+    line-height: var(--lh-eyebrow);
+}
+
+.pub-filter-clear-inline {
+    border: none;
+    background: transparent;
+    color: var(--main-color);
+    font: inherit;
+    font-size: inherit;
+    font-weight: var(--fw-heading);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+
+    &:focus-visible {
+        outline: 0.125rem solid var(--main-color);
+        outline-offset: 0.25rem;
+    }
+}
+
+/* "In Progress" pill in the working-paper row's date column ──────── */
+.pub-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: fit-content;
+    padding: 0.25rem 0.55rem;
+    border-radius: 2rem;
+    font-size: var(--fs-badge);
+    font-weight: var(--fw-heading);
+    letter-spacing: 0.1em;
+    line-height: var(--lh-flush);
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--status-progress-text);
+    background: color-mix(in srgb, var(--status-progress) 22%, transparent);
+}
+
+@media (max-width: 48rem) {
+    .pub-filter-bar {
+        gap: var(--space-2);
+    }
+
+    .pub-filter-search {
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+    /* Phone: every panel shrinks to fit a small viewport. Min stays
+       comfortable, max strictly caps to (viewport - 2rem) so a long-named
+       journal never pushes the page horizontally. */
+    .pub-filter-panel {
+        min-width: 14rem;
+        max-width: calc(100vw - 2rem);
+    }
+}
+

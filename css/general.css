@@ -1,0 +1,2002 @@
+/* css reset */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    color: var(--main-color);
+    font-weight: var(--fw-body);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+}
+
+body {
+    max-width: 100%;
+    line-height: var(--lh-body-base);
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+}
+
+li,
+ol,
+ul {
+    list-style: none;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: var(--fs-h1);
+    line-height: var(--lh-h1);
+    letter-spacing: -0.03em;
+    font-weight: var(--fw-display);
+}
+
+h2 {
+    font-size: var(--fs-h2);
+    line-height: var(--lh-h2);
+    letter-spacing: -0.025em;
+    font-weight: var(--fw-display);
+}
+
+h3 {
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+    letter-spacing: -0.02em;
+    font-weight: var(--fw-display);
+}
+
+#root,
+#__next {
+    isolation: isolate;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Baseline focus ring for keyboard navigation. Per-component rules
+   later in the cascade may override (e.g. filter triggers); this
+   guarantees every focusable element starts with a visible cue. */
+:focus-visible {
+    outline: 0.125rem solid var(--main-color);
+    outline-offset: 0.125rem;
+    border-radius: 0.125rem;
+}
+
+/* P1·1 — kill the 300 ms double-tap-to-zoom delay on every
+   interactive control. `manipulation` keeps panning + pinch-zoom
+   on the page but tells the browser these elements never need the
+   double-tap gesture, so taps fire immediately. Page background
+   keeps the default touch-action: auto. */
+a,
+button,
+input,
+select,
+textarea,
+summary,
+label,
+[role="button"],
+[role="tab"],
+[role="checkbox"] {
+    touch-action: manipulation;
+}
+
+b,
+strong {
+    font-weight: var(--fw-bold) !important;
+}
+
+em,
+i {
+    font-style: italic !important;
+}
+
+/* Visually hidden but accessible to screen readers. Used by subpage
+   header to expose a semantic h1 without affecting visual design. */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Typography utility recipes. See DESIGN_RULES.md §5. Existing classes
+   (.mem-group-title, .news-cat-title, .publi-group-title, .contact-info-label,
+   .news-item-category, .news-row-badge) keep their
+   own declarations for backward compat — new label/badge UI should reach
+   for these utilities first. */
+.text-eyebrow {
+    font-size: var(--fs-eyebrow);
+    font-weight: var(--fw-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    line-height: var(--lh-eyebrow);
+    color: var(--main-color);
+    opacity: 0.4;
+}
+
+.text-badge {
+    font-size: var(--fs-badge);
+    font-weight: var(--fw-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    line-height: var(--lh-eyebrow);
+    padding: 0.15rem 0.55rem;
+    /* Color is caller-supplied — badges are status-coded via --r-* tokens. */
+}
+
+/* Unified prose recipe — every "about" / article / abstract surface shares
+   one body size (--fs-prose), one weight (--fw-body), one line-height
+   (--lh-body), one hyperlink treatment. Per-surface classes can still add
+   text-indent / text-align / max-width on top; this only sets typography.
+   :where() keeps zero specificity so explicit per-class overrides still win.
+
+   Surfaces covered:
+     .abt-text             homepage About paragraphs
+     #about .content       member-detail About block
+     .proj-prose           project-detail body (English)
+     .proj-prose-zh        project-detail body (Chinese)
+     .proj-item-lede       project-detail lede (one tier larger)
+     .news-item-body       news-article body
+     .pub-item-abstract    publication-detail abstract
+     .contact-tagline      contact-page intro
+   See v2 audit B·1 and the "about consistency" finding. */
+:where(
+    .abt-text,
+    #about .content,
+    #interest .content,
+    .proj-prose,
+    .proj-prose-zh,
+    .proj-item-lede,
+    .news-item-body,
+    .pub-item-abstract,
+    .contact-tagline
+) {
+    font-size: var(--fs-body);
+    font-weight: var(--fw-body);
+    line-height: var(--lh-body);
+    color: var(--main-color);
+}
+
+/* Editorial inline-link recipe. Sits in the teal family (--link-color is
+   a touch lighter than body --main-color) so the link reads as part of
+   the prose, not a foreign accent. Three cues compound: color shift, bold
+   weight, and a faded currentColor underline. Hover/focus deepens the
+   color to body and solidifies the underline. Visited stays the rest
+   color so navigation history doesn't go purple. */
+:where(
+    .abt-text,
+    #about .content,
+    #interest .content,
+    .proj-prose,
+    .proj-prose-zh,
+    .proj-item-lede,
+    .news-item-body,
+    .pub-item-abstract,
+    .contact-tagline
+) a {
+    color: var(--link-color);
+    font-weight: var(--fw-bold);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+    text-decoration-thickness: 0.0625rem;
+    text-underline-offset: 0.2em;
+    transition:
+        text-decoration-color 200ms ease-out,
+        text-decoration-thickness 200ms ease-out,
+        color 200ms ease-out;
+}
+:where(
+    .abt-text,
+    #about .content,
+    #interest .content,
+    .proj-prose,
+    .proj-prose-zh,
+    .proj-item-lede,
+    .news-item-body,
+    .pub-item-abstract,
+    .contact-tagline
+) a:visited { color: var(--link-color); }
+
+:where(
+    .abt-text,
+    #about .content,
+    #interest .content,
+    .proj-prose,
+    .proj-prose-zh,
+    .proj-item-lede,
+    .news-item-body,
+    .pub-item-abstract,
+    .contact-tagline
+) a:hover,
+:where(
+    .abt-text,
+    #about .content,
+    #interest .content,
+    .proj-prose,
+    .proj-prose-zh,
+    .proj-item-lede,
+    .news-item-body,
+    .pub-item-abstract,
+    .contact-tagline
+) a:focus-visible {
+    color: var(--main-color);
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 0.09375rem;
+}
+
+:where(
+    .abt-text,
+    #about .content,
+    #interest .content,
+    .proj-prose,
+    .proj-prose-zh,
+    .proj-item-lede,
+    .news-item-body,
+    .pub-item-abstract,
+    .contact-tagline
+) a em { color: inherit; }
+
+/* B·6 — external-link affordance for prose links. Any link whose href
+   starts with http(s) AND points off-site gets a small ↗ glyph after
+   the text so readers can preview "this opens elsewhere" before the
+   click. Internal site links and protocol-relative links (e.g. mailto:)
+   stay unmarked. Uses Unicode U+2197 (North East Arrow) — no SVG sprite
+   needed; renders crisply at the prose size, inherits link color. */
+:where(
+    .abt-text,
+    #about .content,
+    #interest .content,
+    .proj-prose,
+    .proj-prose-zh,
+    .proj-item-lede,
+    .news-item-body,
+    .pub-item-abstract,
+    .contact-tagline
+) a[href^="http"]:not([href*="e3center.caece.net"]):not([href^="/"])::after {
+    /* B·6 — SVG-mask arrow. Both Unicode candidates (\2197 and \2192)
+       inherited unreliable font metrics — \2197 fell into emoji
+       presentation (wide), \2192 carried wide kerning whitespace in
+       Outfit's fallback chain. SVG mask gives a fixed 0.55em × 0.55em
+       box with currentColor fill — no font involvement at all, so the
+       horizontal footprint is exactly what's declared. */
+    content: "";
+    display: inline-block;
+    width: 0.55em;
+    height: 0.55em;
+    margin-inline-start: 0.2em;
+    vertical-align: -0.02em;
+    background-color: currentColor;
+    -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M3,7 L7,3 M4,3 L7,3 L7,6' stroke='black' fill='none' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M3,7 L7,3 M4,3 L7,3 L7,6' stroke='black' fill='none' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    opacity: 0.55;
+    transition: transform 200ms ease-out, opacity 200ms ease-out;
+}
+
+:where(
+    .abt-text,
+    #about .content,
+    #interest .content,
+    .proj-prose,
+    .proj-prose-zh,
+    .proj-item-lede,
+    .news-item-body,
+    .pub-item-abstract,
+    .contact-tagline
+) a[href^="http"]:not([href*="e3center.caece.net"]):not([href^="/"]):hover::after {
+    opacity: 1;
+    /* Nudge up + right, matching the arrow's direction. */
+    transform: translate(0.05em, -0.05em);
+}
+
+/* Lede tier — one notch larger than body. */
+.proj-item-lede {
+    font-size: var(--fs-lede);
+}
+
+/* general */
+@view-transition {
+    navigation: auto;
+}
+
+::selection {
+    background-color: var(--selection-color);
+    color: var(--main-bg-color);
+}
+
+::-webkit-scrollbar {
+    width: 0.625rem;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--main-color);
+    border-radius: 0.3125rem;
+}
+
+* {
+    font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+}
+
+:root {
+    /* Font Weights — consolidated ladder. Only three rungs:
+       light (de-emphasised: Zh subtitles, DOI mono, "sub" labels),
+       body (default running text),
+       heading (every h1/h2/h3 + strong + button label).
+       --fw-h1/h2/h3 kept as aliases for legacy callers. */
+    --fw-light:   400;
+    --fw-body:    450;
+    --fw-display: 500;  /* h1 / h2 / h3 — size carries the hierarchy, weight only whispers */
+    --fw-heading: 600;  /* eyebrows / badges / button labels — small UI text needs the weight to read */
+    --fw-bold:    600;
+    --fw-h1: var(--fw-display);
+    --fw-h2: var(--fw-display);
+    --fw-h3: var(--fw-display);
+
+    /* Font Size Scale — the single authoritative ladder. See DESIGN_RULES.md
+       §2.2. These are additive: existing CSS still uses hard-coded rem
+       values; new CSS should prefer these tokens. Sizes given in rem;
+       mobile root scales to 14px via `html { font-size: 87.5% }`. */
+    /* v3 content-type taxonomy. Three groups; each behaves differently
+       across breakpoints (see @media blocks below). Hierarchy invariant:
+       at every breakpoint, smallest heading > largest content. */
+
+    /* HEADING group */
+    --fs-h1: 3rem;
+    --fs-h2: 2.25rem;
+    --fs-h3: 1.75rem;
+
+    /* CONTENT group */
+    --fs-lede:      1.375rem;
+    --fs-body:      1.125rem;
+    --fs-body-base: 1rem;
+    --fs-secondary: 0.875rem;
+
+    /* LABEL group */
+    --fs-eyebrow: 0.6875rem;
+    --fs-badge:   0.625rem;
+
+    --fs-prose:      var(--fs-body);
+
+    /* Device constant, not a ladder tier: form inputs must never compute
+       below 16px or iOS Safari zoom-snaps on focus. 1.1875rem ≈ 16.6px at
+       the phone's 14px root. Consume via max(var(--fs-*), var(--fs-input-floor)). */
+    --fs-input-floor: 1.1875rem;
+
+    /* Spacing scale — rem-based ladder used for every gap / padding-block /
+       margin-block / margin-inline-start declaration sitewide. v3 S-track.
+       Powers of √2 between 0.5 and 4rem with half-steps where common.
+       Use the smallest token that conveys the right rhythm; per-surface
+       overrides become declarative ("space-4" not "16px"). */
+    --space-1:    0.25rem;   /*  4px */
+    --space-1-5:  0.375rem;  /*  6px */
+    --space-2:    0.5rem;    /*  8px */
+    --space-2-5:  0.625rem;  /* 10px */
+    --space-3:    0.75rem;   /* 12px */
+    --space-3-5:  0.875rem;  /* 14px */
+    --space-4:    1rem;      /* 16px — most common card gap */
+    --space-5:    1.25rem;   /* 20px */
+    --space-6:    1.5rem;    /* 24px */
+    --space-7:    1.75rem;   /* 28px */
+    --space-8:    2rem;      /* 32px */
+    --space-10:   2.5rem;    /* 40px */
+    --space-12:   3rem;      /* 48px */
+    --space-14:   3.5rem;    /* 56px */
+    --space-16:   4rem;      /* 64px */
+    --space-20:   5rem;      /* 80px */
+    --space-24:   6rem;      /* 96px */
+    --space-28:   7rem;      /* 112px */
+    --space-32:   8rem;      /* 128px */
+
+    /* Container width tokens — one per semantic role. Replaces the six
+       hard-coded outer widths (22 / 40 / 56 / 60 / 64 / 68rem) that
+       drifted across files. v3 Q-track. */
+    --w-section: 80rem;   /* Full-width page / homepage section */
+    --w-article: 68rem;   /* Detail-page outer container (news, project, publication, member) */
+    --w-info:    56rem;   /* Profile / tagline frames (member.main-info, contact-tagline) */
+    --w-form:    40rem;   /* Form rows, compact info groups */
+    --w-control: 22rem;   /* Dropdown panels, filter search */
+
+    /* Prose measure — standard reading line length. 45–75ch is the
+       typographic research band (Bringhurst); 65ch is the modern web
+       baseline (Tailwind prose, MDN, GitHub). */
+    --prose-measure: 65ch;
+    --w-prose: var(--prose-measure);  /* alias under the new naming */
+
+    /* Line-height ladder — paired one-to-one with the font-size tokens
+       above. HEADING tight (1.1–1.2) so big type stacks closely.
+       CONTENT comfortable (lede 1.4 / body 1.7 / base 1.55 / secondary
+       1.45) so prose breathes. LABEL neutral (1.6) — labels are mostly
+       single-line. Apply via `line-height: var(--lh-h3)` etc. */
+    --lh-h1:        1.1;
+    --lh-h2:        1.15;
+    --lh-h3:        1.2;
+    --lh-lede:      1.4;
+    --lh-body:      1.7;
+    --lh-body-base: 1.55;
+    --lh-secondary: 1.45;
+    --lh-eyebrow:   1.6;
+    --lh-badge:     1.6;
+    --lh-flush:     1;     /* single-line UI (buttons, chips, icon containers) */
+
+    /* Font families — three roles, three tokens. Outfit covers Latin;
+       Noto Sans TC covers CJK and is loaded as the global fallback. The
+       --font-zh token is for blocks that are explicitly Chinese-first
+       (so the system font isn't substituted in the moment before Noto
+       loads). --font-mono is for DOI / BibTeX / any code-shaped string. */
+    --font-zh:   'Noto Sans TC', sans-serif;
+    --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+    --main-color: #0a557e;
+    --main-shadow-color: #0a557ebb;
+    --main-bg-color: #ffffff;
+    --main-color-2: #4caedd;
+    --main-color-3: #badcea;
+    --secondary-color: #c4c691;
+    --page-bg-color: #f7fafb;
+
+    /* Deep ink shade for illustration artwork only (hero plane banner
+       text). Kept out of the primitive-leak guard list because its sole
+       consumer is artwork styling — see color.md § The three layers. */
+    --main-dark: #06334b;
+
+    /* WebKit scrollbar track — browser chrome, not a brand surface; the
+       one sanctioned neutral grey. */
+    --scrollbar-track: #eeeeee;
+
+    /* "In Progress" publication-status pair. Text tier retuned per [P-1]:
+       the previous hand-rolled 70% mix measured ~2.3:1 on the badge's 22%
+       tint; 28% toward the dark-olive anchor clears AA on the real 22%
+       tint (4.68:1) and the page bg (5.19:1) while staying in-hue — the
+       same far-hue-anchor recipe as --status-alert-text ([B-7]). The 22%
+       tint is darker than the pair check's modeled 14%, so the validator
+       also verifies this pair explicitly at 22%. */
+    --status-progress: var(--secondary-color);
+    --status-progress-text: color-mix(in srgb, var(--secondary-color) 28%, #4a4a00);
+
+    /* Inline-prose link color — slightly lighter than --main-color (body)
+       so the link reads as distinct without outweighing the prose it sits
+       in. Used by the unified :where() prose recipe below. Contrast on
+       --page-bg-color: 6.2:1 (AAA). The previous accent --main-color-2
+       (#4caedd) reads at ~2.2:1 and was failing AA for inline use. */
+    --link-color: #1a6489;
+
+    /* C·4 — single hairline-divider token. Previous spread: 10/12/14/16%
+       across news-row borders, project-prose top borders, project chip
+       outlines, footer rule, etc. — visual noise for one semantic role.
+       12% is the median; reads as a quiet divider against the page bg
+       at both desktop and print densities. Per-class overrides remain
+       possible by re-declaring color-mix with a different percentage. */
+    --line-soft: color-mix(in srgb, var(--main-color) 12%, transparent);
+
+    --main-color-hsl: 201, 85%, 27%;
+
+    --r-red: #db7476;
+    --r-orange: #ed8c37;
+    --r-yellow: #f5a936;
+    --r-green: #51a885;
+    --r-blue: #267a9e;
+    --r-indigo: #5f739d;
+    --r-purple: #986b9b;
+
+    /* News category tokens — one hue per category, two tiers each, except
+       Faculty Honors: it has no dedicated badge-tier hue token because its
+       badge tints --secondary-color directly at 22% (see .news-row-badge
+       in subpage.css) — only its text tier (--cat-faculty-text below) is a
+       named token.
+       --cat-*      badge tier: the raw hue; pills pair it with a 13–22%
+                    tint of the same hue behind darkened text.
+       --cat-*-text text tier: the hue deepened toward the brand navy for
+                    uppercase text that sits directly on the page background
+                    (detail-page eyebrow, phone listing label, pill text) so
+                    it clears WCAG AA while keeping the hue identity.
+       Consumed by .news-row-badge (subpage.css) and .news-item-category
+       (news-item.css) — change categories here, not per-file. */
+    --cat-student:       var(--r-green);
+    --cat-media:         var(--r-indigo);
+    --cat-events:        var(--main-color-2);
+    --cat-outreach:      var(--r-orange);
+    /* Hue percentages are set by contrast, not taste: each is the highest
+       proportion of its hue that still clears WCAG AA (4.5:1) against both
+       the 13% badge tint and the page background. Verified by
+       validate_design_tokens.py — do not raise these without re-running it. */
+    --cat-faculty-text:  color-mix(in srgb, var(--secondary-color) 22%, var(--main-color));
+    --cat-student-text:  color-mix(in srgb, var(--r-green) 35%, var(--main-color));
+    --cat-media-text:    color-mix(in srgb, var(--r-indigo) 55%, var(--main-color));
+    --cat-events-text:   color-mix(in srgb, var(--main-color-2) 30%, var(--main-color));
+    --cat-outreach-text: color-mix(in srgb, var(--r-orange) 40%, var(--main-color));
+
+    /* Sky (--main-color-2) is 2.38:1 on the page background — fine as an
+       illustration fill or a tint, unusable as text. --accent-ink is sky
+       deepened toward navy to the point where it clears AA against every
+       backdrop it's actually composited on: every consumer places it on a
+       12–14% --main-color-2 tint, and every such tint is a transparent
+       mix, so it composites over --page-bg-color, never white. Measured
+       (color-mix in srgb): 4.72:1 at 12%, 4.68:1 at 13%, 4.64:1 at 14% —
+       the darkest tint in use and the hardest case — and 5.21:1 on the
+       page background directly. Components that want "sky, but as text"
+       use this; none use --main-color-2 for a colour or an outline. */
+    --accent-ink: color-mix(in srgb, var(--main-color-2) 30%, var(--main-color));
+
+    /* Status and research-field semantics. Components use these names, never the
+       raw --r-* primitive behind them, so the meaning is greppable and the hue
+       can change in one place. The -text variants are deepened to clear WCAG AA
+       against their own tinted backgrounds — same discipline as --cat-*-text. */
+    --status-ok:            var(--r-green);
+    /* -text tokens mix toward --main-color (navy), same discipline as
+       --cat-*-text — except alert: mixing red toward this navy rotates the
+       hue out of the red family entirely (40% red / 60% navy lands at hue
+       ~234°, a blue-slate, not red). So alert mixes toward a dark red
+       instead, keeping the alert hue red while still clearing WCAG AA. */
+    --status-ok-text:       color-mix(in srgb, var(--r-green) 35%, var(--main-color));
+    --status-alert:         var(--r-red);
+    --status-alert-text:    color-mix(in srgb, var(--r-red) 60%, #3a0d0d);
+    --field-energy:         var(--r-yellow);
+    --field-economics:      var(--r-orange);
+    --field-environment:    var(--r-green);
+
+    --main-light: #b4cbd8;
+    --main-3-light: #f4fafc;
+    --secondary-light: #eceddd;
+    --house-dark: #b4cedb;
+    --house-light: #cad9e2;
+
+    /* Homepage icon hover-flash accents — both phases of the shared
+       panel-flash keyframe pulse (.hp-pv-panel default, .ani-radar hover
+       override in style.css): -light and -accent are the pale 0% phase,
+       -dark the settled 10–100% phase. Named so those rules reach the
+       primitives through :root instead of consuming them directly. */
+    --icon-flash-light:  var(--main-3-light);
+    --icon-flash-accent: var(--secondary-light);
+    --icon-flash-dark:   var(--main-color-3);
+
+    --selection-color: #0a557edd;
+
+    --para-max-width: var(--w-article);
+
+    --btn-border-width: 0.125rem;
+    --btn-border-radius: 0.25rem;
+    --btn-padding: 0.375em 0.75em;
+    --btn-shadow-shift: 0.1875rem;
+    --btn-hover-translate: -0.0625rem;
+    --btn-hover-shadow-shift: 0.25rem;
+
+    /* Block tier lightened 2026-07-24: the 5px/7px pair read chunky at the
+       sizes blocks are actually used (hero images, portraits). Buttons were
+       already at the lighter 3px/4px and are unchanged. */
+    --block-shadow-shift: 0.25rem;
+    --block-hover-translate: -0.0625rem;
+    --block-hover-shadow-shift: 0.375rem;
+
+    --hover-transition-time: 0.15s;
+    --block-skew: -3deg;
+    --content-skew: calc(-1 * var(--block-skew));
+
+    /* Single source of truth for the horizontal section gutter. Every
+       section's left/right edge is governed by this token — no inner
+       container should add its own padding-inline.
+
+       Clamp ceiling = 5rem (80px). Combined with the 80rem section
+       max-width, content area on a 1440px screen = 1280 - 160 = 1120px;
+       on 1920px the section is centered with a 320px outer gutter PLUS
+       80px inner gutter, content stays at 1120px. So the page does NOT
+       keep widening on bigger screens — content is capped, padding is
+       capped. */
+    --gutter-x: clamp(2.5rem, 6vw, 6rem);
+
+    /* Vertical rhythm tokens for top-level homepage sections. Single source
+       of truth so every section breathes the same regardless of content.
+       --section-pad-y       padding-block on each section
+       --section-title-gap   space between .section-title and first content row
+    */
+    --section-pad-y: 8rem;
+    --section-title-gap: var(--space-10);
+
+    /* Subpage header geometry — used to vertically center the fixed menu
+       button against the header. If you change the header padding-block or
+       logo height, update --header-h to match.
+         desktop (>1024): padding-block 1.25rem × 2 + logo 3rem   = 5.5rem
+         tablet  (≤1024): padding-block 1rem    × 2 + logo 2.5rem = 4.5rem
+         mobile  (≤600) : padding-block 0.625rem× 2 + logo 1.5rem = 2.75rem  */
+    --header-h: 5.5rem;
+    --menu-btn-h: 2.5rem;
+}
+
+@media (max-width: 64rem) {
+    :root {
+        --gutter-x: clamp(2rem, 5vw, 4rem);
+        --section-pad-y: 6rem;
+        --section-title-gap: var(--space-8);
+        --header-h: 4.5rem;
+        --menu-btn-h: 2.75rem;
+
+        /* Tablet typography per group */
+        --fs-h1:   2.5rem;
+        --fs-h2:   2rem;
+        --fs-h3:   1.625rem;
+        --fs-lede: 1.25rem;
+        --fs-body: 1.0625rem;
+    }
+}
+
+@media (max-width: 37.5rem) {
+    :root {
+        --gutter-x: 2rem;
+        --section-pad-y: 4rem;
+        --section-title-gap: var(--space-6);
+        --header-h: 2.75rem;
+        --menu-btn-h: 2rem;
+
+        /* Mobile typography per group. Body shrinks slightly from 1.1875rem
+           to 1.125rem (15.75 px effective at 14-px root) — still above the
+           common-readable floor; the iOS 16-px auto-zoom floor is preserved
+           on form inputs via an explicit override below (search "form auto-zoom").
+           Label group bumps to clear WCAG floor (without it, 87.5% root
+           drops eyebrow to ~9.6 px / badge to ~8.75 px). */
+        --fs-h1:   2rem;
+        --fs-h2:   1.75rem;
+        --fs-h3:   1.5rem;
+        --fs-lede: 1.25rem;
+        --fs-body: 1.125rem;
+
+        --fs-eyebrow: 0.8125rem;
+        --fs-badge:   0.75rem;
+
+        /* Tighter leading on mobile prose — Bringhurst's 1.5 floor.
+           Same legibility, ~10% less vertical bulk, content feels
+           denser without sacrificing per-line readability. */
+        --lh-body: 1.55;
+    }
+    /* Scale every rem-based size proportionally on phone. 87.5% = 14px
+       root — body text drops to 14px, headings/padding shrink ~12.5%. */
+    html { font-size: 87.5%; }
+}
+
+/* Wide / large-display tier — 14"+ MacBooks, 27"+ externals, 4K monitors.
+   Reader-eye-to-screen distance is greater on these displays; a 1-px nudge
+   restores apparent body size at typical viewing distance. Matches the
+   editorial scale used by Medium (21px wide), NYT (19-21px), Atlantic. */
+@media (min-width: 90rem) {
+    :root {
+        /* Wide tier — typography only; label group stays constant */
+        --fs-h1:   3.25rem;
+        --fs-lede: 1.5rem;
+        --fs-body: 1.1875rem;
+    }
+}
+
+.fill-101-top {
+    fill: var(--r-yellow);
+}
+
+.fill-m {
+    fill: var(--main-color);
+}
+
+.fill-m-bg {
+    fill: var(--main-bg-color);
+}
+
+.fill-m-2 {
+    fill: var(--main-color-2);
+}
+
+.fill-m-3 {
+    fill: var(--main-color-3);
+}
+
+.fill-s {
+    fill: var(--secondary-color);
+}
+
+.fill-none {
+    fill: none;
+}
+
+.fill-r-red {
+    fill: var(--r-red);
+}
+
+.fill-r-orange {
+    fill: var(--r-orange);
+}
+
+.fill-r-yellow {
+    fill: var(--r-yellow);
+}
+
+.fill-r-green {
+    fill: var(--r-green);
+}
+
+.fill-r-blue {
+    fill: var(--r-blue);
+}
+
+.fill-r-indigo {
+    fill: var(--r-indigo);
+}
+
+.fill-r-purple {
+    fill: var(--r-purple);
+}
+
+.fill-m-light {
+    fill: var(--main-light);
+}
+
+.fill-m-3-light {
+    fill: var(--main-3-light);
+}
+
+.fill-s-light {
+    fill: var(--secondary-light);
+}
+
+.fill-house-dark {
+    fill: var(--house-dark);
+}
+
+.fill-house-light {
+    fill: var(--house-light);
+}
+
+.stroke-m {
+    stroke: var(--main-color);
+}
+
+.stroke-s {
+    stroke: var(--secondary-color);
+}
+
+.stroke-s-light {
+    stroke: var(--secondary-light);
+}
+
+.stroke-m-2 {
+    stroke: var(--main-color-2);
+}
+
+.stroke-m-3 {
+    stroke: var(--main-color-3);
+}
+
+.stroke-m-3-light {
+    stroke: var(--main-3-light);
+}
+
+.stroke-2 {
+    fill: none;
+    stroke-width: 0.125rem;
+    stroke-miterlimit: 10;
+}
+
+.stroke-3 {
+    fill: none;
+    stroke-width: 0.1875rem;
+    stroke-miterlimit: 10;
+}
+
+.stroke-4 {
+    fill: none;
+    stroke-width: 0.25rem;
+    stroke-miterlimit: 10;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* [A-3] Ambient-motion kill-switch. Under reduced motion every animation
+   collapses to a single instant frame — the sprite world, the blueprint
+   pan, and the scroll cues read as a still drawing — cross-page view
+   transitions turn off, and smooth scroll snaps. Transition-based
+   micro-interactions (0.15s) stay: they are discrete state feedback, not
+   ambient motion. The targeted reduce blocks elsewhere keep governing
+   those transitions. Sits after the html smooth-scroll rule so the auto
+   override wins in source order. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    @view-transition {
+        navigation: none;
+    }
+}
+
+body {
+    background-color: var(--page-bg-color);
+}
+
+.skewed-block {
+    --_shadow-shift: var(--_adjusted-shadow-shift, var(--btn-shadow-shift));
+
+    background-color: var(--main-bg-color);
+    border: var(--_adjusted-border-width, var(--btn-border-width)) solid var(--main-color);
+    border-radius: var(--_adjusted-border-radius, var(--btn-border-radius));
+    box-shadow: var(--_shadow-shift) var(--_shadow-shift) var(--main-shadow-color);
+    transform: skewX(var(--_adjusted-block-skew, var(--block-skew)));
+    overflow: hidden;
+    user-select: none;
+    transition: var(--hover-transition-time);
+
+    &>* {
+        transform: skewX(calc(var(--_adjusted-block-skew, var(--block-skew)) * -1));
+    }
+
+    &[b-role="block"] {
+        width: var(--_block-width);
+        height: var(--_block-height);
+
+        &>* {
+            max-width: initial;
+            width: var(--_content-width);
+            flex-shrink: 0;
+        }
+    }
+
+    &[b-role="btn"] {
+        padding: var(--_adjusted-padding, var(--btn-padding));
+        font-size: var(--_adjusted-font-size, var(--fs-body-base));
+    }
+
+    &[b-hoverable] {
+        cursor: pointer;
+
+        &:hover {
+            --_hover-translate: var(--_adjusted-hover-translate, var(--btn-hover-translate));
+            --_hover-shadow-shift: var(--_adjusted-hover-shadow-shift, var(--btn-hover-shadow-shift));
+
+            translate: var(--_hover-translate) var(--_hover-translate);
+            border-radius: calc(2 * var(--_adjusted-border-radius, var(--btn-border-radius)));
+            box-shadow: var(--_hover-shadow-shift) var(--_hover-shadow-shift) var(--main-shadow-color);
+        }
+
+        &:active {
+            translate: 0 0;
+            border-radius: var(--_adjusted-border-radius, var(--btn-border-radius));
+            box-shadow: var(--_shadow-shift) var(--_shadow-shift) var(--main-shadow-color);
+        }
+    }
+}
+
+/* B·4 — disable hover lift on dense list buttons. The 2 px translate
+   delights when there's one CTA; on a row of filter chips, every hover
+   triggers neighbour reflow that reads as jitter. Override the
+   translate AND shadow-shift on dense controls so they keep the
+   border-radius bloom hint without the layout shift. */
+:where(.pub-filter-trigger, .pub-filter-check, .pub-filter-clear, .news-filter-tab, .glf-slider-btn) {
+    --_adjusted-hover-translate: 0;
+    --_adjusted-hover-shadow-shift: var(--btn-shadow-shift);
+}
+
+section:has(.section-title) {
+    width: min(100%, 80rem);
+    margin-inline: auto;
+    padding-block: var(--section-pad-y);
+    /* Horizontal gutter from --gutter-x token (see :root). All inner
+       containers should add 0 padding-inline so everything aligns. */
+    padding-inline: var(--gutter-x);
+
+    /* Standard gap between section heading and the first content row.
+       Inner containers (.mem-section, .publi-section, etc.) should not
+       add their own top margin — this single rule owns the rhythm. */
+    & > .section-title {
+        margin-block-end: var(--section-title-gap);
+    }
+
+    /* If the section's first content row is an h3 (Members / News group
+       headings), zero its top margin so the gap from the section-title
+       comes solely from --section-title-gap. Subsequent h3s keep their
+       default 4rem top margin to separate groups within the section. */
+    & > h3:first-of-type {
+        margin-block-start: 0;
+    }
+
+    & .section-title {
+        display: flex;
+
+        & h2 {
+            /* C·3 — was 3.25rem; brought closer to the subpage h2 baseline
+               (2.25rem) so visitors moving home → subpage don't feel like
+               two different sites. 2.75rem still reads as the dominant
+               homepage section title; tracking unchanged. */
+            font-size: var(--fs-h1);
+            font-weight: var(--fw-display);
+            letter-spacing: -0.03em;
+        }
+
+        & svg {
+            height: 3rem;
+            translate: 0.375rem -1rem;
+        }
+
+        & .section-title-link {
+            color: inherit;
+            font-weight: inherit;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            transition: translate var(--hover-transition-time);
+
+            /* Underline that sweeps in from the left */
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: 0.04em;
+                left: 0;
+                width: 0;
+                height: 0.055em;
+                background: var(--main-color);
+                transition: width 280ms cubic-bezier(0.16, 1, 0.3, 1);
+            }
+
+            &:hover,
+            &:focus-visible {
+                translate: calc(-1 * var(--block-hover-translate)) calc(-1 * var(--block-hover-translate));
+
+                &::after {
+                    width: 100%;
+                }
+            }
+        }
+    }
+
+    & .section-subtitle {
+        margin-inline-start: var(--space-1);
+
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+
+        &>* {
+            font-size: var(--fs-lede);
+            translate: 0 -0.4375rem;
+
+            display: flex;
+            align-items: center;
+            gap: 0.1875rem;
+        }
+    }
+}
+
+h3 {
+    margin-block: var(--space-16) var(--space-4);
+
+    display: flex;
+    align-items: baseline;
+
+    &::after {
+        content: '';
+        width: 0.75rem;
+        height: 0.25rem;
+        margin-left: var(--space-1);
+        translate: 0 50%;
+        background-color: var(--secondary-color);
+    }
+}
+
+/* Editorial eyebrow label — quiet uppercase organizing label used on the
+   homepage for sub-groupings inside About Us / Members / News. Replaces the
+   default h3 (Title Case + trailing dot) so subheadings stop competing with
+   the section H2. Leading bar reads as a category mark, not a heading. */
+.section-eyebrow {
+    font-size: var(--fs-secondary);
+    font-weight: var(--fw-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    line-height: var(--lh-eyebrow);
+    color: var(--main-color);
+    opacity: 0.65;
+    margin-block: var(--space-12) var(--space-5);
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-2-5);
+
+    &::before {
+        content: '';
+        width: 1.25rem;
+        height: 0.125rem;
+        background-color: var(--secondary-color);
+        flex-shrink: 0;
+    }
+
+    /* Suppress the default h3 trailing dot — the leading bar replaces it. */
+    &::after {
+        display: none;
+    }
+}
+
+/* First eyebrow inside a section can sit closer to the section title. */
+section:has(.section-title) > .section-eyebrow:first-of-type,
+section:has(.section-title) > *:first-of-type > .section-eyebrow:first-of-type {
+    margin-block-start: 0;
+}
+
+.filter {
+    margin-block-end: var(--space-8);
+
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    .filter-title+* {
+        margin-inline-start: var(--space-2) !important;
+    }
+
+    .filter-title {
+        font-size: var(--fs-secondary);
+        opacity: 0.6;
+    }
+
+    .filter-block {
+        --_adjusted-padding: 0.25rem 0.5rem;
+        margin-inline-start: var(--space-4);
+
+        display: flex;
+        align-items: center;
+
+        .filter-checkbox {
+            display: none;
+
+            &:checked+.filter-label svg {
+                width: 1.0625rem;
+                margin-inline-end: var(--space-1);
+            }
+        }
+
+        .filter-label {
+            font-size: var(--fs-secondary);
+            transform: skewX(var(--content-skew));
+
+            & svg {
+                display: inline-block;
+                width: 0;
+                margin-inline-end: 0;
+                transition: var(--hover-transition-time);
+            }
+        }
+    }
+}
+
+.filter-empty {
+    padding: 1rem;
+    opacity: 0.5;
+    font-size: var(--fs-body-base);
+}
+
+/* :has(img[loading="lazy"]) — scope the reveal-on-load only to lazy
+   containers. Previously this selector was `:has(img)` (any image)
+   which set every img to opacity:0 by default — but the JS reveal
+   only fires for lazy imgs, so eager imgs (e.g., group-life slider's
+   first slide) stayed invisible forever and the 20w background
+   placeholder was the only thing visible. */
+[class*="-img"]:has(img[loading="lazy"]),
+.media-modal-content-wrapper {
+    background-size: var(--_content-width);
+    background-position: center;
+    background-repeat: no-repeat;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-color: var(--main-bg-color);
+        opacity: 0;
+        transition: opacity 0.3s;
+        z-index: -1;
+    }
+
+    & img {
+        opacity: 0;
+        transition: opacity 0.3s;
+        /* Containers have a fixed aspect (--_img-aspect-ratio) and the img
+           element's HTML width/height attrs lock it to the same aspect.
+           Cover (not fill) preserves bitmap aspect — so a cached older
+           bitmap with a different aspect crops gracefully instead of
+           visibly stretching while the new file is being revalidated. */
+        object-fit: cover;
+    }
+
+    &.lazy-img-loaded img,
+    &.lazy-img-loaded::before {
+        opacity: 1;
+    }
+}
+
+/* Eager-loaded image containers (e.g., group-life slider first slide):
+   no opacity-fade-in dance needed — show the image as soon as it paints.
+   Still apply object-fit:cover so cached older bitmaps with a different
+   aspect crop gracefully instead of stretching. */
+[class*="-img"]:has(img[loading="eager"]) img {
+    object-fit: cover;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+.display-none {
+    display: none !important;
+}
+
+.overflow-hidden {
+    overflow-y: hidden !important;
+}
+
+/* footer — 3-column on desktop: brand / sitemap / contact. Tablet collapses
+   to brand spanning row 1 with sitemap+contact on row 2. Mobile stacks to a
+   single column. Inner content aligned to the 80rem section grid via
+   .ftr-grid; padding-inline tracks --gutter-x so the footer edges meet
+   every section above it. The bottom row carries © separated by a faint
+   color-mix divider — matches the divider recipe used in subpage.css. */
+footer {
+    width: 100%;
+    padding: 2.75rem var(--gutter-x) 1.5rem;
+    border-top: 0.1875rem solid var(--main-color);
+    background-color: var(--main-bg-color);
+
+    & .ftr-grid {
+        width: min(100%, 80rem);
+        margin-inline: auto;
+
+        display: grid;
+        grid-template-columns: 1.4fr 1fr 1.2fr;
+        gap: var(--space-7) var(--space-12);
+        align-items: start;
+    }
+
+    & .ftr-brand {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    & .ftr-logo {
+        display: inline-block;
+        transition: var(--hover-transition-time);
+
+        /* New inline wordmark (4.94:1) — height-based so width follows. */
+        & img {
+            height: 2rem;
+            width: auto;
+            display: block;
+            user-select: none;
+        }
+
+        &:hover {
+            opacity: 0.75;
+            translate: var(--block-hover-translate) var(--block-hover-translate);
+        }
+    }
+
+    & .ftr-tagline {
+        margin-block-start: var(--space-2-5);
+        max-width: var(--w-control);
+        font-size: var(--fs-secondary);
+        line-height: var(--lh-body-base);
+        opacity: 0.65;
+        color: var(--main-color);
+    }
+
+    & .ftr-col-title {
+        margin-block-end: var(--space-2-5);
+        font-size: var(--fs-eyebrow);
+        font-weight: var(--fw-heading);
+        letter-spacing: 0.14em;
+        line-height: var(--lh-eyebrow);
+        text-transform: uppercase;
+        color: var(--main-color);
+        opacity: 0.4;
+    }
+
+    /* Sitemap as 2-column grid on desktop — halves the column's height
+       so the footer chrome stays compact even with 7 nav items. */
+    & .ftr-nav ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-1-5) var(--space-5);
+        padding: 0;
+        margin: 0;
+        list-style: none;
+    }
+
+    & .ftr-link {
+        /* S·2 — was 1rem; collapsed to 0.875rem so footer carries one body
+           size (caption) plus the eyebrow column title. Hierarchy comes
+           from color + opacity, not size. */
+        font-size: var(--fs-secondary);
+        line-height: var(--lh-lede);
+        color: var(--main-color);
+        opacity: 0.8;
+        transition: opacity var(--hover-transition-time);
+
+        &:hover {
+            opacity: 1;
+        }
+
+        &:focus-visible {
+            outline: 0.125rem solid var(--main-color);
+            outline-offset: 0.25rem;
+            border-radius: 0.125rem;
+        }
+    }
+
+    & .ftr-contact {
+        font-style: normal;
+        display: flex;
+        flex-direction: column;
+        gap: 0.3rem;
+    }
+
+    & .ftr-contact-row {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-2);
+        padding-block: var(--space-1);
+        font-size: var(--fs-secondary);
+        line-height: var(--lh-secondary);
+        color: var(--main-color);
+        opacity: 0.85;
+        transition: opacity var(--hover-transition-time);
+
+        & svg {
+            width: 0.875rem;
+            height: 0.875rem;
+            flex-shrink: 0;
+            margin-block-start: 0.2rem;
+            fill: var(--secondary-color);
+            transition: translate var(--hover-transition-time);
+        }
+
+        &:hover {
+            opacity: 1;
+        }
+
+        &[target="_blank"]:hover svg {
+            translate: 0.1rem -0.1rem;
+        }
+
+        &:focus-visible {
+            outline: 0.125rem solid var(--main-color);
+            outline-offset: 0.2rem;
+            border-radius: 0.125rem;
+        }
+    }
+
+    & .ftr-bottom {
+        width: min(100%, 80rem);
+        margin-inline: auto;
+        margin-block-start: var(--space-6);
+        padding-block-start: 1rem;
+        border-top: 0.0625rem solid color-mix(in srgb, var(--main-color) 14%, transparent);
+    }
+
+    & .ftr-info {
+        /* S·2 — was 0.75rem; lifted to 0.875rem so the entire footer body
+           reads at one caption size. Opacity 0.5 carries the demotion that
+           size was being asked to do. */
+        font-size: var(--fs-secondary);
+        line-height: var(--lh-body-base);
+        color: var(--main-color);
+        opacity: 0.5;
+    }
+}
+
+@media (max-width: 64rem) {
+    footer .ftr-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-6) var(--space-12);
+    }
+
+    footer .ftr-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+/* body background */
+body {
+    position: relative;
+}
+
+.body-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+[class*="body-bg-"] {
+    --bg-size: 15rem;
+    --bg-opacity: 0.05;
+    --ani-time: 30s;
+
+    position: absolute;
+    width: calc(100% + 2 * var(--bg-size));
+    height: calc(100% + 4 * var(--bg-size));
+    background-size: var(--bg-size);
+    opacity: var(--bg-opacity);
+    z-index: -99;
+    animation: body-bg-pan calc(3 * var(--ani-time)) linear infinite;
+}
+
+.body-bg-1 {
+    background-image: url('/assets/images/body-bg-1.svg');
+}
+
+.body-bg-2 {
+    background-image: url('/assets/images/body-bg-2.svg');
+    animation-delay: calc(-1 * var(--ani-time));
+}
+
+.body-bg-3 {
+    background-image: url('/assets/images/body-bg-3.svg');
+    animation-delay: calc(-2 * var(--ani-time));
+}
+
+@keyframes body-bg-pan {
+
+    0%,
+    100% {
+        translate: calc(-1 * var(--bg-size)) 0;
+        opacity: 0;
+    }
+
+    1%,
+    32.3333% {
+        opacity: var(--bg-opacity);
+    }
+
+    33.3333% {
+        translate: 0 calc(-2 * var(--bg-size));
+        opacity: 0;
+    }
+}
+
+#home+* {
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 5rem;
+        background: linear-gradient(to bottom, var(--page-bg-color), transparent);
+        z-index: -98;
+    }
+}
+
+.to-top-btn {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    /* P2·1 — name the animated properties instead of `all`. `all`
+       forces the browser to monitor every computed property for change,
+       which adds invalidation work for properties we never animate. The
+       button needs: translate (hover lift), border-radius (hover bloom),
+       box-shadow (hover shadow), opacity (fade-in on scroll). margin
+       keeps its 0s override so display:grid → display:none transitions
+       don't catch a stale margin. */
+    transition:
+        translate var(--hover-transition-time),
+        border-radius var(--hover-transition-time),
+        box-shadow var(--hover-transition-time),
+        opacity var(--hover-transition-time),
+        margin 0s;
+
+    /* WCAG 2.5.5 / Apple HIG: 44 × 44 px minimum touch target */
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+
+    /* work with js */
+    /* scroll down then display grid */
+    display: none;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-1);
+
+    & svg {
+        width: 1.25rem;
+    }
+}
+
+/* menu */
+.menu-btn {
+    --_adjusted-font-size: var(--fs-body);
+
+    position: fixed;
+    /* Vertically center the button against the subpage header at every
+       breakpoint by subtracting the button height from the header height. */
+    top: calc((var(--header-h) - var(--menu-btn-h)) / 2);
+    right: -1rem;
+    z-index: 200;
+    /* P2·1 — same rationale as .to-top-btn above: name the animated
+       props instead of `all`. */
+    transition:
+        translate var(--hover-transition-time),
+        border-radius var(--hover-transition-time),
+        box-shadow var(--hover-transition-time),
+        opacity var(--hover-transition-time),
+        margin 0s;
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    & svg {
+        width: 1rem;
+    }
+
+    & p {
+        margin-inline-end: var(--space-4);
+    }
+}
+
+/* Anchor targets clear the header. The homepage nav is fixed and the subpage
+   header sticky — without this, "About Us" et al. land underneath the bar. */
+section[id] {
+    scroll-margin-block-start: calc(var(--header-h) + var(--space-4));
+}
+
+/* Desktop (>64rem) navigates via the header's inline nav, so the drawer
+   trigger hides — two nav affordances on one screen is the clutter the
+   header nav exists to remove. Tablet and phone keep the drawer. */
+@media (min-width: 64.0625rem) {
+    .menu-btn {
+        display: none;
+    }
+}
+
+.menu {
+    --_menu-width: 25rem;
+    /* Sized to fit the longest label ("Publications") at --fs-lede
+       with icon + gap, plus skewed-block padding. Bumped from 11rem
+       (which forced "Group Life" / "Contact Us" to wrap to two rows). */
+    --_menu-a-width: 13rem;
+
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+
+    .menu-bg {
+        position: fixed;
+        inset: 0;
+        background-color: var(--main-color);
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.3s;
+    }
+
+    .menu-wrapper {
+        position: fixed;
+        top: 0;
+        right: calc(-1 * var(--_menu-width) - 100lvh * tan(var(--content-skew)) / 2);
+        height: 100%;
+        /* dvh-scaled padding so the drawer doesn't crowd against short viewports */
+        padding-block: clamp(1rem, 3dvh, 2rem);
+        padding-inline: 3rem 4rem;
+        background-color: var(--main-bg-color);
+        border-left: 0.1875rem solid var(--main-color);
+        transform: skewX(var(--block-skew));
+        transition: 0.3s;
+
+        /* P1·10 — keep mobile scroll trapped inside the drawer. Without
+           this, scrolling past the bottom of the drawer triggers the
+           underlying page to scroll (or the iOS rubber-band) which
+           confuses users and can dismiss the drawer accidentally. */
+        overscroll-behavior: contain;
+        overflow-y: auto;
+
+        display: flex;
+        /* nowrap — items must stay in a single column. On short screens
+           the menu items + gaps would previously wrap into a 2nd column
+           because column flex with wrap promotes to columns when content
+           exceeds the cross axis. With nowrap, items shrink (via dvh
+           clamps on font + gap below) and overflow scrolls if needed. */
+        flex-wrap: nowrap;
+        flex-direction: column;
+        justify-content: center;
+        align-items: end;
+        /* dvh-scaled gap — shrinks from 2rem on tall viewports down to
+           0.625rem on short ones (e.g., laptop in browser-zoom mode,
+           rotated tablet, short windowed viewport). */
+        gap: clamp(0.625rem, 2dvh, 2rem);
+
+        &>* {
+            transform: skewX(calc(-1 * var(--block-skew)));
+        }
+
+        .menu-close-btn svg {
+            width: 1.375rem;
+        }
+    }
+
+    .menu-a {
+        /* dvh-clamped font — at 720dvh+ the original --fs-lede (~22px) renders.
+           Below ~600dvh the size shrinks toward --fs-body so all items fit. */
+        --_adjusted-font-size: clamp(var(--fs-body), 2.6dvh, var(--fs-lede));
+
+        /* Fixed width so every button in the drawer reads as the same
+           tile. --_menu-a-width is sized to fit the longest label
+           ("Publications") + icon + gap; nowrap on the inner span is
+           the safety net so no item can ever wrap to a second row. */
+        width: var(--_menu-a-width);
+
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+
+        & span {
+            white-space: nowrap;
+        }
+    }
+
+    /* SVG icons next to each menu item also shrink with viewport height
+       to keep proportions with the dvh-clamped font. */
+    & svg {
+        width: clamp(1.125rem, 2.8dvh, 1.375rem);
+    }
+}
+
+/* Drawer group labels ([IA-1]) — eyebrow-recipe headings above their
+   grouped items; typography comes from the .text-eyebrow utility. The
+   negative end-margin tucks each label toward its own group against the
+   drawer's uniform flex gap. */
+.menu-group-label {
+    margin-block-end: calc(-1 * var(--space-2));
+}
+
+.menu-active {
+    .menu-bg {
+        opacity: 0.15;
+        pointer-events: auto;
+    }
+
+    .menu-wrapper {
+        right: calc(-100lvh * tan(var(--content-skew)) / 2);
+    }
+}
+
+/* Peek state: menu container visible but non-interactive, panel slides in slightly */
+.menu.menu-peek {
+    pointer-events: none;
+
+    .menu-wrapper {
+        pointer-events: none;
+        right: calc(-100lvh * tan(var(--content-skew)) / 2 - 21rem);
+        transition: right 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+}
+
+/* P2·11 — the menu-peek slide-in is a hover-triggered preview, not a
+   user-initiated action. Strip the transition for reduced-motion users
+   so the panel snaps to its peek position instead of sliding. The
+   panel still works the same way; only the animation is muted. */
+@media (prefers-reduced-motion: reduce) {
+    .menu.menu-peek .menu-wrapper {
+        transition: none;
+    }
+}
+
+/* Scroll-spy active state — JS sets .menu-a--active + aria-current="location"
+   on the menu item matching the section currently in view. Inverted color
+   block reads as a quiet "you are here" without competing with hover state.
+   The descendant selector `.menu-a--active *` is required because the
+   universal `* { color: var(--main-color) }` reset in general.css:6 sets
+   color directly on every descendant (specificity 0,0,0), which would
+   otherwise win over inherited color from the .menu-a--active class.
+   Sprite paths use fill="currentColor" so the icons follow the color too. */
+.menu-a--active {
+    background-color: var(--main-color);
+}
+.menu-a--active,
+.menu-a--active * {
+    color: var(--main-bg-color);
+}
+
+/* sprite symbols */
+svg:has(use[href*="#svg-"]) {
+    aspect-ratio: 1;
+}
+
+svg:has(use[href*="#svg-e3-logo"]) {
+    aspect-ratio: 200/173.27;
+}
+
+svg:has(use[href*="#svg-menu"]) {
+    aspect-ratio: 16/14;
+}
+
+svg:has(use[href*="#svg-check"]) {
+    aspect-ratio: 17/13;
+}
+
+svg:has(use[href*="#svg-energy"]) {
+    aspect-ratio: 15/18;
+}
+
+svg:has(use[href*="#svg-economics"]) {
+    aspect-ratio: 10/18;
+}
+
+svg:has(use[href*="#svg-environment"]) {
+    aspect-ratio: 18/18;
+}
+
+svg:has(use[href*="#svg-field"]) {
+    aspect-ratio: 30/74;
+}
+
+svg:has(use[href*="#svg-assistant"]) {
+    aspect-ratio: 27/26;
+}
+
+svg:has(use[href*="#svg-doctor-"]) {
+    aspect-ratio: 27/26;
+}
+
+svg:has(use[href*="#svg-master-"]) {
+    aspect-ratio: 27/26;
+}
+
+svg:has(use[href*="#svg-slider-"]) {
+    aspect-ratio: 13/22;
+}
+
+svg:has(use[href*="#svg-hat-"]) {
+    aspect-ratio: 20/17;
+}
+
+svg:has(use[href*="#svg-hash"]) {
+    aspect-ratio: 12/14;
+}
+
+svg:has(use[href*="#svg-send-s"]) {
+    aspect-ratio: 18/16;
+}
+
+/* ============================================================
+   Mobile RWD overrides
+   Desktop-first: rules above are the source of truth; this block
+   only adjusts what breaks on phone-sized viewports.
+   ============================================================ */
+
+/* Defensive guard: prevent horizontal scroll regardless of section bugs.
+   Compatible with the site's position:fixed elements (menu, to-top, nav-l);
+   no position:sticky in use, so this is safe. */
+html,
+body {
+    overflow-x: clip;
+    max-width: 100%;
+}
+
+/* Tablet+phone: shift the menu trigger to the screen edge with a touch
+   target. Tied to the same 48rem cutover where the subpage header shrinks
+   so the trigger and header transition together. */
+@media (max-width: 64rem) {
+    .menu-btn {
+        /* `top` is computed by the calc on .menu-btn using --header-h /
+           --menu-btn-h tokens — no need to override per breakpoint. */
+        right: 0;
+        padding-block: var(--space-2);
+        min-height: 2.75rem;
+    }
+}
+
+@media (max-width: 37.5rem) {
+    /* Off-canvas panel: clamp width to viewport (no horizontal scroll)
+       and scale every interior dimension with viewport height (dvh) so
+       the full menu fits on short screens like iPhone SE without
+       clipping. The skew geometry already accounts for height-based
+       slant via the existing right offset. */
+    .menu {
+        --_menu-width: min(20rem, calc(100vw - 1.5rem));
+        --_menu-a-width: 100%;
+
+        .menu-wrapper {
+            padding-block: clamp(0.75rem, 2dvh, 1.5rem);
+            /* Right padding must cover the skew offset: the panel is
+               translated off-screen by (-100lvh * tan(3°) / 2) ≈ 22px on
+               a tall phone, plus the parallelogram's slanted right edge
+               eats more horizontal room. 3rem keeps text fully visible. */
+            padding-inline: var(--space-5) var(--space-12);
+            gap: clamp(0.5rem, 1.4dvh, 1rem);
+            justify-content: safe center;
+            /* Stretch flex children so every <ui> wrapper spans the full
+               panel width — this makes the inner .menu-a buttons land on
+               the same left/right edges instead of shrinking to content. */
+            align-items: stretch;
+            overflow-y: auto;
+        }
+
+        /* The <ui> wrappers are unknown elements (display: inline by
+           default) — promote them to block so their child .menu-a fills
+           the row. Cheaper than fixing the template. */
+        .menu-wrapper > * {
+            display: block;
+            width: 100%;
+        }
+
+        .menu-a {
+            --_adjusted-font-size: clamp(0.875rem, 2.2dvh, 1rem);
+            min-height: clamp(2.25rem, 5.5dvh, 2.75rem);
+            width: 100%;
+        }
+
+        & svg {
+            width: clamp(1rem, 3dvh, 1.375rem);
+        }
+
+        /* Close button stays compact and right-aligned — opt out of the
+           stretch above so it doesn't span the row. */
+        .menu-wrapper > :has(.menu-close-btn) {
+            display: flex;
+            justify-content: flex-end;
+            width: 100%;
+        }
+
+        .menu-close-btn {
+            min-width: clamp(2.25rem, 5.5dvh, 2.75rem);
+            min-height: clamp(2.25rem, 5.5dvh, 2.75rem);
+            width: auto;
+            justify-content: center;
+        }
+    }
+
+    /* Side-rail section nav is desktop-only; on phones it consumes ~56px
+       of right gutter and overlaps content. The slide-in menu replaces it. */
+    .nav-l {
+        display: none;
+    }
+
+    /* Section vertical padding now comes from --section-pad-y, controlled
+       per-breakpoint at :root (see top of file). No override needed here. */
+
+    /* Compact footer on phone: single-column stack, smaller logo/labels.
+       Sitemap stays a 2-column grid so its block height matches the
+       contact column's. Multi-line address is kept (information-dense —
+       a single line would be cramped). */
+    footer {
+        padding: 2rem var(--gutter-x) 1.25rem;
+
+        & .ftr-grid {
+            grid-template-columns: 1fr;
+            gap: var(--space-5);
+        }
+
+        & .ftr-brand {
+            grid-column: auto;
+        }
+
+        & .ftr-logo img {
+            height: 1.625rem;
+        }
+
+        & .ftr-tagline {
+            font-size: var(--fs-secondary);
+            margin-block-start: var(--space-2);
+        }
+
+        & .ftr-col-title {
+            margin-block-end: var(--space-2);
+            font-size: var(--fs-badge);
+        }
+
+        & .ftr-nav ul {
+            gap: 0.35rem 1.25rem;
+        }
+
+        & .ftr-link {
+            font-size: var(--fs-secondary);
+        }
+
+        & .ftr-contact-row {
+            font-size: var(--fs-secondary);
+        }
+
+        & .ftr-bottom {
+            margin-block-start: var(--space-5);
+            padding-block-start: 0.875rem;
+        }
+
+        & .ftr-info {
+            font-size: var(--fs-eyebrow);
+        }
+    }
+}
+
+/* Phone-specific menu trigger — flat (un-nested) for older Safari that
+   doesn't support nested @media inside another @media block. Drops the
+   "Menu" label and matches the compact subpage header height. The min-
+   width/height meet WCAG 2.5.5 once the label collapses to an icon. */
+@media (max-width: 37.5rem) {
+    .menu-btn {
+        /* `top` comes from the universal calc; centre the icon inside a
+           44 px box. */
+        padding: 0.5rem;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+        gap: 0;
+        justify-content: center;
+    }
+
+    .menu-btn p {
+        display: none;
+    }
+
+    .menu-btn svg {
+        width: 1rem;
+    }
+}
+
+/* ============================================================
+   P3·9 — Minimal print stylesheet
+   ============================================================
+   When a researcher prints a publication detail / news article /
+   member CV, save ink + drop chrome that doesn't survive paper:
+   - hide site nav, menu trigger, footer columns, animated bg
+   - flatten brand teal to black + neutralise box-shadows
+   - print the link's href next to the link text so the URL survives
+   - unhide collapsed extras (no JS interaction available on paper)
+   - drop sticky positioning (already standard for print) */
+@media print {
+    :root {
+        --main-color: #000;
+        --main-shadow-color: transparent;
+        --page-bg-color: #fff;
+        --link-color: #000;
+    }
+
+    body {
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    /* Strip chrome that has no role on a printed page. */
+    .menu,
+    .menu-btn,
+    .body-bg,
+    [class*="body-bg-"],
+    .subpage-header,
+    .to-top-btn,
+    .glf-slider-btns,
+    .section-cta,
+    .pub-filter-bar,
+    .news-filter-bar,
+    .loading-overlay,
+    .media-modal {
+        display: none !important;
+    }
+
+    /* Footer keeps a one-line copyright + URL; everything else goes. */
+    footer .ftr-grid,
+    footer .ftr-bottom {
+        display: block !important;
+    }
+    footer .ftr-nav,
+    footer .ftr-contact,
+    footer .ftr-logo,
+    footer .ftr-tagline {
+        display: none !important;
+    }
+
+    /* Strip box shadows and skewed-block transforms — paper isn't 3D. */
+    .skewed-block,
+    [class*="skewed-block"] {
+        transform: none !important;
+        box-shadow: none !important;
+        border-color: #000 !important;
+    }
+
+    /* Reveal collapsed "see more" extras — no JS click on paper. */
+    .publi-extra-item,
+    .proj-extra-item {
+        display: block !important;
+        height: auto !important;
+        max-height: none !important;
+    }
+    .publi-show-more,
+    .proj-show-more {
+        display: none !important;
+    }
+
+    /* Print the href after each external link so the URL survives. The
+       :where prose recipe is now under the link-color: #000 above, so the
+       link text reads as plain black; the URL annotation is small grey. */
+    a[href^="http"]:not([href*="e3center.caece.net"])::after {
+        content: " (" attr(href) ")" !important;
+        font-size: 0.8em;
+        font-weight: normal;
+        color: #555;
+        background: none !important;
+        mask: none !important;
+        -webkit-mask: none !important;
+        width: auto !important;
+        height: auto !important;
+        display: inline !important;
+        vertical-align: baseline !important;
+        opacity: 1 !important;
+    }
+
+    /* Page break hints — sections + figures should try not to split. */
+    section,
+    article,
+    figure,
+    .pub-item-section,
+    .proj-section {
+        break-inside: avoid-page;
+    }
+
+    h1, h2, h3 {
+        break-after: avoid-page;
+    }
+}

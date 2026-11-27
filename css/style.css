@@ -1,0 +1,2735 @@
+/* start css */
+#home {
+    --_window-padding: 2rem;
+    --_hp-text-width: 23rem;
+    --_home-min-height: 50rem;
+    --_home-max-width: 120rem;
+
+    height: clamp(var(--_home-min-height), 100svh, 75rem);
+    margin-inline: auto;
+    padding: var(--_window-padding);
+    background-color: var(--page-bg-color);
+    overflow: hidden;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .hp-plane {
+        --_y-location: 17%;
+
+        .hp-plane-text {
+            font-size: var(--fs-lede);
+            color: var(--main-color);
+        }
+    }
+
+    .hp-mainthing {
+        width: min(100%, var(--_home-max-width));
+        padding-inline: var(--space-12) var(--space-6);
+
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .hp-text {
+        flex-shrink: 0;
+        width: 18rem;
+
+        display: grid;
+        gap: var(--space-10);
+        justify-items: start;
+    }
+
+    .hp-title {
+        & h1 {
+            font-size: var(--fs-h1);
+
+            display: flex;
+
+            & svg {
+                height: 2.75rem;
+                translate: 0.5rem -0.75rem;
+            }
+        }
+
+        & span {
+            font-size: var(--fs-body-base);
+        }
+    }
+
+    .hp-3e {
+        & p {
+            font-size: var(--fs-h3);
+
+            display: flex;
+            align-items: baseline;
+
+            &::after {
+                content: '';
+                width: 0.75rem;
+                height: 0.25rem;
+                margin-left: var(--space-1);
+                translate: 0 50%;
+                background-color: var(--secondary-color);
+            }
+        }
+    }
+
+    .hp-about-us {
+        --_adjusted-font-size: var(--fs-body);
+        --_adjusted-border-width: 0.1875rem;
+        --_adjusted-shadow-shift: 0.3125rem;
+        --_adjusted-hover-shadow-shift: 0.4375rem;
+    }
+
+    .hp-scroll-for-more {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: var(--_window-padding);
+        user-select: none;
+        font-size: var(--fs-eyebrow);
+
+        display: grid;
+        place-items: center;
+        gap: var(--space-1);
+    }
+
+    .hp-last-update {
+        position: absolute;
+        bottom: var(--_window-padding);
+        right: max(var(--_window-padding), calc((100% - var(--_home-max-width))/2 + var(--_window-padding)));
+        text-align: right;
+        font-size: var(--fs-eyebrow);
+    }
+
+    /* Tablet + phone: column-stack the hero. */
+    @media (max-width: 64rem) {
+        --_window-padding: 1rem;
+        --_home-min-height: 59rem;
+
+        align-items: end;
+
+        .hp-mainthing {
+            padding-block: var(--space-28) var(--space-16);
+            padding-inline: var(--space-4);
+            height: 100%;
+
+            flex-direction: column;
+            justify-content: space-around;
+            gap: var(--space-12);
+        }
+
+        .hp-text {
+            width: 100%;
+            padding-inline: var(--space-12);
+            gap: var(--space-8);
+        }
+
+        .hp-about-us {
+            justify-self: end;
+            margin-inline-end: var(--space-4);
+        }
+    }
+
+    /* Phone-only: drop secondary illustrations and compact remaining ones
+       to fit the hero in a single mobile viewport. */
+    @media (max-width: 37.5rem) {
+        --_home-min-height: 44rem;
+
+        .hp-small-no {
+            display: none;
+        }
+
+        /* Keep About Us CTA visible — it's the only primary action above the
+           fold. Shrink to fit the narrower viewport rather than hide. */
+        .hp-about-us {
+            --_adjusted-font-size: var(--fs-body-base);
+            --_adjusted-padding: 0.625em 1.5em;
+            margin-inline-end: 0;
+        }
+
+        /* Scroll cue: keep on tablet (visible by default above), hide only on
+           very small phones where vertical space is tight and the CTA above
+           already invites engagement. */
+        .hp-scroll-for-more {
+            display: none;
+        }
+
+        .hp-101 {
+            scale: 0.9;
+        }
+
+        .hp-pv-panel {
+            --_small_move: 21.41%;
+        }
+
+        .hp-turbine {
+            --_small_move: -19.54%;
+        }
+
+        .hp-small-move {
+            translate: var(--_small_move) 0;
+        }
+
+        .hp-mainthing {
+            padding-block: var(--space-20) var(--space-12);
+            padding-inline: 0;
+            gap: var(--space-4);
+        }
+
+        .hp-text {
+            padding-inline: var(--space-4);
+            gap: var(--space-4);
+        }
+
+        .hp-img {
+            max-width: initial;
+            width: 200%;
+        }
+    }
+}
+
+/* hp animations */
+.hp-rain-front line,
+.hp-rain-back line {
+    stroke: var(--main-color);
+    opacity: var(--_rain-opacity);
+    stroke-width: var(--_rain-width);
+    stroke-dasharray: var(--_rain-length) 1000;
+    stroke-dashoffset: var(--_rain-length);
+    animation: var(--_ani-name) linear infinite;
+}
+
+.hp-rain-front {
+    --_ani-name: rain-stroke-front;
+    --_rain-opacity: 0.65;
+    --_rain-length: 5rem;
+    --_rain-width: 0.1875rem;
+}
+
+.hp-rain-back {
+    --_ani-name: rain-stroke-back;
+    --_rain-opacity: 0.5;
+    --_rain-length: 3.75rem;
+    --_rain-width: 0.125rem;
+
+    & path {
+        stroke: var(--main-color);
+        fill: none;
+        stroke-dasharray: 2 4.25;
+        stroke-width: 4;
+        opacity: 1;
+        transform: scale(0);
+        animation: rain-splat linear infinite;
+    }
+}
+
+.hp-wind {
+    --_translate-y-start: -0.3125rem;
+    --_translate-y-end: 0.3125rem;
+    animation: translate-var 2s ease-in-out infinite alternate;
+
+    &[wind-no="2"] {
+        animation-delay: -1s;
+    }
+
+    &[wind-no="3"] {
+        animation-delay: -0.5s;
+    }
+
+    &[wind-no="4"] {
+        animation-delay: -1.5s;
+    }
+}
+
+.hp-wire-left,
+.hp-wire-right {
+    .ani-energy-through {
+        --_offset-start: 20;
+        --_offset-end: -200;
+        animation: energy-through 3s linear infinite;
+        stroke-dasharray: 0.75rem 9999;
+    }
+}
+
+.hp-battery {
+    --_stroke-width: 1.25rem;
+    --_full-charge: 3rem;
+}
+
+.hp-energy-storage {
+    --_stroke-width: 2.1875rem;
+    --_full-charge: 4.25rem;
+}
+
+.hp-battery,
+.hp-energy-storage {
+    .ani-battery-charge {
+        stroke-width: var(--_stroke-width);
+        animation: battery-charge 4s ease-out infinite;
+    }
+
+    .ani-electric-flashing {
+        animation: electric-flashing 2s step-end infinite;
+    }
+}
+
+@keyframes battery-charge {
+    0% {
+        stroke-dasharray: 0 9999;
+    }
+
+    60%,
+    100% {
+        stroke-dasharray: var(--_full-charge) 9999;
+    }
+}
+
+@keyframes electric-flashing {
+    0% {
+        fill: var(--main-color-2);
+    }
+
+    10%,
+    100% {
+        fill: var(--main-color);
+    }
+}
+
+.hp-pv-panel {
+    --_ani-time: 4s;
+
+    & [ani-wave] {
+        animation: panel-flash var(--_ani-time) step-end infinite;
+    }
+
+    & [ani-wave="2"] {
+        animation-delay: calc(var(--_ani-time) * 0.1);
+    }
+
+    & [ani-wave="3"] {
+        animation-delay: calc(var(--_ani-time) * 0.2);
+    }
+
+    & [ani-wave="4"] {
+        animation-delay: calc(var(--_ani-time) * 0.3);
+    }
+
+    & [ani-wave="5"] {
+        animation-delay: calc(var(--_ani-time) * 0.4);
+    }
+}
+
+@keyframes panel-flash {
+    0% {
+        fill: var(--_flash-light, var(--icon-flash-light));
+    }
+
+    10%,
+    100% {
+        fill: var(--_flash-dark, var(--icon-flash-dark));
+    }
+}
+
+.hp-fubon-a25 {
+    .ani-elevator {
+        --_offset-start: -5;
+        --_offset-end: -173.5;
+        animation: elevator-move 6s ease-in-out infinite alternate;
+        stroke-dasharray: 0.625rem 9999;
+    }
+}
+
+@keyframes elevator-move {
+
+    0%,
+    20% {
+        stroke-dashoffset: var(--_offset-start);
+    }
+
+    80%,
+    100% {
+        stroke-dashoffset: var(--_offset-end);
+    }
+}
+
+.hp-101 {
+    animation: squize-101 9s 3s ease-in-out infinite;
+}
+
+@keyframes squize-101 {
+
+    0%,
+    6%,
+    100% {
+        transform: scaleY(1);
+    }
+
+    3% {
+        transform: scaleY(0.99);
+    }
+}
+
+.hp-breeze-nanshan {
+    & [which='front'] {
+        --_translate-x-end: 0.0625rem;
+    }
+
+    & [which='back'] {
+        --_translate-x-end: -0.125rem;
+    }
+
+    &>* {
+        animation: building-collapse 6s 2s ease-in-out infinite;
+    }
+}
+
+@keyframes building-collapse {
+
+    0%,
+    20%,
+    100% {
+        translate: var(--_translate-x-start, 0) var(--_translate-y-start);
+    }
+
+    10% {
+        translate: var(--_translate-x-end, 0) var(--_translate-y-end, 0);
+    }
+}
+
+.hp-nanshan-a21 {
+    & [which='top'] {
+        --_translate-y-start: 0.0625rem;
+        --_translate-y-end: -0.125rem;
+
+        animation: translate-var 2s ease-in-out infinite alternate;
+    }
+}
+
+.hp-turbine-blade {
+    rotate: 45deg;
+    animation: turbine-spin 8s linear infinite;
+}
+
+@keyframes turbine-spin {
+    from {
+        rotate: 0deg;
+    }
+
+    to {
+        rotate: 360deg;
+    }
+}
+
+.hp-vehicle-to-left,
+.hp-vehicle-to-right {
+    --_car-burr-scaleY: 0.97;
+
+    &>* {
+        animation: car-go-burr 20s linear infinite;
+    }
+
+    & :nth-child(1) {
+        animation-delay: -19s;
+    }
+
+    & :nth-child(2) {
+        animation-delay: -16.5s;
+    }
+
+    & :nth-child(3) {
+        animation-delay: -14s;
+    }
+
+    & :nth-child(4) {
+        animation-delay: -11s;
+    }
+
+    & :nth-child(5) {
+        animation-delay: -9.2s;
+    }
+
+    & :nth-child(6) {
+        animation-delay: -7s;
+    }
+
+    & :nth-child(7) {
+        animation-delay: -2.5s;
+    }
+
+    & :nth-child(1) .ani-line-dash {
+        animation-delay: -0.5s;
+    }
+
+    & :nth-child(2) .ani-line-dash {
+        animation-delay: -1s;
+    }
+
+    & :nth-child(3) .ani-line-dash {
+        animation-delay: -1.25s;
+    }
+
+    & :nth-child(4) .ani-line-dash {
+        animation-delay: -1.75s;
+    }
+
+    & :nth-child(5) .ani-line-dash {
+        animation-delay: -1.15s;
+    }
+
+    & :nth-child(6) .ani-line-dash {
+        animation-delay: -0.85s;
+    }
+
+    & :nth-child(7) .ani-line-dash {
+        animation-delay: -0.25s;
+    }
+
+    .ani-line-dash {
+        stroke-dasharray: 0 100%;
+        animation: line-dash 2s ease-in-out infinite;
+    }
+}
+
+.hp-vehicle-to-right {
+    --_car-burr-translate: 1;
+}
+
+.hp-vehicle-to-left {
+    --_car-burr-translate: -1;
+}
+
+@keyframes car-go-burr {
+    0% {
+        translate: 0 0;
+    }
+
+    5% {
+        transform: scaleY(1);
+    }
+
+    5.8% {
+        transform: scaleY(var(--_car-burr-scaleY));
+    }
+
+    6.6% {
+        transform: scaleY(1);
+    }
+
+    15% {
+        transform: scaleY(1);
+    }
+
+    15.8% {
+        transform: scaleY(var(--_car-burr-scaleY));
+    }
+
+    16.6% {
+        transform: scaleY(1);
+    }
+
+    25% {
+        transform: scaleY(1);
+    }
+
+    25.8% {
+        transform: scaleY(var(--_car-burr-scaleY));
+    }
+
+    26.6% {
+        transform: scaleY(1);
+    }
+
+    35% {
+        transform: scaleY(1);
+    }
+
+    35.8% {
+        transform: scaleY(var(--_car-burr-scaleY));
+    }
+
+    36.6% {
+        transform: scaleY(1);
+    }
+
+    45% {
+        transform: scaleY(1);
+    }
+
+    45.8% {
+        transform: scaleY(var(--_car-burr-scaleY));
+    }
+
+    46.6% {
+        transform: scaleY(1);
+    }
+
+    55% {
+        transform: scaleY(1);
+    }
+
+    55.8% {
+        transform: scaleY(var(--_car-burr-scaleY));
+    }
+
+    56.6% {
+        transform: scaleY(1);
+    }
+
+    65% {
+        transform: scaleY(1);
+    }
+
+    65.8% {
+        transform: scaleY(var(--_car-burr-scaleY));
+    }
+
+    66.6% {
+        transform: scaleY(1);
+    }
+
+    75% {
+        transform: scaleY(1);
+    }
+
+    75.8% {
+        transform: scaleY(var(--_car-burr-scaleY));
+    }
+
+    76.6% {
+        transform: scaleY(1);
+    }
+
+    85% {
+        transform: scaleY(1);
+    }
+
+    85.8% {
+        transform: scaleY(var(--_car-burr-scaleY));
+    }
+
+    86.6% {
+        transform: scaleY(1);
+    }
+
+    95% {
+        transform: scaleY(1);
+    }
+
+    95.8% {
+        transform: scaleY(var(--_car-burr-scaleY));
+    }
+
+    96.6% {
+        transform: scaleY(1);
+    }
+
+    100% {
+        translate: calc(var(--_car-burr-translate) * 110%) 0;
+    }
+}
+
+@keyframes vehicle-stroke {
+    0% {
+        stroke-dasharray: 0 100%;
+    }
+
+    100% {
+        stroke-dasharray: 100% 0;
+    }
+}
+
+.hp-plane {
+    --_plane-rotate: -3deg;
+    --_plane-fly-duration: 30s;
+    --_plane-fly-distance: -200%;
+
+    animation: plane-fly var(--_plane-fly-duration) linear -4s infinite;
+
+    &:hover {
+        animation-play-state: paused;
+    }
+
+    .hp-plane-wo-text {
+        animation: plane-wo-text-move 3s ease-in-out alternate infinite;
+    }
+
+    .hp-plane-body {
+        animation: plane-body-move 6s ease-in-out infinite;
+    }
+
+    .hp-plane-blade {
+        animation: plane-blade-spin 0.8s ease-in alternate infinite;
+    }
+
+    .hp-plane-text-wrapper {
+        animation: plane-text-box-skew 3s ease-in-out infinite;
+    }
+
+    .hp-plane-text {
+        fill: var(--main-dark);
+    }
+}
+
+@keyframes plane-fly {
+    0% {
+        translate: 0% var(--_y-location);
+    }
+
+    100% {
+        translate: var(--_plane-fly-distance) var(--_y-location);
+    }
+}
+
+@keyframes plane-wo-text-move {
+    0% {
+        translate: 0 -0.125rem;
+    }
+
+    100% {
+        translate: 0 0.125rem;
+    }
+}
+
+@keyframes plane-body-move {
+
+    0%,
+    100% {
+        rotate: var(--_plane-rotate);
+    }
+
+    50% {
+        rotate: calc(-0.5 * var(--_plane-rotate));
+    }
+}
+
+@keyframes plane-blade-spin {
+    from {
+        scale: 1 1
+    }
+
+    to {
+        scale: 1 0;
+    }
+}
+
+@keyframes plane-text-box-skew {
+    25% {
+        transform: skewY(0.2deg);
+    }
+
+    75% {
+        transform: skewY(-0.2deg);
+    }
+}
+
+.hp-scroll-for-more {
+    .ani-scroll {
+        animation: scroll-bounce 4s ease-in-out infinite;
+    }
+}
+
+@keyframes scroll-bounce {
+
+    0%,
+    20%,
+    100% {
+        translate: 0 0.125rem;
+    }
+
+    10% {
+        translate: 0 0.25rem;
+    }
+}
+
+@keyframes rain-stroke-front {
+
+    0%,
+    30% {
+        stroke-dashoffset: var(--_rain-length);
+    }
+
+    to {
+        stroke-dashoffset: -600;
+    }
+
+}
+
+@keyframes rain-stroke-back {
+    0% {
+        opacity: 0.5;
+        stroke-dashoffset: var(--_rain-length);
+    }
+
+    60% {
+        opacity: 0.5;
+    }
+
+    77% {
+        opacity: 0;
+    }
+
+    80%,
+    100% {
+        opacity: 0;
+        stroke-dashoffset: -550;
+    }
+
+}
+
+@keyframes rain-splat {
+
+    0%,
+    70% {
+        opacity: 1;
+        transform: scale(0);
+    }
+
+    83% {
+        opacity: 0.5;
+        transform: scale(0.7);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1);
+    }
+}
+
+/* about us */
+.abt-section {
+    /* --_para-min-width: 768px; */
+    --_para-min-width: 50rem;
+    --_logo-width: 15rem;
+    --_gap: var(--space-8);
+
+    line-height: var(--lh-body-base);
+
+    /* Inner padding removed: content aligns to the section-title's left
+       edge, governed by the parent section's responsive padding-inline. */
+
+    display: flex;
+    gap: var(--_gap) calc(var(--_gap) * 1.5);
+    flex-wrap: wrap;
+
+    &>* {
+        flex-grow: 1;
+    }
+
+    .abt-text {
+        flex-grow: 999;
+        flex-basis: calc((min(100%, var(--_para-min-width)) - (100% - var(--_logo-width) - var(--_gap))) * 9999);
+
+        /* font-size + line-height + weight inherited from the unified
+           prose recipe in general.css. Per-surface treatment stays here. */
+        & p {
+            text-indent: 2rem;
+            text-align: justify;
+            text-wrap: pretty;
+            hyphens: auto;
+
+            & sub {
+                font-size: 0.75em;
+                vertical-align: text-bottom;
+            }
+
+            &+p {
+                margin-block-start: var(--space-4);
+            }
+        }
+
+        /* Inline links inherit the unified prose hyperlink recipe from
+           general.css (:where(.abt-text, ...) a). One link style across
+           every prose surface — no per-section divergence. */
+    }
+
+    .abt-logos {
+        margin-inline: auto;
+        width: var(--_logo-width);
+        user-select: none;
+
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-8) var(--space-16);
+        justify-content: center;
+
+        & img {
+            height: 5rem;
+            margin-block: auto;
+        }
+    }
+
+    &[which='sponsors'] {
+        /* No inline padding — content shares the section's --gutter-x. */
+
+        & a {
+            display: grid;
+            place-content: center;
+            cursor: pointer;
+            transition: opacity var(--hover-transition-time);
+
+            &:hover {
+                opacity: 0.65;
+            }
+
+            & img {
+                height: 4rem;
+            }
+        }
+    }
+
+}
+
+/* members / news / publications — bottom-of-section "View all" CTA */
+.section-cta {
+    display: flex;
+    justify-content: center;
+    margin-block-start: var(--space-12);
+}
+
+#members .section-cta {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.section-cta-btn {
+    --_adjusted-font-size: var(--fs-body);
+    --_adjusted-padding: 0.875em 2em;
+
+    display: flex;
+    align-items: center;
+    gap: var(--space-2-5);
+    cursor: pointer;
+    transition: background-color 200ms ease-out, color 200ms ease-out;
+
+    & svg {
+        height: 1em;
+        width: auto;
+        transition: translate 200ms ease-out;
+    }
+
+    &:hover svg,
+    &:focus-visible svg {
+        translate: 0.25rem 0;
+    }
+}
+
+#members h3 {
+    opacity: 0.6;
+    /* Inherits default h3 { margin-block: var(--space-16) var(--space-4) } from general.css for
+       subsequent group titles. The very first h3's top margin is zeroed
+       by the universal rule below so --section-title-gap owns that rhythm. */
+
+    &::after {
+        display: none;
+    }
+}
+
+.mem-section {
+    /* No inner padding — aligns flush with section-title; parent section
+       owns the responsive horizontal breathing. */
+
+    .mem-quote {
+        width: 0.875rem;
+    }
+
+    .mem-quote,
+    .mem-arrow {
+        transform: skewX(var(--block-skew));
+    }
+
+    .mem-block[href] {
+        cursor: pointer;
+
+        &:hover {
+            .mem-img {
+                translate: var(--block-hover-translate) var(--block-hover-translate);
+                box-shadow: var(--block-hover-shadow-shift) var(--block-hover-shadow-shift) var(--main-shadow-color);
+                border-radius: calc(1.5 * var(--_adjusted-border-radius));
+            }
+
+            .mem-name {
+                translate: var(--block-hover-translate) var(--block-hover-translate);
+            }
+
+            & svg:has(use[href*="#svg-arrow-right"]) {
+                translate: 0.25rem 0;
+            }
+        }
+
+        &:active {
+            .mem-img {
+                translate: 0 0;
+                box-shadow: var(--block-shadow-shift) var(--block-shadow-shift) var(--main-shadow-color);
+                border-radius: var(--_adjusted-border-radius);
+            }
+
+            .mem-name {
+                translate: 0 0;
+            }
+
+            & svg:has(use[href*="#svg-arrow-right"]) {
+                translate: 0 0;
+            }
+        }
+
+        & svg:has(use[href*="#svg-arrow-right"]) {
+            display: inline-block;
+            width: 0.75rem;
+            margin-inline-start: var(--space-1);
+            transition: var(--hover-transition-time);
+        }
+    }
+
+    .mem-img {
+        --_block-width: calc(var(--_img-width) + 2 * var(--_img-border-w));
+        --_block-height: calc(var(--_img-width) / (var(--_img-aspect-ratio)) + 2 * var(--_img-border-w));
+        --_adjusted-border-width: var(--_img-border-w);
+        --_adjusted-border-radius: var(--_img-border-r);
+        --_adjusted-shadow-shift: var(--block-shadow-shift);
+        --_content-width: calc((1 + tan(var(--content-skew))) * var(--_img-width));
+
+        /* P1·9 — blur-up image source comes from the template via the
+           per-tile `--mem-blur-src` custom property; the actual
+           background-image declaration lives here in CSS so style+data
+           are separated. background-size is inherited from .skewed-block
+           via the `[class*="-img"]:has(img)` recipe in general.css. */
+        background-image: var(--mem-blur-src);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &[who='L'] {
+        --_img-width: 13rem;
+        --_img-aspect-ratio: 3/4;
+        --_img-border-r: 0.375rem;
+        --_img-border-w: 0.125rem;
+
+        display: grid;
+        justify-items: center;          /* center the PI block horizontally */
+        gap: var(--space-4);
+
+        .mem-block {
+            width: fit-content;
+            max-width: 100%;
+            display: flex;
+            align-items: center;        /* vertically center text against photo */
+            gap: var(--space-12);
+            flex-wrap: wrap;
+            /* USER REQ — stretch-click pattern. Form L (faculty) renders
+               separate <a> for photo + name links and a non-link
+               description; only the photo+name were clickable, so
+               hovering the description text didn't read as interactive.
+               position: relative is the anchor for the stretched ::after
+               below on .mem-img — that pseudo expands to cover the whole
+               .mem-block so any click on the tile (including the
+               description) activates the photo's link. */
+            position: relative;
+
+            /* Group hover effect for the entire block */
+            &:hover,
+            &:focus-within {
+                cursor: pointer;
+
+                .mem-img {
+                    translate: var(--block-hover-translate) var(--block-hover-translate);
+                    box-shadow: var(--block-hover-shadow-shift) var(--block-hover-shadow-shift) var(--main-shadow-color);
+                    border-radius: calc(1.5 * var(--_adjusted-border-radius));
+                }
+
+                .mem-name {
+                    translate: var(--block-hover-translate) var(--block-hover-translate);
+                }
+            }
+
+            /* Stretched click target — the photo's <a> carries the URL.
+               The ::after overlays the whole block; .mem-text below is
+               lifted above it so inner EngName/ChiName anchors stay
+               independently focusable, but a click anywhere ELSE on the
+               block falls through to the stretched photo link. */
+            .mem-img[href]::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: 1;
+            }
+            .mem-text {
+                position: relative;
+                z-index: 2;
+            }
+
+            &:active {
+                .mem-img {
+                    translate: 0 0;
+                    box-shadow: var(--block-shadow-shift) var(--block-shadow-shift) var(--main-shadow-color);
+                    border-radius: var(--_adjusted-border-radius);
+                }
+
+                .mem-name {
+                    translate: 0 0;
+                }
+            }
+        }
+
+        .mem-img img {
+            /* Skew bleed: parent has skewX, so a 100%-wide img leaves
+               triangular gaps at the lean corners. (1 + tan(skew)) widens
+               the img enough to cover them. Height stays at 100% so the
+               bitmap doesn't get vertically over-stretched. */
+            width: calc((1 + tan(var(--content-skew))) * 100%);
+            height: 100%;
+            object-fit: cover;
+            margin-inline: calc(-1 * tan(var(--content-skew)) / 2 * 100%);
+        }
+
+        .mem-img[href] {
+            cursor: pointer;
+            transition: var(--hover-transition-time);
+        }
+
+        .mem-text {
+            transition: var(--hover-transition-time);
+
+            display: grid;
+            align-content: start;
+            justify-items: start;
+            gap: var(--space-4);
+            margin-left: var(--space-3);
+
+            .mem-quote {
+                width: 0.875rem;
+                translate: 0 0.5rem;
+            }
+
+            .mem-name {
+                transition: var(--hover-transition-time);
+
+                display: grid;
+                gap: 0;
+
+                .EngName {
+                    /* Capped at h3 (1.75rem) so the person-name subheading
+                       never exceeds the section subheading above it. */
+                    font-size: var(--fs-h3);
+                    line-height: var(--lh-h1);
+                }
+
+                .ChiName {
+                    font-size: var(--fs-lede);
+                }
+            }
+        }
+
+        & a {
+            display: flex;
+            align-items: center;
+            gap: 0.4375rem;
+
+            &:hover {
+                svg:has(use[href*="#svg-send"]) {
+                    translate: 0.125rem 0;
+                }
+
+                svg:has(use[href*="#svg-location"]) {
+                    translate: 0 -0.125rem;
+                }
+            }
+
+            & svg {
+                height: 1rem;
+                transition: var(--hover-transition-time);
+            }
+        }
+    }
+
+
+    &[who='M'] {
+        /* Fluid image width + horizontal gap sized so 5 blocks per row
+           always fit the section's inner content width at every
+           non-mobile viewport (verified 768 px → 1920 px).
+
+           NOTE the 9.5 rem ceiling (not 10.5): each .mem-block's actual
+           outer width is `--_img-width + 0.375 rem (border) + 1 rem
+           (padding)` because .mem-img needs to hold the border-included
+           block and the block's `min-width: auto` (default) promotes
+           basis to min-content. At 9.5 rem cap the per-block outer is
+           ~10.875 rem, so `5 × 10.875 + 4 × 3 rem gap = 66.375 rem`
+           fits within the ~68 rem inner section width at widescreen
+           (80 rem section – 2 × 6 rem gutter). Raising the cap even by
+           1 rem tips the row past the 68 rem boundary and wraps to 4+1
+           at 16" MacBook (1728 px) and 4K (1920 px). Mobile (≤37.5 rem)
+           overrides both below to fall back to the 2-per-row grid. */
+        --_img-width: clamp(5.5rem, 12.5vw, 9.5rem);
+        --_img-aspect-ratio: 3/4;
+        --_img-border-r: 0.375rem;
+        --_img-border-w: 0.125rem;
+
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--space-6) clamp(1rem, 2vw, 3rem);
+
+        .mem-block {
+            flex: 0 0 var(--_img-width);
+            display: grid;
+            gap: var(--space-4);
+            padding: 0.5rem;
+            border-radius: 0.375rem;
+            transition: background var(--hover-transition-time);
+
+            &[href]:hover {
+                background: color-mix(in srgb, var(--main-color) 5%, transparent);
+            }
+        }
+
+        .mem-name {
+            transition: var(--hover-transition-time);
+
+            display: grid;
+            gap: var(--space-1);
+
+            .mem-name-en {
+                font-size: var(--fs-h3);
+                line-height: 0.7;
+
+                display: flex;
+                align-items: center;
+                gap: var(--space-2);
+
+                & svg {
+                    height: 0.75em;
+                }
+            }
+
+            .mem-name-zh {
+                font-size: var(--fs-body-base);
+            }
+        }
+
+        .mem-arrow {
+            align-self: end;
+        }
+    }
+
+    &[who='S'] {
+        --_img-width: 5rem;
+        --_img-aspect-ratio: 3/4;
+        --_img-border-r: 0.25rem;
+        --_img-border-w: 0.125rem;
+
+        --_mem-block-width: 12rem;
+        --_mem-name-width: 7rem;
+
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(var(--_mem-block-width), 1fr));
+        gap: var(--space-8) var(--space-4);
+        justify-content: space-between;
+
+        .mem-block {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: var(--space-4);
+
+            .mem-img {
+                flex-shrink: 0;
+            }
+
+            .mem-name {
+                width: var(--_mem-name-width);
+                font-size: var(--fs-h3);
+                line-height: var(--lh-flush);
+                transition: var(--hover-transition-time);
+
+                & span {
+                    font-size: var(--fs-body-base);
+                }
+            }
+        }
+
+        @media (max-width: 64rem) {
+            --_mem-block-width: var(--_mem-name-width);
+
+            .mem-block {
+                justify-content: space-around;
+            }
+        }
+    }
+
+    &[who='M'],
+    &[who='S'] {
+        .mem-img {
+            background-size: auto 100%;
+
+            & img {
+                width: calc((1 + tan(var(--content-skew))) * 100%);
+                height: 100%;
+                object-fit: cover;
+                margin-inline: calc(-1 * tan(var(--content-skew)) / 2 * 100%);
+            }
+        }
+    }
+}
+
+/* research field colors */
+.field-energy    { color: var(--field-energy); }
+.field-economics { color: var(--field-economics); }
+.field-environment { color: var(--field-environment); }
+
+/* research */
+.res-section {
+    --_block-scale: 0.875;
+    --_res-block-width: 25rem;
+    --_res-info-width: 20rem;
+
+    /* No inner padding — see note on .mem-section / .abt-section above. */
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(var(--_res-block-width), 1fr));
+    gap: var(--space-8) var(--space-4);
+    justify-content: center;
+    justify-items: center;
+
+    @media (max-width: 64rem) {
+        --_res-block-width: var(--_res-info-width);
+    }
+
+    .res-block {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-4) var(--space-2-5);
+        align-items: start;
+        justify-content: center;
+    }
+
+    .res-fields-block {
+        /* width: calc(2rem * var(--_block-scale));
+        aspect-ratio: 2/5;
+        transform: skewX(var(--block-skew));
+        background-color: var(--main-bg-color);
+        border: var(--border-width) solid var(--main-color);
+        border-radius: 0.125rem;
+        box-shadow: var(--block-shadow-shift) var(--block-shadow-shift) var(--main-shadow-color);
+        overflow: hidden;
+        user-select: none;
+        transition: var(--hover-transition-time); */
+
+        --_block-width: calc(2rem * var(--_block-scale));
+        --_block-height: calc(5rem * var(--_block-scale));
+        --_adjusted-border-width: 0.125rem;
+        --_adjusted-shadow-shift: var(--block-shadow-shift);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .res-fields {
+            max-width: initial;
+            width: calc(1.875rem * var(--_block-scale));
+            flex-shrink: 0;
+            transform: skewX(var(--content-skew));
+
+            &>* {
+                opacity: 0.2;
+            }
+
+            & [data-check="True"] {
+                opacity: 1;
+            }
+        }
+    }
+
+    .res-img-block {
+        --_block-width: calc(12rem * var(--_block-scale));
+        --_block-height: calc(9rem * var(--_block-scale));
+        --_adjusted-border-width: 0.125rem;
+        --_adjusted-shadow-shift: var(--block-shadow-shift);
+
+        --_adjusted-hover-translate: var(--block-hover-translate);
+        --_adjusted-hover-shadow-shift: var(--block-hover-shadow-shift);
+
+        margin-inline-end: var(--space-2);
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .res-img {
+            /* each svg has different --_svg-width written in html */
+            --_content-width: calc(var(--_svg-width, 12.125rem) * var(--_block-scale));
+        }
+    }
+
+    .res-info {
+        width: var(--_res-info-width);
+
+        display: grid;
+        align-content: start;
+
+        .res-tag {
+            font-size: var(--fs-h3);
+            line-height: var(--lh-h1);
+
+            .res-tag-icon {
+                color: var(--secondary-color);
+            }
+        }
+
+        .res-info-minor {
+            margin-block-start: var(--space-2);
+            padding-inline-start: 0.125rem;
+            font-size: var(--fs-body);
+            text-wrap: balance;
+        }
+    }
+}
+
+.res-block {
+    &:has(.ani-rotate-360):hover {
+        .ani-rotate-360 {
+            --_rotate-deg: 360deg;
+            animation: rotate-var linear infinite;
+            animation-duration: 10s;
+        }
+    }
+
+    &:has(.ani-pv-panel):hover {
+        --_ani-time: 4s;
+
+        .ani-pv-panel {
+            & [ani-wave] {
+                animation: panel-flash var(--_ani-time) step-end infinite;
+            }
+
+            & [ani-wave="2"] {
+                animation-delay: calc(var(--_ani-time) * 0.1);
+            }
+
+            & [ani-wave="3"] {
+                animation-delay: calc(var(--_ani-time) * 0.2);
+            }
+
+            & [ani-wave="4"] {
+                animation-delay: calc(var(--_ani-time) * 0.3);
+            }
+
+            & [ani-wave="5"] {
+                animation-delay: calc(var(--_ani-time) * 0.4);
+            }
+        }
+    }
+
+    .ani-energy-through {
+        stroke-dasharray: 0 9999;
+    }
+
+    &:has(.ani-energy-through):hover {
+        .ani-energy-through {
+            --_offset-start: 20;
+            --_offset-end: -75;
+            animation: energy-through 2.5s linear infinite;
+            stroke-dasharray: 0.5rem 9999;
+
+            &.longer {
+                --_offset-start: 20;
+                --_offset-end: -120;
+            }
+
+            &.alternate {
+                animation-direction: alternate;
+            }
+
+            &.alternate-reverse {
+                animation-direction: alternate-reverse;
+            }
+        }
+    }
+
+    &:has(.ani-wind-move):hover {
+        .ani-wind-move {
+            --_translate-y-start: -0.1875rem;
+            --_translate-y-end: 0.1875rem;
+            animation: translate-var 2s ease-in-out infinite alternate;
+        }
+    }
+
+    &:has(.ani-vehicle-vibrate):hover {
+        .ani-vehicle-vibrate {
+            transform-origin: bottom;
+            animation: vehicle-vibrate 1.5s ease-in-out alternate infinite;
+
+            .ani-line-dash {
+                stroke-dasharray: 0 100%;
+                animation: line-dash 1.5s ease-in-out infinite;
+            }
+        }
+    }
+
+    .ani-carbon-pricing {
+        & .backface {
+            opacity: 0;
+        }
+    }
+
+    &:has(.ani-carbon-pricing):hover {
+        .ani-carbon-pricing {
+            --_animation-time: 3s;
+
+            .stick-1,
+            .stick-2 {
+                animation: rotate-var var(--_animation-time) ease-in-out infinite alternate;
+            }
+
+            .stick-1 {
+                --_rotate-deg: 20deg;
+            }
+
+            .platform-1,
+            .platform-2 {
+                animation: translate-var var(--_animation-time) ease-in-out infinite alternate;
+            }
+
+            .platform-1 {
+                --_translate-y-end: 0.98rem;
+            }
+
+            .platform-2 {
+                --_translate-y-end: -1.45rem;
+            }
+
+            .ani-coin-flip {
+                animation: coin-flip var(--_animation-time) ease-in-out infinite;
+
+                .frontface {
+                    animation: coin-surface-opacity var(--_animation-time) step-start infinite;
+                }
+
+                .backface {
+                    opacity: 1;
+                    animation: coin-surface-opacity var(--_animation-time) step-start infinite calc(var(--_animation-time) / -2);
+                }
+            }
+        }
+    }
+
+    &:has(.ani-arrow):hover {
+        .ani-arrow-line {
+            stroke-dasharray: 0 100%;
+            animation: line-dash 1.5s linear infinite;
+        }
+
+        .ani-arrow-head {
+            stroke-dasharray: 0 100%;
+            animation: arrow-dash-head 1.5s linear infinite;
+        }
+    }
+
+    &:has(.ani-poll):hover {
+        .ani-poll {
+            --_translate-x-start: 6rem;
+            --_translate-x-end: -12rem;
+
+            animation: poll 6s linear infinite;
+        }
+    }
+
+    &:has(.ani-radar):hover {
+        --_ani-time: 4s;
+        --_flash-light: var(--secondary-color);
+        --_flash-dark: var(--icon-flash-accent);
+
+        & [ani-wave] {
+            fill: var(--icon-flash-accent);
+            animation: panel-flash var(--_ani-time) step-end infinite;
+        }
+
+        & [ani-wave="1"] {
+            animation-delay: calc(var(--_ani-time) * 0.1);
+        }
+
+        & [ani-wave="2"] {
+            animation-delay: calc(var(--_ani-time) * 0.2);
+        }
+
+        & [ani-wave="3"] {
+            animation-delay: calc(var(--_ani-time) * 0.3);
+        }
+    }
+}
+
+@keyframes rotate-var {
+    from {
+        rotate: 0deg;
+    }
+
+    to {
+        rotate: var(--_rotate-deg);
+    }
+}
+
+@keyframes translate-var {
+    from {
+        translate: var(--_translate-x-start, 0) var(--_translate-y-start, 0);
+    }
+
+    to {
+        translate: var(--_translate-x-end, 0) var(--_translate-y-end, 0);
+    }
+}
+
+@keyframes energy-through {
+    from {
+        stroke-dashoffset: var(--_offset-start);
+    }
+
+    to {
+        stroke-dashoffset: var(--_offset-end);
+    }
+}
+
+@keyframes vehicle-vibrate {
+    0% {
+        translate: -0.125rem 0;
+    }
+
+    40% {
+        transform: translateY(0) scaleY(1);
+    }
+
+    50% {
+        transform: translateY(0) scaleY(0.98);
+    }
+
+    60% {
+        transform: translateY(0) scaleY(1);
+    }
+
+    100% {
+        translate: 0.125rem 0;
+    }
+}
+
+@keyframes line-dash {
+    0% {
+        stroke-dasharray: 0 100%;
+    }
+
+    100% {
+        stroke-dasharray: 100% 0;
+    }
+}
+
+@keyframes coin-flip {
+    0% {
+        transform: rotateY(0deg);
+    }
+
+    50% {
+        transform: rotateY(180deg);
+    }
+
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+
+@keyframes coin-surface-opacity {
+    25% {
+        opacity: 1;
+    }
+
+    75% {
+        opacity: 0;
+    }
+}
+
+@keyframes arrow-dash-head {
+    0% {
+        stroke-dasharray: 0 100%;
+    }
+
+    40% {
+        stroke-dasharray: 0 100%;
+    }
+
+    100% {
+        stroke-dasharray: 100% 0;
+    }
+}
+
+@keyframes poll {
+    0% {
+        translate: var(--_translate-x-start, 0) var(--_translate-y-start, 0);
+    }
+
+    10% {
+        transform: scaleY(1);
+    }
+
+    12.5% {
+        transform: scaleY(0.98);
+    }
+
+    15% {
+        transform: scaleY(1);
+    }
+
+    35% {
+        transform: scaleY(1);
+    }
+
+    37.5% {
+        transform: scaleY(0.98);
+    }
+
+    40% {
+        transform: scaleY(1);
+    }
+
+    60% {
+        transform: scaleY(1);
+    }
+
+    62.5% {
+        transform: scaleY(0.98);
+    }
+
+    65% {
+        transform: scaleY(1);
+    }
+
+    85% {
+        transform: scaleY(1);
+    }
+
+    87.5% {
+        transform: scaleY(0.98);
+    }
+
+    90% {
+        transform: scaleY(1);
+    }
+
+    100% {
+        translate: var(--_translate-x-end, 0) var(--_translate-y-end, 0);
+    }
+}
+
+
+/* publication */
+.publi-section {
+    /* Publication rows sit one type-scale tier above news/project rows at
+       every breakpoint ([I-2] research-output emphasis) — expressed in v3
+       tokens, never raw rem. */
+    --_font-size-l: var(--fs-lede);
+    --_font-size-s: var(--fs-body-base);
+    --_block-gap: var(--space-3);
+
+    display: grid;
+    justify-items: start;
+
+    .publi-quote {
+        width: 0.875rem;
+        transform: skewX(var(--block-skew));
+    }
+
+    .publi-block-wrapper {
+        /* Removed margin-inline: 1.5rem — was creating a different left
+           edge from .mem-section (1rem) and the section-title (0). */
+
+        &>*+* {
+            margin-block-start: var(--_block-gap);
+        }
+    }
+
+    .publi-block {
+        display: flex;
+        gap: var(--space-4);
+
+        .publi-date {
+            margin-block-start: 0.4375rem;
+            font-size: var(--_font-size-s);
+
+            display: flex;
+            align-items: start;
+
+            .publi-date-mm {
+                width: 2.25rem;
+            }
+
+            .publi-date-yy {
+                width: 1.375rem;
+                text-align: right;
+            }
+        }
+
+        .publi-title-block {
+            .publi-title {
+                max-width: var(--para-max-width);
+                font-size: var(--_font-size-l);
+                /* text-wrap: balance; */
+                transition: var(--hover-transition-time);
+            }
+
+            & svg {
+                display: inline-block;
+                width: 0.625rem;
+                transition: var(--hover-transition-time);
+            }
+
+            &[href]:hover {
+                .publi-title {
+                    opacity: 0.8;
+                }
+
+                & svg {
+                    translate: 0.1875rem -0.1875rem;
+                }
+            }
+        }
+
+        .publi-subtitle {
+            margin-block-start: var(--space-1);
+            font-size: var(--_font-size-s);
+        }
+
+        @media (max-width: 64rem) {
+            --_block-gap: var(--space-4);
+
+            flex-direction: column;
+            gap: var(--space-1);
+        }
+    }
+
+}
+
+.more,
+.publi-more {
+    margin-block-start: var(--space-4);
+    /* No inline indent — aligns with section-title and inner content. */
+    width: fit-content;
+
+    display: flex;
+    align-items: center;
+
+    svg:has(use[href*="#svg-arrow-top-right"]) {
+        --_hover-translate: 0.125rem -0.125rem;
+        --_margin-inline-start: 0.25rem;
+    }
+
+    svg:has(use[href*="#svg-arrow-right"]) {
+        --_hover-translate: 0.125rem 0;
+        --_margin-inline-start: 0.3125rem;
+    }
+
+    svg:has(use[href*="#svg-arrow-left"]) {
+        --_hover-translate: -0.125rem 0;
+        --_margin-inline-end: 0.3125rem;
+    }
+
+    &:hover svg {
+        translate: var(--_hover-translate);
+    }
+
+    & svg {
+        display: inline-block;
+        height: 1em;
+        width: auto;
+        margin-inline-start: var(--_margin-inline-start);
+        margin-inline-end: var(--_margin-inline-end);
+        transition: var(--hover-transition-time);
+    }
+
+    @media (max-width: 64rem) {
+        margin-block-start: var(--space-6);
+    }
+}
+
+/* publication meta lines (used in news-row layout) */
+.publi-row-journal,
+.publi-row-authors {
+    font-size: var(--fs-secondary);
+    line-height: var(--lh-lede);
+    opacity: 0.6;
+    color: var(--main-color);
+}
+
+/* publication keyword chips */
+.pub-keywords { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-2); }
+.pub-keyword-chip { font-size: var(--fs-secondary); padding: 0.125rem 0.5rem; background: color-mix(in srgb, var(--main-color) 8%, transparent); border-radius: 999px; color: var(--main-color); }
+
+/* news */
+#news .publi-block-wrapper {
+    --_block-gap: var(--space-4);
+}
+
+.publi-block--linked {
+    & .publi-title-block {
+        cursor: pointer;
+    }
+
+    & .publi-title-block svg {
+        translate: 0 0;
+    }
+
+    & .publi-title-block:hover svg {
+        translate: 0.125rem 0;
+    }
+}
+
+
+/* group-life */
+.glf-section[which='slider'] {
+    --_img-width: min(40rem, calc(100vw - 5rem));
+    --_img-aspect-ratio: 4/3;
+    --_img-border-r: 0.375rem;
+    --_img-border-w: 0.125rem;
+
+    --_block-skew: -1.5deg;
+
+    --_block-width: calc(var(--_img-width) + 2 * var(--_img-border-w));
+    --_block-height: calc(var(--_img-width) / (var(--_img-aspect-ratio)) + 2 * var(--_img-border-w));
+
+    /* --_tan-theta: tan(calc(90 - abs(var(--_block-skew)))); */
+    --_tan-theta: calc(-1 / tan(var(--_block-skew)));
+    --_tan-theta-2: calc(var(--_tan-theta) / (1 + sqrt(1 + pow(var(--_tan-theta), 2))));
+
+    --_actural-block-width: calc(var(--_block-width) + (var(--_block-height) / var(--_tan-theta)) - 2 * var(--_img-border-r) * (1 - 1 / var(--_tan-theta-2)));
+    --_actural-content-width: calc(var(--_actural-block-width) - 2 * var(--_img-border-w));
+
+    --_slider-gap: var(--space-8);
+
+    display: grid;
+    justify-content: center;
+    justify-items: center;
+
+    .glf-slider-header {
+        width: var(--_img-width);
+
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+
+        .glf-slider-btns {
+            margin-block-end: var(--space-3);
+
+            display: flex;
+            align-items: center;
+            gap: var(--space-2-5);
+
+            & svg:has(use[href*="#svg-slider-"]) {
+                width: 0.8125rem;
+            }
+
+            /* WCAG 2.5.5 / Apple HIG: 44 × 44 px minimum touch target */
+            .glf-slider-btn {
+                min-width: 2.75rem;
+                min-height: 2.75rem;
+                display: grid;
+                place-items: center;
+
+                /* P2·10 — visual treatment when JS has set aria-disabled
+                   because the slider is at its first or last slide.
+                   pointer-events: none stops clicks AND swipe handlers
+                   from re-entering glfSliderPush. */
+                &[aria-disabled="true"] {
+                    opacity: 0.35;
+                    cursor: not-allowed;
+                    pointer-events: none;
+                }
+            }
+        }
+
+        .glf-slider-num {
+            /* nowrap — "10 / 10" was wrapping into two rows because the
+               '/' acts as a soft break point inside a fixed-width box. */
+            white-space: nowrap;
+            margin-inline-start: var(--space-1);
+            font-size: var(--fs-body);
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+
+    .glf-slider {
+        width: 100%;
+        padding-block-start: 0.5rem;
+        transform: translateY(-0.5rem);
+        overflow: hidden;
+    }
+
+    .glf-slider-wrapper {
+        --_slider-transition-time: 0.4s;
+        --_slide-to: 0;
+        transform: translateX(calc(50% - (var(--_img-width) + var(--_slider-gap)) * var(--_slide-to)));
+        transition: var(--_slider-transition-time) cubic-bezier(0.3, 0.2, 0.2, 1.2);
+
+        display: flex;
+        align-items: start;
+        gap: var(--_slider-gap);
+    }
+
+    /* P1·8 — users who opt out of motion still get the slider's
+       full functionality (arrows, swipe, auto-advance), but the
+       slide change is instant instead of the 0.4s eased translate.
+       script.js already gates auto-advance off entirely under
+       reduced motion; this guards the manual-arrow path too. */
+    @media (prefers-reduced-motion: reduce) {
+        .glf-slider-wrapper,
+        .glf-slider-block {
+            transition: none;
+        }
+    }
+
+    .glf-slider-block {
+        transform: translateX(-50%);
+        transition: calc(var(--_slider-transition-time) / 2);
+        user-select: none;
+
+        &+* {
+            opacity: 0;
+        }
+
+        .glf-slider-img {
+            --_adjusted-block-skew: var(--_block-skew);
+            --_adjusted-content-skew: calc(-1 * var(--_block-skew));
+
+            --_block-width: calc(var(--_img-width) + 0 * var(--_img-border-w));
+            --_block-height: calc((var(--_img-width) + 2 * var(--_img-border-w)) / (var(--_img-aspect-ratio)));
+            --_adjusted-border-width: var(--_img-border-w);
+            --_adjusted-border-radius: var(--_img-border-r);
+            --_adjusted-shadow-shift: var(--block-shadow-shift);
+            --_adjusted-hover-shadow-shift: var(--block-hover-shadow-shift);
+            --_content-width: var(--_actural-content-width);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .glf-slider-text {
+            width: var(--_img-width);
+            margin-block-start: var(--space-3);
+            /* Captions are 1–2 lines of supporting context, not headings —
+               drop from --fs-lede (1.375rem) to --fs-body (1.125rem) so
+               they read as a quiet line below the photo. */
+            font-size: var(--fs-body);
+            text-wrap: balance;
+            text-align: center;
+        }
+    }
+}
+
+.glf-section[which='all'] {
+    --_img-width: 15rem;
+    --_img-aspect-ratio: 4/3;
+    --_img-border-w: 0.125rem;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, calc(var(--_img-width) + 2 * var(--_img-border-w)));
+    gap: var(--space-8);
+    justify-content: space-between;
+
+    .glf-block {
+        display: grid;
+        justify-items: end;
+        gap: var(--space-2);
+    }
+
+    /* Size the photo to the frame explicitly.
+
+       The shared block recipe (.skewed-block[b-role="block"] > *) sets width
+       only — no height, plus flex-shrink: 0 — so the rendered height is
+       whatever the source's intrinsic ratio yields and the frame simply clips
+       the overflow. Nothing bounds that, so any mismatch between photo and
+       frame surfaces as a hard zoom onto the middle of the image instead of a
+       graceful fit. Pinning both axes and letting object-fit do the cropping
+       makes the result deterministic: at most a few percent, always centred,
+       whatever the source dimensions turn out to be.
+
+       Every frame is the same 4:3, and object-fit: cover scales each photo by
+       the MINIMUM needed to fill it — no more. The only extra is 104% width,
+       which is exactly the corner sliver the -3deg skew would otherwise
+       expose (frame height x tan(3deg) = 3.93% at this aspect). So a 4:3
+       photo — 21 of the 24 — is zoomed 4% and nothing else. */
+    .glf-img > img {
+        width: 104%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .glf-img {
+        --_block-width: calc(var(--_img-width) + 2 * var(--_img-border-w));
+        --_block-height: calc(var(--_img-width) / (var(--_img-aspect-ratio)) + 2 * var(--_img-border-w));
+        --_adjusted-border-width: var(--_img-border-w);
+        --_adjusted-shadow-shift: var(--block-shadow-shift);
+        --_adjusted-hover-shadow-shift: var(--block-hover-shadow-shift);
+        --_content-width: calc((1 + tan(var(--content-skew))) * var(--_img-width));
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Caption column. The descriptions already existed in group-life.json
+       but only reached the alt attribute, so sighted readers saw a bare
+       date and the editorial detail was invisible. Date stays the emphasis;
+       the description sits under it as quiet supporting text. */
+    .glf-caption {
+        display: flex;
+        flex-direction: column;
+        align-items: end;
+        gap: var(--space-1);
+        text-align: end;
+        width: calc(var(--_img-width) + 2 * var(--_img-border-w));
+    }
+
+    .glf-img-text {
+        margin-inline-end: var(--space-1);
+    }
+
+    .glf-img-desc {
+        margin: 0;
+        margin-inline-end: var(--space-1);
+        font-size: var(--fs-secondary);
+        line-height: var(--lh-secondary);
+        color: var(--main-color);
+        opacity: 0.65;
+        text-wrap: pretty;
+    }
+
+    @media (max-width: 64rem) {
+        justify-content: space-around;
+    }
+}
+
+/* contact */
+.tac-section {
+    /* Inherit the parent section's full content width so the contact text
+       aligns with About / Members / Research above. The form below gets
+       its own narrower max-width — only the form is centered, not the
+       whole section. */
+    max-width: var(--w-form);
+
+    & a {
+        text-decoration: underline;
+
+        &:hover {
+            opacity: 0.8;
+            text-decoration: none;
+        }
+    }
+
+    & form {
+        margin-block-start: var(--space-4);
+
+        display: grid;
+        gap: var(--space-4);
+
+        & input,
+        & textarea {
+            padding: 0.5rem 0.75rem;
+            font-size: var(--fs-body);
+            resize: none;
+        }
+
+        .tac-infos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-4);
+
+            .tac-name {
+                width: min(100%, 20ch);
+                flex-grow: 2;
+            }
+
+            .tac-email {
+                width: min(100%, 30ch);
+                flex-grow: 4;
+            }
+        }
+
+        .tac-send {
+            justify-self: start;
+        }
+    }
+}
+
+/* loading-overlay */
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: var(--main-bg-color);
+    z-index: 999;
+    transition: opacity 0.5s ease-out, visibility 0.5s;
+    opacity: 1;
+    visibility: visible;
+
+    display: grid;
+    place-content: center;
+
+    &.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .loader {
+        width: 4rem;
+        aspect-ratio: 1;
+        background: var(--secondary-color);
+        clip-path: polygon(0 0, 100% 0, 100% 100%);
+        animation: l2 2s infinite cubic-bezier(0.3, 1, 0, 1);
+    }
+
+    /* P3·2 — freeze the loader animation under reduced-motion. The
+       overlay still appears + dismisses on resource-ready (the parent's
+       opacity transition is also harmless to vestibular users), but the
+       infinite spin doesn't run. role="status" + aria-label on the
+       overlay still announces "Loading" to assistive tech. */
+    @media (prefers-reduced-motion: reduce) {
+        .loader {
+            animation: none;
+        }
+    }
+}
+
+@keyframes l2 {
+    25% {
+        clip-path: polygon(0 0, 100% 0, 0 100%)
+    }
+
+    50% {
+        clip-path: polygon(0 0, 100% 100%, 0 100%)
+    }
+
+    75% {
+        clip-path: polygon(100% 0, 100% 100%, 0 100%)
+    }
+
+    100% {
+        clip-path: polygon(100% 0, 100% 100%, 0 0)
+    }
+}
+
+/* media-modal */
+.zoomable {
+    cursor: zoom-in !important;
+}
+
+.media-modal {
+    --_modal-width: min(100svw, 85svh, 80rem);
+    --_padding: 0.5rem;
+
+    display: none;
+
+    &[open] {
+        width: var(--_modal-width);
+        margin: auto;
+        padding: var(--_padding);
+        background-color: transparent;
+        overflow: hidden;
+
+        /* P1·10 — trap scroll so flicking inside the lightbox doesn't
+           scroll the page underneath (mobile especially). */
+        overscroll-behavior: contain;
+
+        display: grid;
+        place-content: center;
+        gap: var(--space-4);
+    }
+
+    &::backdrop {
+        background-color: var(--main-color);
+        opacity: 0.3;
+        pointer-events: auto;
+    }
+
+    .media-modal-content-wrapper {
+        --_adjusted-block-skew: 0;
+        --_adjusted-border-radius: 0.375rem;
+        --_content-width: calc(var(--_modal-width) - (2 * var(--btn-border-width)) - (2 * var(--_padding)));
+
+        display: grid;
+        place-content: center;
+
+        & iframe {
+            aspect-ratio: 16/9;
+        }
+    }
+
+    .media-modal-caption {
+        font-size: var(--fs-lede);
+        text-align: center;
+        text-wrap: balance;
+        user-select: initial;
+    }
+
+    .media-modal-close-btn {
+        justify-self: end;
+
+        & svg {
+            width: 1rem;
+        }
+    }
+}
+
+.cursor {
+    --_cursor-trans: .2s;
+    position: absolute;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background-color: var(--main-bg-color);
+    border: 0.125rem solid var(--main-color);
+    box-shadow: 0.0625rem 0.0625rem var(--main-shadow-color);
+    pointer-events: none;
+    translate: -50% -50%;
+    transition: var(--_cursor-trans) ease-in-out, left 0s ease-in-out, top 0s ease-in-out;
+    z-index: 999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .cursor-text {
+        color: var(--main-color);
+        font-size: var(--fs-h3);
+        font-weight: var(--fw-bold);
+        text-align: center;
+        /* opacity: 0; */
+        scale: 0;
+        /* transform-origin: -50% -25%; */
+        transition: var(--_cursor-trans);
+    }
+}
+
+.cursor.hover-effect {
+    /* transform: scale(3); */
+    width: 7.5rem;
+    height: 7.5rem;
+    border-width: 0.1875rem;
+    box-shadow: 0.125rem 0.125rem var(--main-shadow-color);
+    /* cursor: none; */
+
+    .cursor-text {
+        /* opacity: 1; */
+        scale: 1;
+    }
+}
+
+[hover-text]:hover {
+    /* cursor: none; */
+}
+
+@media (max-width: 64rem) {
+    section:has(.section-title) {
+        /* padding-block comes from --section-pad-y, padding-inline from
+           --gutter-x — both controlled at :root in general.css. */
+
+        .section-title {
+            & h2 {
+                font-size: var(--fs-h1);
+            }
+
+            & svg {
+                height: 2.25rem;
+                translate: 0.375rem -0.6875rem;
+            }
+        }
+
+        & .section-subtitle {
+            margin-block-start: var(--space-1);
+
+            & div {
+                font-size: var(--fs-body-base);
+                gap: var(--space-1);
+            }
+
+            & svg {
+                height: 0.875rem;
+            }
+        }
+    }
+
+    h3 {
+        margin-block: var(--space-10) var(--space-3);
+        font-size: var(--fs-lede);
+
+        &::after {
+            width: 0.625rem;
+            height: 0.1875rem;
+        }
+    }
+
+    .skewed-block {
+        &[b-role="btn"] {
+            font-size: var(--_adjusted-font-size, var(--fs-secondary));
+        }
+    }
+
+    .abt-text p {
+        /* Mobile font-size now inherits from --fs-prose (1.125rem); no
+           override needed. Keep the larger paragraph gap. */
+
+        &+p {
+            margin-block-start: var(--space-8) !important;
+        }
+    }
+
+    /* ppl — hierarchy cap: at this breakpoint h3 is 1.25rem, so all
+       person-level "sub-sub" titles (EngName, ChiName, PhD names) must
+       be ≤ 1.25rem. Note .EngName/.ChiName are <a> tags, NOT div/span. */
+    .mem-section[who='L'] {
+        .mem-name {
+            .EngName {
+                font-size: var(--fs-lede);
+                line-height: var(--lh-h2);
+            }
+
+            .ChiName {
+                font-size: var(--fs-body-base);
+            }
+        }
+
+        .mem-info {
+            font-size: var(--fs-body-base);
+        }
+    }
+
+    .mem-section[who='M'] {
+        .mem-name .mem-name-en {
+            font-size: var(--fs-lede);
+        }
+
+        .mem-name .mem-name-zh {
+            font-size: var(--fs-secondary);
+        }
+    }
+
+    /* Research topic name — also a sub-sub heading (under h3 like
+       "Energy / Economics / Environment"). Cap at h3 size. */
+    .res-section .res-info .res-tag {
+        font-size: var(--fs-lede);
+    }
+
+    .publi-section {
+        --_font-size-l: var(--fs-body);
+        --_font-size-s: var(--fs-secondary);
+
+        .publi-date {
+            .publi-date-mm {
+                width: 1.625rem !important;
+            }
+
+            .publi-date-yy {
+                width: 1.0625rem !important;
+            }
+        }
+    }
+
+    .glf-section[which='slider'] {
+        .glf-slider-btns svg {
+            width: 0.625rem;
+        }
+
+        /* slider-num + slider-text now inherit --fs-body from the desktop
+           rules — same size on every breakpoint, RWD does the rest via
+           the 87.5% root scale at ≤37.5rem. No mobile override needed. */
+    }
+}
+
+.nav-l {
+    position: fixed;
+    top: 50dvh;
+    right: 0;
+    translate: 0 -50%;
+
+
+    & ul {
+        display: flex;
+        flex-direction: column;
+        align-items: end;
+        gap: var(--space-4);
+    }
+
+    & a {
+        cursor: pointer;
+
+        display: flex;
+        align-items: center;
+
+        &>* {
+            transition: 0.08s;
+        }
+
+        &:hover {
+            & div {
+                scale: 1.03;
+                translate: 0.75rem -0.0675rem;
+                box-shadow: 0.375rem 0.3125rem var(--main-shadow-color);
+            }
+
+            & span {
+                translate: -0.25rem 0;
+                font-size: var(--fs-h3);
+            }
+
+        }
+
+        &:active {
+            & div {
+                translate: 0.625rem -0.0675rem;
+            }
+        }
+    }
+
+    & span {
+        font-size: var(--fs-lede);
+        user-select: none;
+    }
+
+    & div {
+        --_tag-height: 2.5rem;
+        width: 3.5rem;
+        height: var(--_tag-height);
+        background-color: var(--main-bg-color);
+        padding: 0.5rem;
+        border: 0.125rem solid var(--main-color);
+        border-radius: 0.25rem;
+        box-shadow: 0.1875rem 0.1875rem var(--main-shadow-color);
+        translate: 1rem 0;
+
+        display: flex;
+        align-items: center;
+    }
+
+    & svg {
+        height: calc(var(--_tag-height) * 0.55);
+    }
+}
+
+/* ============================================================
+   Phone-only homepage overrides (≤480px)
+   The 48rem (768px) block above already covers tablets+phones.
+   This block fixes the deltas that still break at iPhone SE / 14 / 15.
+   ============================================================ */
+@media (max-width: 37.5rem) {
+    /* Homepage About prose — strip text-indent + tighten paragraph gap
+       on mobile. Same logic applied to member About / news article /
+       project prose so cross-subpage parity holds. */
+    .abt-text p {
+        text-indent: 0;
+
+        &+p {
+            margin-block-start: var(--space-3);
+        }
+    }
+
+    /* Section heading — universal: every section that uses .section-title
+       (Members, Publications, News, Research, Group Life, Videos) inherits
+       this. Smaller h2 + matching SVG height keeps proportions correct. */
+    section:has(.section-title) {
+        .section-title h2 {
+            font-size: var(--fs-h2);
+        }
+
+        .section-title svg {
+            height: 1.75rem;
+            translate: 0.25rem -0.5rem;
+        }
+
+        & .section-subtitle div {
+            font-size: var(--fs-secondary);
+        }
+    }
+
+    /* Sub-section headings — Director / PhD Students / Past News etc. */
+    h3 {
+        font-size: var(--fs-body);
+        margin-block: var(--space-7) var(--space-2-5);
+    }
+
+    /* Hero — h1 was 3rem (48px) inherited from the 100rem rule and never
+       shrunk further. iPhone SE only fits ~6 chars at that size. */
+    #home {
+        --_home-min-height: 38rem;
+
+        .hp-title h1 {
+            font-size: var(--fs-h2);
+
+            & svg {
+                height: 1.875rem;
+                translate: 0.25rem -0.5rem;
+            }
+        }
+
+        .hp-3e p {
+            font-size: var(--fs-lede);
+        }
+    }
+
+    /* About — collapse the logo gap and shrink sponsor logos. The
+       --_para-min-width: 50rem flex-basis trick already wraps correctly
+       once the viewport is narrow; only the logo row needed help. */
+    .abt-section {
+        --_logo-width: 12rem;
+        gap: var(--space-5) var(--space-4);
+
+        .abt-logos {
+            gap: var(--space-5) var(--space-8);
+
+            & img {
+                height: 4rem;
+            }
+        }
+
+        &[which='sponsors'] {
+            padding-inline: var(--space-4);
+
+            & img {
+                height: 3rem;
+            }
+        }
+    }
+
+    /* Members "Leaders" (Prof. Hsieh) — stack into a compact profile card.
+       Thumbnail-sized portrait (the card is clickable; full-size portrait
+       lives on the personal page). Name sized at-or-below h3 since it's a
+       sub-sub-heading under "Director". */
+    .mem-section[who='L'] {
+        --_img-width: 7rem;
+
+        .mem-block {
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-3);
+        }
+
+        .mem-text {
+            margin-left: 0;
+            justify-items: center;
+            text-align: center;
+            gap: var(--space-1-5);
+        }
+
+        .mem-name {
+            justify-items: center;
+            gap: 0.0625rem;
+
+            /* Hierarchy cap on phone: h3 = 1.125rem, so .EngName ≤ 1.125rem. */
+            .EngName {
+                font-size: var(--fs-body);
+                line-height: var(--lh-h3);
+            }
+
+            .ChiName {
+                font-size: var(--fs-secondary);
+            }
+        }
+
+        .mem-info {
+            font-size: var(--fs-secondary);
+            line-height: var(--lh-secondary);
+            text-wrap: pretty;
+        }
+    }
+
+    /* Members "M" grid — clickable thumbnails on phone. Fixed gap, centered
+       rows so 2-per-row doesn't drift to one side. */
+    .mem-section[who='M'] {
+        --_img-width: 6.25rem;
+        gap: var(--space-8) var(--space-6);
+
+        .mem-block {
+            padding: 0.25rem;
+            gap: var(--space-2-5);
+        }
+
+        .mem-name .mem-name-en {
+            font-size: var(--fs-body-base);
+            gap: var(--space-1);
+        }
+
+        .mem-name .mem-name-zh {
+            font-size: var(--fs-eyebrow);
+        }
+    }
+
+    /* Members "S" — stack image + name vertically isn't ideal, keep them
+       horizontal but allow each card to span the full row. */
+    .mem-section[who='S'] {
+        --_mem-block-width: 100%;
+        gap: var(--space-4);
+
+        .mem-block {
+            justify-content: flex-start;
+            gap: var(--space-3);
+
+            .mem-name {
+                width: auto;
+                font-size: var(--fs-lede);
+
+                & span {
+                    font-size: var(--fs-secondary);
+                }
+            }
+        }
+    }
+
+    /* Research — info column was 20rem (320px); on a 390px screen with
+       16px section padding that leaves 22px for the field block + image.
+       Let it shrink with viewport instead. */
+    .res-section {
+        --_res-info-width: min(20rem, calc(100vw - 4rem));
+        gap: var(--space-6);
+
+        /* Hierarchy cap: h3 phone = 1.125rem; .res-tag is sub-sub. */
+        .res-info .res-tag {
+            font-size: var(--fs-body);
+        }
+
+        .res-info .res-info-minor {
+            font-size: var(--fs-secondary);
+        }
+    }
+
+    /* Publications & news titles — also sub-sub under h3 categories.
+       --_font-size-l drives .publi-title; cap below h3 1.125rem. */
+    .publi-section {
+        --_font-size-l: var(--fs-body-base);
+        --_font-size-s: var(--fs-eyebrow);
+    }
+
+    /* Group-life "all" — grid items were 245px each → single column with
+       145px of empty right gutter. Two-up at narrower widths. */
+    .glf-section[which='all'] {
+        --_img-width: calc((100vw - 3rem) / 2 - 0.5rem);
+        gap: var(--space-4) var(--space-3);
+        justify-content: center;
+    }
+
+    /* CTA scales down slightly on tablet/phone */
+    .section-cta {
+        margin-block-start: var(--space-8);
+    }
+
+    .section-cta-btn {
+        /* P3·6 — bumped from 0.75em vertical padding to 0.875em so the
+           effective tap area clears WCAG 2.5.5 (44 × 44 px). 1rem font
+           × 1.6 line-height + 2 × 0.875em padding ≈ 44 px on mobile. */
+        --_adjusted-font-size: var(--fs-body-base);
+        --_adjusted-padding: 0.875em 1.5em;
+        min-height: 2.75rem;
+    }
+}

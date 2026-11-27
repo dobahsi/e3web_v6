@@ -1,0 +1,390 @@
+/* ── Publication Item (detail) Page ──────────────────────────────────────────
+   Standalone page generated per publication (see build.py render_publication_pages).
+   Mirrors the news-item page conventions: subpage header + breadcrumb, a single
+   centred reading column, footer. Anchored to the shared tokens in general.css. */
+
+/* Same content width as the other subpages (news-item, members): 80rem. */
+.pub-item-main {
+    width: min(100%, 80rem);
+    margin-inline: auto;
+    padding: 3rem var(--gutter-x) 8rem;
+}
+
+/* ── Header block ─────────────────────────────────────────────────────────── */
+
+.pub-item-tags {
+    list-style: none;
+    margin: 0 0 1.25rem;
+    padding: 0;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.pub-tag-chip {
+    font-size: var(--fs-secondary);
+    font-weight: var(--fw-heading);
+    letter-spacing: 0.01em;
+    line-height: var(--lh-lede);
+    padding: 0.25rem 0.75rem;
+    border-radius: 2rem;
+    color: var(--accent-ink);
+    background: color-mix(in srgb, var(--main-color-2) 12%, transparent);
+}
+
+/* Method chips: solid green variant so topic (blue) vs method (green) is
+   distinguishable by hue at chip-level glance. */
+.pub-tag-chip--method {
+    color: var(--status-ok-text);
+    background: color-mix(in srgb, var(--status-ok) 14%, transparent);
+}
+
+.pub-item-title {
+    font-size: clamp(var(--fs-h3), 3vw, var(--fs-h2));
+    font-weight: var(--fw-display);
+    line-height: var(--lh-h3);
+    letter-spacing: -0.02em;
+    color: var(--main-color);
+    margin: 0 0 1.25rem;
+}
+
+/* Bilingual title pair: when the paper has a Chinese title (e.g. Taiwan-journal
+   publications), the English h1 collapses its bottom margin so the Chinese
+   title sits close beneath it. The Chinese title carries the visual weight on
+   its own — no divider needed. */
+.pub-item-title:has(+ .pub-item-title-zh) {
+    margin-bottom: var(--space-1-5);
+}
+
+.pub-item-title-zh {
+    font-family: var(--font-zh);
+    font-size: clamp(var(--fs-body), 2.35vw, var(--fs-h3));
+    font-weight: var(--fw-light);
+    line-height: var(--lh-secondary);
+    letter-spacing: 0;
+    color: color-mix(in srgb, var(--main-color) 72%, transparent);
+    margin: 0 0 1.25rem;
+}
+
+.pub-item-authors {
+    font-size: var(--fs-lede);
+    line-height: var(--lh-body-base);
+    color: var(--main-color);
+    margin: 0 0 0.5rem;
+}
+
+/* Animated underline on author links — matches the about-section link recipe. */
+.pub-author-link {
+    color: var(--accent-ink);
+    font-weight: var(--fw-heading);
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    padding-bottom: 0.06em;
+    transition:
+        background-size 280ms cubic-bezier(0.16, 1, 0.3, 1),
+        color 200ms ease-out;
+
+    &:hover, &:focus-visible {
+        background-size: 100% 1px;
+        color: var(--accent-ink);
+    }
+
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 3px;
+        border-radius: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+/* ── Two-column body: reading content + metadata card ─────────────────────── */
+
+.pub-item-layout {
+    margin-block-start: var(--space-10);
+    padding-block-start: 2.5rem;
+    border-block-start: 0.0625rem solid color-mix(in srgb, var(--main-color) 14%, transparent);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: var(--space-10) var(--space-14);
+    align-items: start;
+}
+
+/* min-width:0 lets the BibTeX <pre> scroll instead of stretching the column. */
+.pub-item-content {
+    min-width: 0;
+}
+
+/* Metadata card — venue + publisher action + DOI. Sticks below the sticky
+   subpage header on tall content. */
+.pub-meta-card {
+    position: sticky;
+    top: 7rem;
+
+    border: 0.0625rem solid color-mix(in srgb, var(--main-color) 14%, transparent);
+    border-radius: 0.625rem;
+    background: color-mix(in srgb, var(--main-color) 4%, transparent);
+    padding: 1.5rem;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.pub-meta-label {
+    font-size: var(--fs-eyebrow);
+    font-weight: var(--fw-heading);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--main-color) 45%, transparent);
+    margin: 0 0 0.4rem;
+}
+
+.pub-meta-journal {
+    font-size: var(--fs-body);
+    font-style: italic;
+    line-height: var(--lh-lede);
+    color: var(--main-color);
+    margin: 0;
+}
+
+/* Chinese journal name sits directly under the English. Upright (CJK + italic
+   renders poorly), smaller, slightly muted; reads as the same field's second
+   line, not as a new field. */
+.pub-meta-journal-zh {
+    font-family: var(--font-zh);
+    font-size: var(--fs-secondary);
+    line-height: var(--lh-lede);
+    color: color-mix(in srgb, var(--main-color) 68%, transparent);
+    margin: 0.2rem 0 0;
+}
+
+.pub-meta-detail {
+    font-size: var(--fs-secondary);
+    line-height: var(--lh-lede);
+    color: color-mix(in srgb, var(--main-color) 65%, transparent);
+    margin: 0.3rem 0 0;
+}
+
+/* "View on publisher" — re-uses the skewed-block btn theme; full-width in card. */
+.pub-action-btn {
+    --_adjusted-font-size: var(--fs-secondary);
+    --_adjusted-padding: 0.55em 1em;
+    width: 100%;
+    margin-block-start: var(--space-5);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1-5);
+
+    & svg {
+        height: 0.75em;
+        width: 0.75em;
+    }
+}
+
+/* DOI shown as a plain, citable identifier (the button already resolves to it,
+   so this is selectable text, not a second link). */
+.pub-item-doi {
+    margin: 1.25rem 0 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+
+    font-size: var(--fs-eyebrow);
+    font-weight: var(--fw-heading);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--main-color) 45%, transparent);
+
+    & span {
+        font-family: var(--font-mono);
+        font-size: var(--fs-eyebrow);
+        font-weight: var(--fw-light);
+        letter-spacing: 0;
+        text-transform: none;
+        color: color-mix(in srgb, var(--main-color) 78%, transparent);
+        word-break: break-all;
+        user-select: all;
+    }
+}
+
+/* ── Sections (Abstract / BibTeX) ─────────────────────────────────────────── */
+
+.pub-item-section {
+    margin-block-end: var(--space-10);
+}
+
+.pub-item-section-title {
+    font-size: var(--fs-eyebrow);
+    font-weight: var(--fw-heading);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--main-color);
+    opacity: 0.4;
+    margin: 0 0 0.875rem;
+}
+
+.pub-item-abstract {
+    /* Size + line-height + colour + hyperlink inherited from the unified
+       prose recipe in general.css. */
+    margin: 0;
+}
+
+/* Keywords sub-block inside the Abstract section.
+   Typography contrast alone (smaller italic muted body, eyebrow label) marks
+   the sub-block — no literal divider, so it reads as grouped with the abstract
+   rather than partitioned from it. The label reuses .pub-meta-label's eyebrow
+   recipe for typographic consistency across the page. */
+.pub-item-keywords-block {
+    margin-block-start: var(--space-6);
+}
+
+.pub-item-keywords-label {
+    font-size: var(--fs-eyebrow);
+    font-weight: var(--fw-heading);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--main-color) 45%, transparent);
+    margin: 0 0 0.5rem;
+
+    /* Opt out of the global h3 decorator from general.css — that ::after
+       dash and the flex baseline layout belong to top-level section headings
+       (Members / News), not to this small eyebrow label. */
+    display: block;
+    &::after { content: none; }
+}
+
+.pub-item-keywords {
+    font-size: var(--fs-secondary);
+    line-height: var(--lh-body);
+    font-style: italic;
+    color: color-mix(in srgb, var(--main-color) 72%, transparent);
+    margin: 0;
+}
+
+/* ── BibTeX block ─────────────────────────────────────────────────────────── */
+
+.pub-cite-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-block-end: var(--space-3-5);
+
+    .pub-item-section-title {
+        margin: 0;
+    }
+}
+
+.pub-copy-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    font-size: var(--fs-secondary);
+    font-weight: var(--fw-heading);
+    letter-spacing: 0.01em;
+    padding: 0.35rem 0.8rem;
+    border: 0.0938rem solid color-mix(in srgb, var(--main-color) 22%, transparent);
+    border-radius: 2rem;
+    color: var(--main-color);
+    background: transparent;
+    cursor: pointer;
+    opacity: 0.7;
+    transition:
+        opacity var(--hover-transition-time),
+        border-color var(--hover-transition-time),
+        color var(--hover-transition-time);
+
+    &:hover {
+        opacity: 1;
+        border-color: color-mix(in srgb, var(--main-color) 45%, transparent);
+    }
+
+    &:focus-visible {
+        outline: 0.125rem solid var(--main-color);
+        outline-offset: 0.25rem;
+    }
+
+    &.is-copied {
+        opacity: 1;
+        color: var(--status-ok);
+        border-color: color-mix(in srgb, var(--status-ok) 45%, transparent);
+    }
+}
+
+/* Monospace is intentional here — a code/citation block is the one place the
+   universal Outfit/Noto stack should yield to a fixed-width face. */
+.pub-bibtex {
+    font-family: var(--font-mono);
+    font-size: var(--fs-secondary);
+    line-height: var(--lh-eyebrow);
+    color: var(--main-color);
+    background: color-mix(in srgb, var(--main-color) 5%, transparent);
+    border: 0.0625rem solid color-mix(in srgb, var(--main-color) 12%, transparent);
+    border-radius: 0.5rem;
+    padding: 1.25rem 1.5rem;
+    margin: 0;
+    overflow-x: auto;
+    white-space: pre;
+    tab-size: 2;
+
+    & code {
+        font-family: inherit;
+    }
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+
+/* Stack the columns; the metadata card moves above the reading content so the
+   publisher action stays visible without scrolling. */
+@media (max-width: 56rem) {
+    .pub-item-layout {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
+    }
+
+    .pub-item-aside {
+        order: -1;
+    }
+
+    .pub-meta-card {
+        position: static;
+    }
+}
+
+@media (max-width: 37.5rem) {
+    .pub-item-main {
+        padding-block: var(--space-8) var(--space-20);
+    }
+
+    /* Abstract inherits --fs-body + --lh-body from the prose recipe.
+       Same size as member About, news article body, project prose on
+       mobile (1.1875rem ≈ 16.6 px at 14-px root) — matches the iOS
+       16-px auto-zoom floor and gives cross-subpage parity. */
+
+    /* Item-title role (journal name in the meta card) shrinks to
+       --fs-body-base on mobile to match member CV row titles + project
+       card titles. Prose body stays at --fs-body; item titles drop one
+       tier so they read as item-level, not prose-level. */
+    .pub-meta-journal {
+        font-size: var(--fs-body-base);
+    }
+
+    .pub-item-authors {
+        font-size: var(--fs-body);
+    }
+
+    .pub-bibtex {
+        padding: 1rem 1.1rem;
+    }
+}
